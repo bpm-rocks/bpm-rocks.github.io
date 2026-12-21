@@ -49,5 +49,21 @@ bpm::include {{PKG_NAME}}</code></pre>
 </ul>
 </aside>
 </div>
+<section class="readme" aria-labelledby="readme-h">
+<div class="readme-head">
+<h2 id="readme-h">README</h2>
+{{#README_LINK}}
+<a href="{{README_LINK}}">{{README_LINK_LABEL}}</a>
+{{/README_LINK}}
+</div>
+{{#README_NOTE}}
+<p class="readme-note">{{README_NOTE}}</p>
+{{/README_NOTE}}
+{{#README_HTML}}
+<div class="readme-body">
+{{{README_HTML}}}
+</div>
+{{/README_HTML}}
+</section>
 </main>
 {{> partials/foot.mo}}

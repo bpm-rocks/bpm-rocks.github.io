@@ -20,6 +20,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      save-readme-cache: ${{ steps.readme-cache.outputs.save }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -38,20 +40,110 @@ jobs:
           bpm version
           bpm install
 
+      - name: Get the README cache
+        id: readme-cache
+        run: |
+          # READMEs are fetched once per package version and kept on the
+          # readme-cache branch. See readme.bash.
+          repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          save=false
+          found=0
+          git ls-remote --exit-code --heads "$repo" readme-cache > /dev/null || found=$?
+
+          if [[ "$found" == 0 ]] && git clone --quiet --depth 1 --branch readme-cache "$repo" readme-cache; then
+              rm -rf readme-cache/.git
+              save=true
+          elif [[ "$found" == 2 ]]; then
+              echo "No readme-cache branch yet"
+              mkdir -p readme-cache
+              save=true
+          else
+              echo "::warning::Could not get the README cache; using none"
+              rm -rf readme-cache
+              mkdir readme-cache
+          fi
+
+          # Only master keeps what it fetches.
+          if [[ "$GITHUB_EVENT_NAME" == pull_request || "$GITHUB_REF" != refs/heads/master ]]; then
+              save=false
+          fi
+
+          echo "save=$save" >> "$GITHUB_OUTPUT"
+
       - name: Build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          # Builds that can not save the cache only read it.
+          README_FETCH_LIMIT: ${{ steps.readme-cache.outputs.save == 'true' && (vars.README_FETCH_LIMIT || '200') || '0' }}
         run: bpm run build
 
       - name: Check internal links
         run: bpm run check
 
       - name: ShellCheck
-        run: shellcheck build check-links
+        run: shellcheck -x build check-links
+
+      - name: Upload the README cache
+        if: steps.readme-cache.outputs.save == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: readme-cache
+          path: readme-cache
+          if-no-files-found: error
+          retention-days: 1
 
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+
+  save-readme-cache:
+    # Pushes new READMEs to the readme-cache branch, without force, so a
+    # cache that changed meanwhile makes this job fail instead of losing it.
+    if: needs.build.outputs.save-readme-cache == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download the README cache
+        uses: actions/download-artifact@v8
+        with:
+          name: readme-cache
+          path: ${{ runner.temp }}/readme-cache
+
+      - name: Commit to the readme-cache branch
+        run: |
+          found=0
+          git ls-remote --exit-code --heads origin readme-cache > /dev/null || found=$?
+
+          if [[ "$found" == 0 ]]; then
+              git fetch --quiet --depth 1 origin readme-cache
+              git checkout --quiet -B readme-cache FETCH_HEAD
+          elif [[ "$found" == 2 ]]; then
+              git checkout --quiet --orphan readme-cache
+          else
+              exit 1
+          fi
+
+          git rm -r --quiet --cached --ignore-unmatch .
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -R "$RUNNER_TEMP/readme-cache/." .
+          git add -A
+
+          if git diff --cached --quiet; then
+              echo "No changes"
+              exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "Update the README cache"
+          git push origin readme-cache
+          git show --stat --format="%h %s" HEAD | tail -n 1
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'

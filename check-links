@@ -110,12 +110,22 @@ if [[ "${#pages[@]}" -eq 0 ]]; then
     exit 1
 fi
 
+# Attributes are only looked for inside tags, so text such as HTML in a
+# README's code block is not taken for a link.
+attrRe='[[:space:]](href|src)="([^"]*)"'
+tagRe='<[A-Za-z][^<>]*[[:space:]](href|src)="[^<>]*>'
+
 for page in "${pages[@]}"; do
     html=$(< "$page")
 
-    while [[ "$html" =~ (href|src)=\"([^\"]*)\" ]]; do
-        checkLink "$page" "${BASH_REMATCH[2]}"
-        html=${html#*"${BASH_REMATCH[0]}"}
+    while [[ "$html" =~ $tagRe ]]; do
+        tag=${BASH_REMATCH[0]}
+        html=${html#*"$tag"}
+
+        while [[ "$tag" =~ $attrRe ]]; do
+            checkLink "$page" "${BASH_REMATCH[2]}"
+            tag=${tag#*"${BASH_REMATCH[0]}"}
+        done
     done
 done
 

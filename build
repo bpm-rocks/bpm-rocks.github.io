@@ -28,6 +28,9 @@ bpm::include ini
 bpm::include mo
 bpm::include semver
 
+# shellcheck source=readme.bash
+. "$siteDir/readme.bash"
+
 outputDir=${1:-_site}
 registryUrl=https://github.com/bpm-rocks/registry
 templateDir=templates
@@ -244,6 +247,8 @@ readPackage() {
     htmlEscape "PKG_PROJECT_URL[$name]" "$projectUrl"
     htmlEscape "PKG_DOWNLOAD_URL[$name]" "$versionUrl"
     htmlEscape "PKG_VERSION[$name]" "$version"
+    PKG_ARCHIVE[$name]=$versionUrl
+    PKG_VERSION_RAW[$name]=$version
 
     # The card's second link. mo 3.1.0 can not use a section with a
     # computed name, such as {{#('PKG_PROJECT_URL.' .)}}, inside a loop, so
@@ -293,10 +298,12 @@ setPackageVariables() {
     if [[ "$PKG_PROJECT" == https://github.com/* ]]; then
         PKG_README="$PKG_PROJECT#readme"
     fi
+
+    setReadmeVariables "$name"
 }
 
 
-declare -A PKG_DESCRIPTION=() PKG_DOWNLOAD_URL=() PKG_LICENSE=() PKG_LINK_LABEL=() PKG_LINK_URL=() PKG_PLAIN=() PKG_PROJECT_URL=() PKG_SEARCH=() PKG_TYPE=() PKG_TYPE_HTML=() PKG_VERSION=()
+declare -A PKG_ARCHIVE=() PKG_DESCRIPTION=() PKG_DOWNLOAD_URL=() PKG_LICENSE=() PKG_LINK_LABEL=() PKG_LINK_URL=() PKG_PLAIN=() PKG_PROJECT_URL=() PKG_SEARCH=() PKG_TYPE=() PKG_TYPE_HTML=() PKG_VERSION=() PKG_VERSION_RAW=()
 PACKAGES=()
 
 loadRegistry
@@ -309,6 +316,9 @@ done
 [[ "${#PACKAGES[@]}" -gt 0 ]] || die "No packages found in the registry"
 PACKAGE_COUNT=${#PACKAGES[@]}
 echo "  ${PACKAGE_COUNT} packages"
+
+echo "Updating the README cache in $readmeCacheDir"
+updateReadmeCache
 
 # Values every page can use.
 BPM_VERSION=2.1.0

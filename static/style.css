@@ -799,6 +799,232 @@ h3 {
     max-width: 520px;
 }
 
+/* README, rendered by GitHub, on package pages */
+
+.readme {
+    margin-top: 2.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0 1.5rem 1.25rem;
+}
+
+.readme-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin: 0 -1.5rem;
+    padding: 0.75rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.readme-head h2 {
+    margin: 0;
+    font: 600 0.8rem var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+}
+
+.readme-head a {
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.readme-note {
+    color: var(--muted);
+    margin: 1rem 0 0;
+}
+
+.readme-body {
+    max-width: 820px;
+    overflow-wrap: break-word;
+}
+
+.readme-body > :first-child,
+.readme-body > .markdown-heading:first-child > :first-child {
+    margin-top: 1.25rem;
+}
+
+.readme-body h2,
+.readme-body h3,
+.readme-body h4,
+.readme-body h5,
+.readme-body h6 {
+    margin: 1.75rem 0 0.75rem;
+    scroll-margin-top: 5rem;
+}
+
+.readme-body h2 {
+    font-size: 1.6rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.readme-body h3 {
+    font-size: 1.3rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.readme-body h4 {
+    font-size: 1.1rem;
+}
+
+.readme-body h5,
+.readme-body h6 {
+    font-size: 1rem;
+}
+
+.readme-body h6 {
+    color: var(--muted);
+}
+
+.readme-body .markdown-heading {
+    position: relative;
+}
+
+/* GitHub's permalink next to each heading. Its icon is removed by the
+   build; show a "#" when the heading is hovered or the link focused. */
+.readme-body .anchor {
+    position: absolute;
+    top: 0;
+    left: -1.1em;
+    padding-right: 0.25em;
+    color: var(--muted);
+    text-decoration: none;
+    opacity: 0;
+    scroll-margin-top: 5rem;
+}
+
+.readme-body .anchor::before {
+    content: "#";
+}
+
+.readme-body .markdown-heading:hover .anchor,
+.readme-body .anchor:focus-visible {
+    opacity: 1;
+}
+
+.readme-body img,
+.readme-body video {
+    max-width: 100%;
+    height: auto;
+}
+
+.readme-body pre {
+    background: var(--term-bg);
+    color: var(--term-text);
+    border: 1px solid var(--term-border);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    line-height: 1.5;
+}
+
+.readme-body pre code {
+    font-size: 0.9rem;
+    white-space: pre;
+}
+
+.readme-body :not(pre) > code {
+    white-space: normal;
+}
+
+.readme-body .highlight pre {
+    margin: 0;
+}
+
+.readme-body .highlight {
+    margin: 0 0 1rem;
+}
+
+.readme-body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    margin: 0 0 1rem;
+}
+
+.readme-body th,
+.readme-body td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--border);
+}
+
+.readme-body th {
+    background: var(--bg-alt);
+    font-weight: 600;
+}
+
+.readme-body blockquote {
+    margin: 0 0 1rem;
+    padding: 0 1rem;
+    border-left: 4px solid var(--border);
+    color: var(--muted);
+}
+
+.readme-body .markdown-alert {
+    margin: 0 0 1rem;
+    padding: 0.5rem 1rem;
+    border-left: 4px solid var(--accent);
+    background: var(--bg-alt);
+    border-radius: 0 8px 8px 0;
+}
+
+.readme-body .markdown-alert-title {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.readme-body .markdown-alert-title svg {
+    fill: currentColor;
+}
+
+.readme-body hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 1.5rem 0;
+}
+
+.readme-body kbd {
+    padding: 0.1em 0.4em;
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: var(--bg-alt);
+}
+
+.readme-body details {
+    margin: 0 0 1rem;
+}
+
+.readme-body summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.readme-body ul,
+.readme-body ol {
+    padding-left: 1.6rem;
+}
+
+.readme-body .task-list-item {
+    list-style: none;
+}
+
+.readme-body .task-list-item input {
+    margin: 0 0.4em 0 -1.4em;
+}
+
 /* Footer */
 
 .site-footer {
@@ -888,6 +1114,15 @@ h3 {
 
     .ini-sections dd {
         margin-bottom: 0.6rem;
+    }
+
+    .readme {
+        padding-inline: 1rem;
+    }
+
+    .readme-head {
+        margin-inline: -1rem;
+        padding-inline: 1rem;
     }
 
     .prose h1,
