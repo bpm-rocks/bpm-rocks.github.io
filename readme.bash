@@ -439,8 +439,9 @@ readmeUrl() {
 
 # Turns GitHub's README HTML into HTML for a package page: takes off
 # GitHub's wrapper, demotes headings so the page keeps its only <h1>, makes
-# relative links and images point at the tagged files on GitHub and makes
-# "#anchor" links work without GitHub's JavaScript.
+# relative links and images point at the tagged files on GitHub, makes
+# "#anchor" links work without GitHub's JavaScript and puts each table in a
+# box that scrolls sideways.
 #
 # $1 - Target variable.
 # $2 - HTML from the GitHub API.
@@ -489,6 +490,13 @@ renderReadme() {
     html=${html//'</h2>'/'</h3>'}
     html=${html//'<h1'/'<h2'}
     html=${html//'</h1>'/'</h2>'}
+
+    # Wide tables scroll sideways in their own box, which can be focused so
+    # it also scrolls with the keyboard. Text that looks like a tag is
+    # escaped by GitHub, so these only match real tags.
+    html=${html//'<table>'/'<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>'}
+    html=${html//'<table '/'<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table '}
+    html=${html//'</table>'/'</table></div>'}
 
     readmeBody=$html
     rest=$html

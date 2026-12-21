@@ -941,13 +941,23 @@ h3 {
     margin: 0 0 1rem;
 }
 
-.readme-body table {
-    display: block;
+/* Each table is wrapped in .table-scroll by readme.bash. Wide tables
+   scroll sideways instead of wrapping the code in their cells. */
+.readme-body .table-scroll {
     max-width: 100%;
     overflow-x: auto;
+    margin: 0 0 1rem;
+}
+
+.readme-body table {
     border-collapse: collapse;
     font-size: 0.95rem;
-    margin: 0 0 1rem;
+    margin: 0;
+}
+
+.readme-body td code,
+.readme-body th code {
+    white-space: nowrap;
 }
 
 .readme-body th,
