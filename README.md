@@ -30,7 +30,7 @@ To preview, serve `_site/` with any static file server, then open it in a browse
 Deploying
 ---------
 
-[`.github/workflows/site.yml`](.github/workflows/site.yml) builds and checks every pull request, with bpm pinned to a release and checked against its SHA-256. On pushes to `master`, once a day and when run by hand, it also deploys to GitHub Pages, so the package list follows the registry.
+[`.github/workflows/site.yml`](.github/workflows/site.yml) builds and checks every pull request with the latest bpm from master. On pushes to `master`, once a day and when run by hand, it also deploys to GitHub Pages, so the package list follows the registry.
 
 
 License
