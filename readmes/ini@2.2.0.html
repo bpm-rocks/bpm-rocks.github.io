@@ -1,4 +1,4 @@
-<!-- bpm-readme readme=https://raw.githubusercontent.com/bpm-rocks/ini/2.1.0/README.md status=ok -->
+<!-- bpm-readme readme=https://raw.githubusercontent.com/bpm-rocks/ini/2.2.0/README.md status=ok -->
 <div class="markdown-heading"><h1 class="heading-element">BPM Library: INI</h1><a id="user-content-bpm-library-ini" class="anchor" aria-label="Permalink: BPM Library: INI" href="#bpm-library-ini"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Read INI files into memory, then list sections and keys, get and set values, remove them, or write the INI back out as a string. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/array">array</a>, <a href="https://github.com/bpm-rocks/assign">assign</a>, <a href="https://github.com/bpm-rocks/is">is</a> and <a href="https://github.com/bpm-rocks/string">string</a> libraries.</p>
 <pre><code>#!/usr/bin/env bash
@@ -17,7 +17,7 @@ ini::toString text "$prefix"
 <div class="markdown-heading"><h1 class="heading-element">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Add to your <code>bpm.ini</code> file the following dependency.</p>
 <pre><code>[dependencies]
-ini=^2.1.0
+ini=^2.2.0
 </code></pre>
 <p>Run <code>bpm install</code> to add the library with its dependencies. Finally, use it in your scripts.</p>
 <pre><code>#!/usr/bin/env bash
@@ -30,7 +30,7 @@ bpm::include ini
 <li>Bash 3.2 or newer.</li>
 <li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x installs ini 1.x.</li>
 <li>
-<a href="https://github.com/bpm-rocks/array">array</a>, <a href="https://github.com/bpm-rocks/assign">assign</a>, <a href="https://github.com/bpm-rocks/is">is</a> and <a href="https://github.com/bpm-rocks/string">string</a> <code>^2.0.0</code>.</li>
+<a href="https://github.com/bpm-rocks/array">array</a>, <a href="https://github.com/bpm-rocks/assign">assign</a> and <a href="https://github.com/bpm-rocks/is">is</a> <code>^2.0.0</code>, and <a href="https://github.com/bpm-rocks/string">string</a> <code>^3.0.0</code>.</li>
 <li>No external commands.</li>
 </ul>
 <div class="markdown-heading"><h1 class="heading-element">Example</h1><a id="user-content-example" class="anchor" aria-label="Permalink: Example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
@@ -100,7 +100,7 @@ ini::getLast path "$prefix" alpha path     # path="~/src/alpha"
 </code></pre>
 <p><code>ini::get</code> still returns a string for a single value and an array for a repeated key. It writes a string into the target without clearing it, so a target that held a longer array keeps its other elements. Prefer <code>ini::getAll</code> and <code>ini::getLast</code> for keys.</p>
 <div class="markdown-heading"><h1 class="heading-element">Keeping the case of names</h1><a id="user-content-keeping-the-case-of-names" class="anchor" aria-label="Permalink: Keeping the case of names" href="#keeping-the-case-of-names"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>By default, section and key names are uppercased: <code>[Alpha]</code> and <code>[ALPHA]</code> are the same section, lookups ignore case, and lists of sections and keys are in upper case. To keep names as they are written, parse with <code>--keep-case</code>:</p>
+<p>By default, section and key names are uppercased: <code>[Alpha]</code> and <code>[ALPHA]</code> are the same section, lookups ignore case, and lists of sections and keys are in upper case. Only the ASCII letters <code>a</code> to <code>z</code> are folded, and the result does not depend on the locale: <code>[Ä]</code> and <code>[ä]</code> are two different sections, and <code>[straße]</code> is stored as <code>STRAßE</code>. (Before 2.2.0, other letters were folded too on Bash 4.2 and newer, depending on the locale, so the same file could give different names on different machines.) To keep names as they are written, parse with <code>--keep-case</code>:</p>
 <pre><code>ini::parse --keep-case "$prefix" "$(cat projects.ini)"
 ini::get sections "$prefix"            # ("" "Alpha" "beta")
 ini::getLast path "$prefix" Alpha path
@@ -268,6 +268,9 @@ ini::getLast path "$prefix" Alpha Path
 <li>$2 - INI prefix</li>
 </ul>
 <p>Returns 1 if the destination or prefix is not a valid variable name.</p>
+<div class="markdown-heading"><h1 class="heading-element">Upgrading from 2.1.x</h1><a id="user-content-upgrading-from-21x" class="anchor" aria-label="Permalink: Upgrading from 2.1.x" href="#upgrading-from-21x"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Version 2.2.0 depends on <a href="https://github.com/bpm-rocks/string">string</a> <code>^3.0.0</code>, which is much smaller because its Unicode case tables moved to a separate library. Without <code>--keep-case</code>, section and key names are folded with ASCII rules only, the same on every machine and locale. Files whose names only use ASCII letters, digits and punctuation give the same results as before. Names with other letters, such as <code>[Ä]</code> and <code>[ä]</code>, used to be one section on Bash 4.2 and newer in a UTF-8 locale and are now two; parse with <code>--keep-case</code> and use one spelling if you need exact control.</p>
+<p>It also fixes names with non-ASCII letters when <code>LC_ALL</code> is a UTF-8 locale on Bash 3.2: names were encoded one character at a time using only the first byte, so <code>[é]</code> and <code>[è]</code> (and <code>[ä]</code> and <code>[Ä]</code>) were the same section. Names are now always encoded byte by byte, in every locale.</p>
 <div class="markdown-heading"><h1 class="heading-element">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The functions and their results are the same as in 1.2.1. Version 2.0.0 is packaged for bpm 2:</p>
 <ul>
