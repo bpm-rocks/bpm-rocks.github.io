@@ -941,18 +941,15 @@ h3 {
     margin: 0 0 1rem;
 }
 
-/* Each table is wrapped in .table-scroll by readme.bash. Wide tables
-   scroll sideways instead of wrapping the code in their cells. */
-.readme-body .table-scroll {
+/* Wide tables scroll sideways instead of wrapping the code in their cells.
+   Chrome and Firefox let the keyboard focus a table that scrolls. */
+.readme-body table {
+    display: block;
     max-width: 100%;
     overflow-x: auto;
-    margin: 0 0 1rem;
-}
-
-.readme-body table {
     border-collapse: collapse;
     font-size: 0.95rem;
-    margin: 0;
+    margin: 0 0 1rem;
 }
 
 .readme-body td code,
