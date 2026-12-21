@@ -20,15 +20,13 @@ shopt -s nullglob
 siteDir=$(cd "${BASH_SOURCE[0]%/*}" && pwd)
 cd "$siteDir"
 
-# bpm is found on PATH. "bpm::include" finds the libraries in bpm-modules/.
+# bpm is found on PATH. "bpm::include" finds the libraries in bpm-modules/
+# and loads each one after the libraries listed in its bpm.ini.
 # shellcheck disable=SC1091
 . bpm
 bpm::include ini
-
-# mo has no bpm.ini, so bpm installs it but does not make an include file
-# for it. Load it directly.
-# shellcheck disable=SC1091
-. bpm-modules/mo/mo
+bpm::include mo
+bpm::include semver
 
 outputDir=${1:-_site}
 registryUrl=https://github.com/bpm-rocks/registry
@@ -130,6 +128,58 @@ loadRegistry() {
 }
 
 
+# Finds the latest version in a registry entry's [versions] section: the
+# highest release, or the highest prerelease when there are no releases.
+# Keys that are not semantic versions are skipped.
+#
+# $1 - Target variable for the version.
+# $2 - Target variable for its archive URL.
+# $3 - ini prefix of the parsed entry.
+latestVersion() {
+    local best="" bestPre="" cmp v versions
+
+    ini::get versions "$3" versions
+
+    for v in "${versions[@]}"; do
+        semver::isValid "$v" || continue
+
+        if [[ "$v" == *-* ]]; then
+            if [[ -z "$bestPre" ]] || { semver::compare cmp "$v" "$bestPre" && [[ "$cmp" == 1 ]]; }; then
+                bestPre=$v
+            fi
+        elif [[ -z "$best" ]] || { semver::compare cmp "$v" "$best" && [[ "$cmp" == 1 ]]; }; then
+            best=$v
+        fi
+    done
+
+    best=${best:-$bestPre}
+    printf -v "$1" '%s' "$best"
+    printf -v "$2" '%s' ""
+
+    if [[ -n "$best" ]]; then
+        ini::get "$2" "$3" versions "$best"
+    fi
+}
+
+
+# Makes a badge for each package type. mo can not loop over a list with a
+# computed name inside {{#PACKAGES}}, so the HTML is made here.
+#
+# $1 - Target variable.
+# $2 - Types, HTML escaped and separated by spaces.
+typeBadges() {
+    local badges="" t types
+
+    read -r -a types <<< "$2"
+
+    for t in "${types[@]}"; do
+        badges+="<span class=\"badge type type-$t\">$t</span> "
+    done
+
+    printf -v "$1" '%s' "${badges% }"
+}
+
+
 # Reads one registry entry with the bpm "ini" library.
 #
 # The file name is the package name, because that is the file bpm downloads.
@@ -137,7 +187,7 @@ loadRegistry() {
 #
 # $1 - Path to packages/NAME.ini.
 readPackage() {
-    local description downloadUrl file=$1 license name prefix projectUrl s section sections type
+    local description downloadUrl file=$1 license name prefix projectUrl s section sections type version versionUrl
 
     name=${file##*/}
     name=${name%.ini}
@@ -171,10 +221,17 @@ readPackage() {
     ini::get license "$prefix" "$section" license
     ini::get projectUrl "$prefix" "$section" projectUrl
     ini::get type "$prefix" "$section" type
+    latestVersion version versionUrl "$prefix"
     ini::remove "$prefix"
 
     isWebUrl "$projectUrl" || projectUrl=""
     isWebUrl "$downloadUrl" || downloadUrl=""
+    isWebUrl "$versionUrl" || versionUrl=""
+
+    # Without [versions], bpm 2 installs downloadUrl, whatever version that is.
+    if [[ -z "$version" ]]; then
+        versionUrl=$downloadUrl
+    fi
     type=${type//,/ }
     type=${type//  / }
 
@@ -183,8 +240,10 @@ readPackage() {
     htmlEscape "PKG_PLAIN[$name]" "${description//\`/}"
     htmlEscape "PKG_LICENSE[$name]" "${license:-Unknown}"
     htmlEscape "PKG_TYPE[$name]" "${type:-package}"
+    typeBadges "PKG_TYPE_HTML[$name]" "${PKG_TYPE[$name]}"
     htmlEscape "PKG_PROJECT_URL[$name]" "$projectUrl"
-    htmlEscape "PKG_DOWNLOAD_URL[$name]" "$downloadUrl"
+    htmlEscape "PKG_DOWNLOAD_URL[$name]" "$versionUrl"
+    htmlEscape "PKG_VERSION[$name]" "$version"
 
     # The card's second link. mo 3.1.0 can not use a section with a
     # computed name, such as {{#('PKG_PROJECT_URL.' .)}}, inside a loop, so
@@ -198,7 +257,7 @@ readPackage() {
     fi
 
     # Used by the filter box. Lower case so the search ignores case.
-    htmlEscape "PKG_SEARCH[$name]" "${name,,} ${description,,} ${type,,}"
+    htmlEscape "PKG_SEARCH[$name]" "${name,,} ${description,,} ${type,,} ${license,,}"
 }
 
 
@@ -222,6 +281,13 @@ setPackageVariables() {
     [[ " ${PKG_TYPE[$name]} " == *" command "* ]] && PKG_IS_COMMAND=1
     PKG_PROJECT=${PKG_PROJECT_URL[$name]}
     PKG_DOWNLOAD=${PKG_DOWNLOAD_URL[$name]}
+    PKG_VER=${PKG_VERSION[$name]}
+    PKG_RANGE="*"
+
+    # The bpm.ini line to suggest: a caret range on the latest release.
+    if [[ -n "$PKG_VER" && "$PKG_VER" != *-* ]]; then
+        PKG_RANGE="^$PKG_VER"
+    fi
     PKG_README=""
 
     if [[ "$PKG_PROJECT" == https://github.com/* ]]; then
@@ -230,7 +296,7 @@ setPackageVariables() {
 }
 
 
-declare -A PKG_DESCRIPTION=() PKG_DOWNLOAD_URL=() PKG_LICENSE=() PKG_LINK_LABEL=() PKG_LINK_URL=() PKG_PLAIN=() PKG_PROJECT_URL=() PKG_SEARCH=() PKG_TYPE=()
+declare -A PKG_DESCRIPTION=() PKG_DOWNLOAD_URL=() PKG_LICENSE=() PKG_LINK_LABEL=() PKG_LINK_URL=() PKG_PLAIN=() PKG_PROJECT_URL=() PKG_SEARCH=() PKG_TYPE=() PKG_TYPE_HTML=() PKG_VERSION=()
 PACKAGES=()
 
 loadRegistry
@@ -245,7 +311,7 @@ PACKAGE_COUNT=${#PACKAGES[@]}
 echo "  ${PACKAGE_COUNT} packages"
 
 # Values every page can use.
-BPM_VERSION=1.2.0
+BPM_VERSION=2.1.0
 REGISTRY_URL=$registryUrl
 
 echo "Writing $outputDir"
