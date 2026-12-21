@@ -1,0 +1,104 @@
+<!-- bpm-readme url=https://github.com/bpm-rocks/on/archive/refs/tags/2.0.0.tar.gz status=ok -->
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">BPM Library: On</h1><a id="user-content-bpm-library-on" class="anchor" aria-label="Permalink: BPM Library: On" href="#bpm-library-on"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Run commands when events happen in Bash; today, when the script or subshell exits. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/is">is</a>, <a href="https://github.com/bpm-rocks/log">log</a> and <a href="https://github.com/bpm-rocks/string">string</a> libraries.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include on
+
+tempFile=$(mktemp)
+on::exit rm -f &quot;$tempFile&quot;   # Removed when the script ends.
+(
+    on::exit echo &quot;subshell done&quot;   # Runs when this subshell ends.
+)
+echo &quot;working with $tempFile&quot;"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include on
+
+tempFile=$(mktemp)
+on::exit rm -f "$tempFile"   # Removed when the script ends.
+(
+    on::exit echo "subshell done"   # Runs when this subshell ends.
+)
+echo "working with $tempFile"
+</code></pre></div>
+<p dir="auto"><code>on::exit</code> keeps an <code>EXIT</code> trap that was set before it, and each call adds to the list of commands, which run in the order they were added. Commands and their arguments are run exactly as given, not evaluated again.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Add to your <code>bpm.ini</code> file the following dependency.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[dependencies]
+on=^2.0.0"><pre class="notranslate"><code>[dependencies]
+on=^2.0.0
+</code></pre></div>
+<p dir="auto">Run <code>bpm install</code> to add the library with its dependencies. Finally, use it in your scripts.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include on"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include on
+</code></pre></div>
+<p dir="auto"><code>bpm::include on</code> loads <code>is</code>, <code>assign</code>, <code>strict</code>, <code>array</code>, <code>string</code> and <code>log</code> first. Programs that use it can be built into one file with <code>bpm bundle</code>. Without bpm, source <code>libis</code>, <code>libassign</code>, <code>libstrict</code>, <code>libarray</code>, <code>libstring</code>, <code>liblog</code> and then <code>libon</code>.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>Bash 3.2 or newer. Bash 3 has no <code>BASHPID</code>, so there <code>on::exit</code> and the exit trap run <code>sh</code> to find the current process ID.</li>
+<li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x installs on 1.x.</li>
+<li><a href="https://github.com/bpm-rocks/is">is</a>, <a href="https://github.com/bpm-rocks/log">log</a> and <a href="https://github.com/bpm-rocks/string">string</a> <code>^2.0.0</code>, which need <a href="https://github.com/bpm-rocks/assign">assign</a>, <a href="https://github.com/bpm-rocks/strict">strict</a> and <a href="https://github.com/bpm-rocks/array">array</a>.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>on::exit()</code></h2><a id="user-content-onexit" class="anchor" aria-label="Permalink: on::exit()" href="#onexit"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Run a command when the currently executing script or subshell ends. This overwrites the <code>EXIT</code> trap, but tries to do this in a polite way. If the trap is already assigned another command, that command is added to the list of commands to run at the end. Subsequent calls to <code>on::exit</code> will keep adding to this array.</p>
+<ul dir="auto">
+<li>$1   - The command to execute.</li>
+<li>$2-@ - Optional arguments to pass to the command.</li>
+</ul>
+<p dir="auto">The command and its arguments are escaped, so they are run exactly as given and are not evaluated a second time. When no command is given, nothing is added.</p>
+<p dir="auto">Note: Bash 4.4 and newer show the parent's <code>EXIT</code> trap inside a subshell even though it does not run there. When a subshell calls <code>on::exit</code> while its parent has its own <code>EXIT</code> trap, that trap is kept and also runs when the subshell ends.</p>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content=" # Download a file
+ curl -O http://example.com/installer.tar.gz
+
+ # When done, automatically clean it up.
+ on::exit rm -f /tmp/installer.tar.gz
+
+ # This triggers at the end of subshells as well.
+ touch file1
+ on::exit rm file1
+ (
+     touch file2
+     on::exit rm file2
+ )
+ ls file1 file2    # Only shows file1"><pre class="notranslate"><code> # Download a file
+ curl -O http://example.com/installer.tar.gz
+
+ # When done, automatically clean it up.
+ on::exit rm -f /tmp/installer.tar.gz
+
+ # This triggers at the end of subshells as well.
+ touch file1
+ on::exit rm file1
+ (
+     touch file2
+     on::exit rm file2
+ )
+ ls file1 file2    # Only shows file1
+</code></pre></div>
+<p dir="auto">Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>on::exitTrap()</code></h2><a id="user-content-onexittrap" class="anchor" aria-label="Permalink: on::exitTrap()" href="#onexittrap"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Function that runs the <code>on::exit</code> commands.  This is set as the EXIT trap in Bash to ensure that it always executes at the end of a script or subshell.</p>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Set up the trap. This happens automatically when `on::exit` executes.
+# The example shown here is only for how it is to be used within the
+# library. Users of the library don't need to run this.
+trap on::exitTrap EXIT"><pre class="notranslate"><code># Set up the trap. This happens automatically when `on::exit` executes.
+# The example shown here is only for how it is to be used within the
+# library. Users of the library don't need to run this.
+trap on::exitTrap EXIT
+</code></pre></div>
+<p dir="auto">Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The functions and their behaviour are the same as in 1.0.1. Version 2.0.0 is packaged for bpm 2:</p>
+<ul dir="auto">
+<li>It needs bpm 2.0.0 or newer (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code>). Install bpm 2 and depend on <code>on=^2.0.0</code>.</li>
+<li><code>libon</code> no longer runs <code>. bpm</code>, <code>bpm::include is</code>, <code>bpm::include log</code> and <code>bpm::include string</code> when it is loaded. <code>bpm::include on</code> loads them (and their dependencies) from <code>bpm.ini</code>. If you source <code>libon</code> yourself, source <code>libis</code>, <code>libassign</code>, <code>libstrict</code>, <code>libarray</code>, <code>libstring</code> and <code>liblog</code> first.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>
+</article></div>

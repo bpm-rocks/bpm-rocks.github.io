@@ -1,0 +1,137 @@
+<!-- bpm-readme url=https://github.com/bpm-rocks/path/archive/refs/tags/2.0.0.tar.gz status=ok -->
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">BPM Library: Path</h1><a id="user-content-bpm-library-path" class="anchor" aria-label="Permalink: BPM Library: Path" href="#bpm-library-path"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Find your way around directory trees in Bash: resolve relative paths, get a parent folder without a subshell, and search parent folders for a file. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/assign">assign</a> and <a href="https://github.com/bpm-rocks/log">log</a> libraries.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include path
+
+# Run from /home/me/project/src, where /home/me/project has bpm.ini.
+path::findParentContaining config -f bpm.ini
+echo &quot;$config&quot;   # /home/me/project/bpm.ini
+path::dirname dir &quot;$config&quot;
+echo &quot;$dir&quot;      # /home/me/project
+path::absoluteFile file ../README.md &quot;$dir&quot;
+echo &quot;$file&quot;     # /home/me/README.md"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include path
+
+# Run from /home/me/project/src, where /home/me/project has bpm.ini.
+path::findParentContaining config -f bpm.ini
+echo "$config"   # /home/me/project/bpm.ini
+path::dirname dir "$config"
+echo "$dir"      # /home/me/project
+path::absoluteFile file ../README.md "$dir"
+echo "$file"     # /home/me/README.md
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Add to your <code>bpm.ini</code> file the following dependency.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[dependencies]
+path=^2.0.0"><pre class="notranslate"><code>[dependencies]
+path=^2.0.0
+</code></pre></div>
+<p dir="auto">Run <code>bpm install</code> to add the library with its dependencies. Finally, use it in your scripts.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include path"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include path
+</code></pre></div>
+<p dir="auto"><code>bpm::include path</code> loads <code>is</code>, <code>assign</code>, <code>strict</code>, <code>array</code>, <code>string</code> and <code>log</code> first. Programs that use it can be built into one file with <code>bpm bundle</code>. Without bpm, source <code>libis</code>, <code>libassign</code>, <code>libstrict</code>, <code>libarray</code>, <code>libstring</code>, <code>liblog</code> and then <code>libpath</code>.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>Bash 3.2 or newer.</li>
+<li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x installs path 1.x.</li>
+<li><a href="https://github.com/bpm-rocks/assign">assign</a> <code>^2.0.0</code> and <a href="https://github.com/bpm-rocks/log">log</a> <code>^2.0.0</code> (used for debug messages), which need <a href="https://github.com/bpm-rocks/is">is</a>, <a href="https://github.com/bpm-rocks/strict">strict</a>, <a href="https://github.com/bpm-rocks/array">array</a> and <a href="https://github.com/bpm-rocks/string">string</a>.</li>
+<li>No external commands.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>path::absoluteDir()</code></h2><a id="user-content-pathabsolutedir" class="anchor" aria-label="Permalink: path::absoluteDir()" href="#pathabsolutedir"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Resolves a directory. If you are given a relative path, this turns it into an absolute path.</p>
+<ul dir="auto">
+<li>$1 - Destination variable name.</li>
+<li>$2 - Path to resolve.</li>
+<li>$3 - Path to resolve against (defaults to current directory).</li>
+</ul>
+<p dir="auto">The path is resolved the same way <code>cd</code> resolves it, so symbolic links in the path are kept and <code>..</code> removes the previous path component. <code>$CDPATH</code> is not used. The current directory and <code>$OLDPWD</code> are left unchanged.</p>
+<p dir="auto">Returns true (0) when everything works. Returns false (1) when the directory does not exist (thus it can't be resolved), when the destination is not a plain variable name, or when the current directory can not be restored. Returns false (2) when the path to resolve against does not exist.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>path::absoluteFile()</code></h2><a id="user-content-pathabsolutefile" class="anchor" aria-label="Permalink: path::absoluteFile()" href="#pathabsolutefile"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Resolves a file. If you are given a relative path, this turns it into an absolute path.</p>
+<ul dir="auto">
+<li>$1 - Destination variable name.</li>
+<li>$2 - File path to resolve.</li>
+<li>$3 - Path to resolve against (defaults to current directory).</li>
+</ul>
+<p dir="auto">Only the directory part of the path needs to exist. Trailing slashes are removed, so <code>some/dir/</code> is resolved like <code>some/dir</code>.</p>
+<p dir="auto">Returns true (0) when everything works. Returns false (1) when the destination is not a plain variable name. Returns error codes from <code>path::absoluteDir</code> when there are problems.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>path::dirname()</code></h2><a id="user-content-pathdirname" class="anchor" aria-label="Permalink: path::dirname()" href="#pathdirname"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Equivalent to calling <code>dirname</code> but does not make a subshell, so this is roughly twice as fast.</p>
+<ul dir="auto">
+<li>$1 - Destination variable name. This is set to the parent folder.</li>
+<li>$2 - Filename or directory name.</li>
+</ul>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="path::dirname dest a/file/somewhere
+echo &quot;$dest&quot;   # &quot;a/file&quot;
+
+path::dirname dest ./filename
+echo &quot;$dest&quot;   # &quot;.&quot;
+
+path::dirname dest filename
+echo &quot;$dest&quot;   # &quot;.&quot;
+
+path::dirname dest some/dir/
+echo &quot;$dest&quot;   # &quot;some&quot;
+
+path::dirname dest dir/
+echo &quot;$dest&quot;   # &quot;.&quot;"><pre class="notranslate"><code>path::dirname dest a/file/somewhere
+echo "$dest"   # "a/file"
+
+path::dirname dest ./filename
+echo "$dest"   # "."
+
+path::dirname dest filename
+echo "$dest"   # "."
+
+path::dirname dest some/dir/
+echo "$dest"   # "some"
+
+path::dirname dest dir/
+echo "$dest"   # "."
+</code></pre></div>
+<p dir="auto">Returns true (0). Returns false (1) without assigning anything when the destination is not a plain variable name.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>path::findParentContaining()</code></h2><a id="user-content-pathfindparentcontaining" class="anchor" aria-label="Permalink: path::findParentContaining()" href="#pathfindparentcontaining"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Performs a single test for a target in the current directory or any parent. When found, supplies the location of the target to the destination variable name. The location will be root-relative (you'll see <code>/folder/dir/bpm.ini</code> instead of <code>../bpm.ini</code>).</p>
+<ul dir="auto">
+<li>$1 - Destination variable name.</li>
+<li>$2 - The type of test to perform, such as <code>-f</code> or <code>-d</code>. Any unary file test that <code>test</code> supports can be used.</li>
+<li>$3 - The target that you are testing.</li>
+</ul>
+<p dir="auto">Examples:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Search for a bpm.ini file in the current folder or any parent.
+if ! path::findParentContaining result -f bpm.ini; then
+    echo &quot;Sorry, did not find the file&quot; &gt;&amp;2
+else
+    echo &quot;Full path: $result&quot;
+fi
+
+# Search for a particular library
+path::findParentContaining result -d bpm-modules/is"><pre class="notranslate"><code># Search for a bpm.ini file in the current folder or any parent.
+if ! path::findParentContaining result -f bpm.ini; then
+    echo "Sorry, did not find the file" &gt;&amp;2
+else
+    echo "Full path: $result"
+fi
+
+# Search for a particular library
+path::findParentContaining result -d bpm-modules/is
+</code></pre></div>
+<p dir="auto">Returns true (0) if the target was found. Returns false (1) when it was not found or when the destination is not a plain variable name.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The functions and their results are the same as in 1.0.1. Version 2.0.0 is packaged for bpm 2:</p>
+<ul dir="auto">
+<li>It needs bpm 2.0.0 or newer (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code>). Install bpm 2 and depend on <code>path=^2.0.0</code>.</li>
+<li><code>libpath</code> no longer runs <code>. bpm</code>, <code>bpm::include assign</code> and <code>bpm::include log</code> when it is loaded. <code>bpm::include path</code> loads them (and their dependencies) from <code>bpm.ini</code>. If you source <code>libpath</code> yourself, source <code>libis</code>, <code>libassign</code>, <code>libstrict</code>, <code>libarray</code>, <code>libstring</code> and <code>liblog</code> first.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>
+</article></div>

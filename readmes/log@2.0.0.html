@@ -1,0 +1,164 @@
+<!-- bpm-readme url=https://github.com/bpm-rocks/log/archive/refs/tags/2.0.0.tar.gz status=ok -->
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">BPM Library: Log</h1><a id="user-content-bpm-library-log" class="anchor" aria-label="Permalink: BPM Library: Log" href="#bpm-library-log"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Logging for Bash scripts: send messages to <code>stdout</code>, <code>stderr</code>, a log file and <code>syslog</code>, and show debug messages only for chosen functions or hide them with an environment variable. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/array">array</a> and <a href="https://github.com/bpm-rocks/string">string</a> libraries.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include log
+
+log::debug &quot;Only shown when DEBUG is set, such as DEBUG=true.&quot;
+log::info &quot;Informational messages go to stdout.&quot;   # INFO: Informational ...
+log::warn &quot;Some recoverable problem happened.&quot;     # WARN: ... on stderr
+log::error &quot;Errors and warnings go to stderr.&quot;     # ERROR: ... on stderr"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include log
+
+log::debug "Only shown when DEBUG is set, such as DEBUG=true."
+log::info "Informational messages go to stdout."   # INFO: Informational ...
+log::warn "Some recoverable problem happened."     # WARN: ... on stderr
+log::error "Errors and warnings go to stderr."     # ERROR: ... on stderr
+</code></pre></div>
+<p dir="auto">Set <code>LOGFILE</code> to also write timestamped messages to a file, or to <code>syslog:FACILITY:TAG</code> to send them to syslog. <code>LOG_COLOR</code> colorizes the output and <code>LOG_QUIET</code> hides informational messages.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Add to your <code>bpm.ini</code> file the following dependency.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[dependencies]
+log=^2.0.0"><pre class="notranslate"><code>[dependencies]
+log=^2.0.0
+</code></pre></div>
+<p dir="auto">Run <code>bpm install</code> to add the library with its dependencies. Finally, use it in your scripts.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include log"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include log
+</code></pre></div>
+<p dir="auto"><code>bpm::include log</code> loads <code>is</code>, <code>assign</code>, <code>strict</code>, <code>array</code> and <code>string</code> first. Programs that use it can be built into one file with <code>bpm bundle</code>. Without bpm, source <code>libis</code>, <code>libassign</code>, <code>libstrict</code>, <code>libarray</code>, <code>libstring</code> and then <code>liblog</code>.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>Bash 3.2 or newer.</li>
+<li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x installs log 1.x.</li>
+<li><a href="https://github.com/bpm-rocks/array">array</a> <code>^2.0.0</code> and <a href="https://github.com/bpm-rocks/string">string</a> <code>^2.0.0</code>, which need <a href="https://github.com/bpm-rocks/is">is</a>, <a href="https://github.com/bpm-rocks/assign">assign</a> and <a href="https://github.com/bpm-rocks/strict">strict</a>.</li>
+<li>With <code>LOGFILE</code> set, <code>date</code> is run for the timestamp, or <code>logger</code> for syslog.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>log::debug()</code></h2><a id="user-content-logdebug" class="anchor" aria-label="Permalink: log::debug()" href="#logdebug"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">This logging function helps diagnose errors or provide additional details about what's happening in your scripts.  Use this to log every action that is performed.  Debug output can be enabled by setting the <code>DEBUG</code> environment variable.  When enabled, debug output is written to <code>stderr</code> and are also passed to <code>log::toFile</code> so they could be written to a log file. This also will colorize the output when the <code>LOG_COLOR</code> environment variable is set to a non-empty string.</p>
+<ul dir="auto">
+<li>$@         - The message to log.  Arguments are joined into one line.</li>
+<li>$DEBUG     - Controls if logging is enabled and where it's enabled.</li>
+<li>$LOG_COLOR - When set to non-empty string, ANSI color is enabled.</li>
+</ul>
+<p dir="auto">When the DEBUG environment variable is not set, debug is disabled.  If DEBUG is set to <code>*</code>, <code>all</code> or <code>true</code>, this always logs.  In all other cases, DEBUG is assumed to be either a name of a function or a list of function names that should have debug logging enabled.  When FUNCNAME lists one of these functions, logging will happen.  This means you can turn on logging for one function and logging is enabled for that function and for all code that the function will execute, so child functions will also write debug output.</p>
+<p dir="auto">Writing to <code>stderr</code> is intentional.  This way you can enable debugging and still get valid output captured.</p>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Forcibly disable all logging.
+DEBUG= ./thing
+
+# Enable all debugging (two methods).
+DEBUG=true ./thing
+DEBUG=&quot;*&quot; ./thing
+
+# Enable logging for a function named &quot;doMagic&quot;.
+DEBUG=doMagic ./thing
+
+# Enable logging for the functions &quot;rainbow&quot;, &quot;pony&quot; and &quot;unicorn&quot;.
+DEBUG=&quot;rainbow pony unicorn&quot; ./thing
+
+# Enable debug logging for all subsequent commands.
+export DEBUG=true
+./thing1
+./thing2"><pre class="notranslate"><code># Forcibly disable all logging.
+DEBUG= ./thing
+
+# Enable all debugging (two methods).
+DEBUG=true ./thing
+DEBUG="*" ./thing
+
+# Enable logging for a function named "doMagic".
+DEBUG=doMagic ./thing
+
+# Enable logging for the functions "rainbow", "pony" and "unicorn".
+DEBUG="rainbow pony unicorn" ./thing
+
+# Enable debug logging for all subsequent commands.
+export DEBUG=true
+./thing1
+./thing2
+</code></pre></div>
+<p dir="auto">Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>log::error()</code></h2><a id="user-content-logerror" class="anchor" aria-label="Permalink: log::error()" href="#logerror"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Logging function for errors.  Use this to log error messages right before you exit the program or return a failure.  All messages are written to <code>stderr</code>. Log messages are also passed to the <code>log::toFile</code> function to be logged to a file.  (See <code>log::toFile</code> for information about log files.) This also will colorize the output when the <code>LOG_COLOR</code> environment variable is set to a non-empty string.</p>
+<ul dir="auto">
+<li>$@         - The message to log.  Arguments are joined into one line.</li>
+<li>$LOG_COLOR - Colorizes output when set to a non-empty string.</li>
+</ul>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content=" log::error &quot;Could not find some vital thing&quot;
+
+ exit 1"><pre class="notranslate"><code> log::error "Could not find some vital thing"
+
+ exit 1
+</code></pre></div>
+<p dir="auto">Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>log::info()</code></h2><a id="user-content-loginfo" class="anchor" aria-label="Permalink: log::info()" href="#loginfo"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Writes an informational message to the logging system.  Informational messages are written to <code>stdout</code> unless <code>$LOG_QUIET</code> is set to a non-empty value.  The message is also sent to <code>log::toFile</code> for possible output to a log file.  See <code>log::toFile</code> for information regarding logfiles.  When <code>$LOG_COLOR</code> is set to a non-empty string, the output is also colorized.</p>
+<ul dir="auto">
+<li>$@          - The message to write.  Arguments are joined into one line.</li>
+<li>$LOG_COLOR  - When set to a non-empty value, the output is colorized.</li>
+<li>$LOG_QUIET  - When set to a non-empty value, the output is suppressed.</li>
+</ul>
+<p dir="auto">Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>log::toFile()</code></h2><a id="user-content-logtofile" class="anchor" aria-label="Permalink: log::toFile()" href="#logtofile"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Write a log message to a file or to a logging system.  Used by <code>log::debug</code>, <code>log::info</code>, <code>log::warn</code> and <code>log::error</code>.  Should not be used directly.</p>
+<ul dir="auto">
+<li>$1       - Log level. One of ERROR WARN INFO DEBUG.</li>
+<li>$2       - The message to write.</li>
+<li>$LOGFILE - Destination for log messages.</li>
+</ul>
+<p dir="auto">Uses the environment variable <code>$LOGFILE</code> to determine where to log messages.  Will write a timestamped message to that file, creating the file if necessary.</p>
+<p dir="auto">If <code>$LOGFILE</code> starts with "syslog:", this will use the <code>logger</code> command to write a line to syslogd.  The facility defaults to user, but you can use any facility; for example you can use the mail facility by setting <code>LOGFILE="syslog:mail"</code>.  Additionally you can set the tag by adding a second ":" followed by the desired tag; for example you can set the tag to myapp by setting <code>LOGFILE="syslog::myapp"</code>.</p>
+<p dir="auto">Otherwise, <code>$LOGFILE</code> should be set to a filename.  Messages are prefixed with a timestamp.</p>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Send output to /var/log/messages
+LOGFILE=/var/log/messages ./your-command
+
+# Send messages to /var/log/syslog using the daemon facility
+LOGFILE=syslog:daemon ./my-background-thing
+
+# Send messages to syslog using the &quot;user&quot; facility (default) and
+# tagging them with &quot;awesome&quot;
+LOGFILE=syslog::awesome"><pre class="notranslate"><code># Send output to /var/log/messages
+LOGFILE=/var/log/messages ./your-command
+
+# Send messages to /var/log/syslog using the daemon facility
+LOGFILE=syslog:daemon ./my-background-thing
+
+# Send messages to syslog using the "user" facility (default) and
+# tagging them with "awesome"
+LOGFILE=syslog::awesome
+</code></pre></div>
+<p dir="auto">Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>log::warn()</code></h2><a id="user-content-logwarn" class="anchor" aria-label="Permalink: log::warn()" href="#logwarn"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Logging for warnings, such as when problems are detected and they aren't severe enough to warrant an error and termination of the function.  Warning messages are always written to <code>stderr</code>.  See <code>log::toFile</code> for information about writing log messages to files.  This also colorizes the output when <code>$LOG_COLOR</code> is set to a non-empty value.</p>
+<ul dir="auto">
+<li>$@         - The text to log.  Arguments are appended into a single line.</li>
+<li>$LOG_COLOR - When set to a non-empty string the output is colorized.</li>
+</ul>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="if [[ -f /some/file ]]; then
+    log::warn &quot;File exists when it should not.&quot;
+    rm /some/file
+fi"><pre class="notranslate"><code>if [[ -f /some/file ]]; then
+    log::warn "File exists when it should not."
+    rm /some/file
+fi
+</code></pre></div>
+<p dir="auto">Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The functions and their output are the same as in 1.0.1. Version 2.0.0 is packaged for bpm 2:</p>
+<ul dir="auto">
+<li>It needs bpm 2.0.0 or newer (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code>). Install bpm 2 and depend on <code>log=^2.0.0</code>.</li>
+<li><code>liblog</code> no longer runs <code>. bpm</code>, <code>bpm::include array</code> and <code>bpm::include string</code> when it is loaded. <code>bpm::include log</code> loads them (and their dependencies) from <code>bpm.ini</code>. If you source <code>liblog</code> yourself, source <code>libis</code>, <code>libassign</code>, <code>libstrict</code>, <code>libarray</code> and <code>libstring</code> first.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>
+</article></div>

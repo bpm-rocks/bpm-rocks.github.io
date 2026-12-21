@@ -1,0 +1,173 @@
+<!-- bpm-readme url=https://github.com/bpm-rocks/parallel/archive/refs/tags/2.0.1.tar.gz status=ok -->
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">BPM Library: Parallel</h1><a id="user-content-bpm-library-parallel" class="anchor" aria-label="Permalink: BPM Library: Parallel" href="#bpm-library-parallel"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Run several commands or functions at once with only Bash: queue jobs, then wait for all of them and get their status codes. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/assign">assign</a> library.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include parallel
+
+download() {
+    curl -fsSL -o &quot;${1##*/}&quot; &quot;$1&quot;
+}
+
+for url in &quot;$@&quot;; do
+    parallel::run download &quot;$url&quot;   # waits when PARALLEL_JOBS are running
+done
+
+parallel::finish codes
+echo &quot;$? failed, status codes: ${codes[*]}&quot;"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include parallel
+
+download() {
+    curl -fsSL -o "${1##*/}" "$1"
+}
+
+for url in "$@"; do
+    parallel::run download "$url"   # waits when PARALLEL_JOBS are running
+done
+
+parallel::finish codes
+echo "$? failed, status codes: ${codes[*]}"
+</code></pre></div>
+<p dir="auto"><code>PARALLEL_JOBS</code> limits how many jobs run at once; it defaults to the number of CPUs. Control-C stops every job.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Add to your <code>bpm.ini</code> file the following dependency.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[dependencies]
+parallel=^2.0.0"><pre class="notranslate"><code>[dependencies]
+parallel=^2.0.0
+</code></pre></div>
+<p dir="auto">Run <code>bpm install</code> to add the library with <code>assign</code> and <code>is</code>. Finally, use it in your scripts.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include parallel"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include parallel
+</code></pre></div>
+<p dir="auto"><code>bpm::include parallel</code> loads <code>is</code> and <code>assign</code> first. Programs that use it can be built into one file with <code>bpm bundle</code>. Without bpm, source <code>libis</code>, <code>libassign</code> and then <code>libparallel</code>.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>Bash 3.2 or newer. <code>wait -n</code> is used on Bash 4.3 and newer; older versions check the jobs once a second. The version is read from <code>BASH_VERSINFO</code>, so nothing is run to find out.</li>
+<li>Works in scripts that use strict mode (<code>set -eEu -o pipefail</code>, <code>set -u</code>, an ERR trap, or <a href="https://github.com/bpm-rocks/strict">strict</a>'s <code>strict::mode</code>): the library itself never sets off the trap or stops the script. Jobs inherit these settings, so a failing job still runs the ERR trap in its own subshell.</li>
+<li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x installs parallel 1.x.</li>
+<li><a href="https://github.com/bpm-rocks/assign">assign</a> <code>^2.0.0</code>, which needs <a href="https://github.com/bpm-rocks/is">is</a>.</li>
+<li><code>parallel::maxJobs</code> reads <code>/proc/cpuinfo</code> with <code>grep</code>, or runs <code>sysctl -n hw.ncpu</code>; set <code>PARALLEL_JOBS</code> to skip it. Loading the library runs no commands.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>PARALLEL_JOBS</code></h2><a id="user-content-parallel_jobs" class="anchor" aria-label="Permalink: PARALLEL_JOBS" href="#parallel_jobs"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The number of jobs to run at once. Leave blank to auto detect. Only a whole number is used; anything else also means to auto detect.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>PARALLEL_JOB_LIST</code></h2><a id="user-content-parallel_job_list" class="anchor" aria-label="Permalink: PARALLEL_JOB_LIST" href="#parallel_job_list"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Don't modify this list. It's tracking the PIDs of every job running in the background.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>PARALLEL_JOB_STATUS_LIST</code></h2><a id="user-content-parallel_job_status_list" class="anchor" aria-label="Permalink: PARALLEL_JOB_STATUS_LIST" href="#parallel_job_status_list"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">An array containing the list of status codes returned by the backgrounded jobs. This can be reset with <code>parallel::resetStatusCodes</code> and is automatically wiped out with <code>parallel::finish</code>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>PARALLEL_OLD_INT_TRAP</code></h2><a id="user-content-parallel_old_int_trap" class="anchor" aria-label="Permalink: PARALLEL_OLD_INT_TRAP" href="#parallel_old_int_trap"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Preserves the old SIGINT trap. This library layers on top of the SIGINT trap. If you need to also layer your own functionality on top of this library, don't just use <code>trap your_handler SIGINT</code> but instead make sure to also call the previous SIGINT trap as well.</p>
+<p dir="auto">Do not modify this variable yourself.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>PARALLEL_WAIT_METHOD</code></h2><a id="user-content-parallel_wait_method" class="anchor" aria-label="Permalink: PARALLEL_WAIT_METHOD" href="#parallel_wait_method"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The method to use when waiting for jobs to finish: <code>wait</code> uses <code>wait -n</code>, which is faster but only exists in Bash 4.3 and newer, and <code>sleep</code> checks the jobs once a second. Leave blank to pick from the version of Bash the first time <code>parallel::wait</code> runs. Set it yourself after loading the library to choose one.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>parallel::curateJobList()</code></h2><a id="user-content-parallelcuratejoblist" class="anchor" aria-label="Permalink: parallel::curateJobList()" href="#parallelcuratejoblist"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Checks that all of the backgrounded jobs are still running. If they are not, this will remove them from the list and add their status codes to <code>PARALLEL_JOB_STATUS_LIST</code>.</p>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="parallel::curateJobList"><pre class="notranslate"><code>parallel::curateJobList
+</code></pre></div>
+<p dir="auto">Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>parallel::finish()</code></h2><a id="user-content-parallelfinish" class="anchor" aria-label="Permalink: parallel::finish()" href="#parallelfinish"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Wait for all jobs to complete. Resets the status code array. Returns the number of failures. Removes the SIGINT trap that was added in <code>parallel::run</code>, putting back the trap that was there before.</p>
+<ul dir="auto">
+<li>$1 - Destination variable for the status code array, optional. Must be a plain variable name.</li>
+</ul>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="parallel::run true
+parallel::run false
+parallel::finish codes
+echo &quot;$? failures, status codes: ${codes[*]}&quot;"><pre class="notranslate"><code>parallel::run true
+parallel::run false
+parallel::finish codes
+echo "$? failures, status codes: ${codes[*]}"
+</code></pre></div>
+<p dir="auto">Returns the number of failures, up to 127. Returns 1 without assigning anything when the destination is not a plain variable name.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>parallel::intTrap()</code></h2><a id="user-content-parallelinttrap" class="anchor" aria-label="Permalink: parallel::intTrap()" href="#parallelinttrap"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">SIGINT trap handler for parallelized operations.  Stop running jobs and send SIGINT to all children. <code>parallel::run</code> sets this trap up and saves the previous trap in <code>PARALLEL_OLD_INT_TRAP</code>.</p>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# This is what parallel::run does.
+trap parallel::intTrap SIGINT"><pre class="notranslate"><code># This is what parallel::run does.
+trap parallel::intTrap SIGINT
+</code></pre></div>
+<p dir="auto">Returns nothing.  Restores the previous SIGINT trap, then runs it. When there was no previous trap, resends SIGINT to the current process.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>parallel::maxJobs()</code></h2><a id="user-content-parallelmaxjobs" class="anchor" aria-label="Permalink: parallel::maxJobs()" href="#parallelmaxjobs"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Determines the number of parallel jobs that should be executed. This is executed automatically by the library. It returns the number of CPU processors, defaulting to at least 1.</p>
+<p dir="auto">Example:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="PARALLEL_JOBS=$(parallel::maxJobs)"><pre class="notranslate"><code>PARALLEL_JOBS=$(parallel::maxJobs)
+</code></pre></div>
+<p dir="auto">Writes the number of jobs to stdout. Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>parallel::resetStatusCodes()</code></h2><a id="user-content-parallelresetstatuscodes" class="anchor" aria-label="Permalink: parallel::resetStatusCodes()" href="#parallelresetstatuscodes"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Clears the list of status codes collected from finished jobs, which is kept in <code>PARALLEL_JOB_STATUS_LIST</code>. <code>parallel::finish</code> calls this after reading the codes. Call it yourself to start counting failures again without waiting for the running jobs.</p>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="parallel::resetStatusCodes"><pre class="notranslate"><code>parallel::resetStatusCodes
+</code></pre></div>
+<p dir="auto">Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>parallel::run()</code></h2><a id="user-content-parallelrun" class="anchor" aria-label="Permalink: parallel::run()" href="#parallelrun"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Run one or more jobs in subshells in parallel. Output from each job is currently intermingled, but that behavior may change in the future. The number of jobs that should execute at once is controlled by the PARALLEL_JOBS variable, which will default to the number of CPU cores detected.</p>
+<ul dir="auto">
+<li>$@ - Command to run.</li>
+</ul>
+<p dir="auto">All commands execute in a subshell and are unable to affect the parent's environment. The arguments are passed as-is and are never evaluated as code, so <code>parallel::run myFunction "$untrusted"</code> is safe. Standard input for the job is <code>/dev/null</code>. SIGINT is caught and is sent to all executing commands. This helps Control-C abort everything as it should. The status code of the command is collected by <code>parallel::finish</code>. This trap is removed when you use <code>parallel::finish</code>.</p>
+<p dir="auto">If you intend to trap SIGINT, please set that trap up before you call <code>parallel::run</code> and only change it again after <code>parallel::finish</code>.</p>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content=" # Sample function
+ sleepABit() {
+     echo &quot;About to sleep for $1 seconds&quot;
+     sleep &quot;$1&quot;
+     echo &quot;Done sleeping $1 seconds&quot;
+ }
+
+ # Explicitly set a limit for this example
+ PARALLEL_JOBS=1
+
+ # Run a job. This executes in the background.
+ parallel::run sleepABit 5
+
+ # Run a second job. This stalls until any previous jobs finishes.
+ parallel::run sleepABit 3
+
+ # Wait for all jobs to be complete
+ parallel::finish
+
+ # At this point, all jobs have finished."><pre class="notranslate"><code> # Sample function
+ sleepABit() {
+     echo "About to sleep for $1 seconds"
+     sleep "$1"
+     echo "Done sleeping $1 seconds"
+ }
+
+ # Explicitly set a limit for this example
+ PARALLEL_JOBS=1
+
+ # Run a job. This executes in the background.
+ parallel::run sleepABit 5
+
+ # Run a second job. This stalls until any previous jobs finishes.
+ parallel::run sleepABit 3
+
+ # Wait for all jobs to be complete
+ parallel::finish
+
+ # At this point, all jobs have finished.
+</code></pre></div>
+<p dir="auto">Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>parallel::wait()</code></h2><a id="user-content-parallelwait" class="anchor" aria-label="Permalink: parallel::wait()" href="#parallelwait"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Waits for at least one job to complete. Used internally a lot. A user of this library would be better served by looking at <code>parallel::finish</code>.</p>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="parallel::run sleep 10
+parallel::wait"><pre class="notranslate"><code>parallel::run sleep 10
+parallel::wait
+</code></pre></div>
+<p dir="auto">Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The functions and their results are the same as in 1.1.0. Version 2.0.0 is packaged for bpm 2:</p>
+<ul dir="auto">
+<li>It needs bpm 2.0.0 or newer (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code>). Install bpm 2 and depend on <code>parallel=^2.0.0</code>.</li>
+<li><code>libparallel</code> no longer runs <code>. bpm</code> and <code>bpm::include assign</code> when it is loaded. <code>bpm::include parallel</code> loads <code>assign</code> (and <code>is</code>) from <code>bpm.ini</code>. If you source <code>libparallel</code> yourself, source <code>libis</code> and <code>libassign</code> first.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>
+</article></div>

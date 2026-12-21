@@ -1,0 +1,394 @@
+<!-- bpm-readme url=https://github.com/tests-always-included/mo/archive/refs/tags/4.1.0.tar.gz status=ok -->
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Mo - Mustache Templates in Bash</h1><a id="user-content-mo---mustache-templates-in-bash" class="anchor" aria-label="Permalink: Mo - Mustache Templates in Bash" href="#mo---mustache-templates-in-bash"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><code>mo</code> fills in <a href="https://mustache.github.io/" rel="nofollow">Mustache</a> templates with data from the Bash environment. It is written in pure Bash, runs on Bash 3.2 and newer, and is a single file that you can run as a command or load into your own scripts.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="$ cat demo/fun-trip.mo
+Hello, {{NAME}}.
+
+I hope your {{TIME_PERIOD}} was fun.
+
+$ NAME=Tyler TIME_PERIOD=weekend ./mo demo/fun-trip.mo
+Hello, Tyler.
+
+I hope your weekend was fun."><pre class="notranslate"><code>$ cat demo/fun-trip.mo
+Hello, {{NAME}}.
+
+I hope your {{TIME_PERIOD}} was fun.
+
+$ NAME=Tyler TIME_PERIOD=weekend ./mo demo/fun-trip.mo
+Hello, Tyler.
+
+I hope your weekend was fun.
+</code></pre></div>
+<p dir="auto">Sections, loops over arrays, functions, partials and more are described below. The <a href="demo/">demo scripts</a> have more examples.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installation</h2><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Download the file</h3><a id="user-content-download-the-file" class="anchor" aria-label="Permalink: Download the file" href="#download-the-file"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><code>mo</code> is one self-contained file. Put it in a folder in your <code>PATH</code>, such as <code>~/.local/bin/</code> or <code>/usr/local/bin/</code>.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="curl -sSL https://raw.githubusercontent.com/tests-always-included/mo/master/mo -o mo
+chmod +x mo
+mv mo ~/.local/bin/
+echo &quot;works&quot; | mo"><pre class="notranslate"><code>curl -sSL https://raw.githubusercontent.com/tests-always-included/mo/master/mo -o mo
+chmod +x mo
+mv mo ~/.local/bin/
+echo "works" | mo
+</code></pre></div>
+<p dir="auto">To pin a release, use the tag instead of <code>master</code>, such as <code>.../mo/4.1.0/mo</code>. The same file can be copied into a project and sourced; see <a href="#using-mo-in-a-script">Using mo in a script</a>.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">bpm</h3><a id="user-content-bpm" class="anchor" aria-label="Permalink: bpm" href="#bpm"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a href="https://github.com/bpm-rocks/bpm">bpm</a> 2.x installs the <code>mo</code> command into <code>bpm-modules/.bin/</code> and lets scripts load the <code>mo</code> function.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="bpm install mo
+
+# In a script
+. bpm
+bpm::include mo
+echo &quot;Hi {{NAME}}&quot; | NAME=you mo"><pre class="notranslate"><code>bpm install mo
+
+# In a script
+. bpm
+bpm::include mo
+echo "Hi {{NAME}}" | NAME=you mo
+</code></pre></div>
+<p dir="auto"><code>bpm::include mo</code> loads <code>libmo</code>, which only defines functions and variables. <code>bpm bundle</code> can build <code>mo</code> into your own single-file script: list <code>mo</code> in your <code>bpm.ini</code> <code>[dependencies]</code> and keep the <code>bpm::include mo</code> line.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">bpkg</h3><a id="user-content-bpkg" class="anchor" aria-label="Permalink: bpkg" href="#bpkg"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a href="https://github.com/bpkg/bpkg">bpkg</a> installs <code>mo</code> into <code>deps/bin/</code> for a project, or with <code>-g</code> into <code>~/.local/bin/</code> (<code>/usr/local/bin/</code> for root).</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="bpkg install tests-always-included/mo
+bpkg install -g tests-always-included/mo"><pre class="notranslate"><code>bpkg install tests-always-included/mo
+bpkg install -g tests-always-included/mo
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Docker</h3><a id="user-content-docker" class="anchor" aria-label="Permalink: Docker" href="#docker"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Images are published to the GitHub Container Registry for each release. Templates come from stdin or from files you mount; variables come from <code>-e</code>.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="echo 'Hi {{NAME}}' | docker run --rm -i -e NAME=you ghcr.io/tests-always-included/mo:4.1.0
+docker run --rm -v &quot;$PWD:/data&quot; -e NAME=you ghcr.io/tests-always-included/mo:4.1.0 /data/template"><pre class="notranslate"><code>echo 'Hi {{NAME}}' | docker run --rm -i -e NAME=you ghcr.io/tests-always-included/mo:4.1.0
+docker run --rm -v "$PWD:/data" -e NAME=you ghcr.io/tests-always-included/mo:4.1.0 /data/template
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Command line</h2><a id="user-content-command-line" class="anchor" aria-label="Permalink: Command line" href="#command-line"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="mo [OPTIONS] [FILE ...]"><pre class="notranslate"><code>mo [OPTIONS] [FILE ...]
+</code></pre></div>
+<p dir="auto">Each FILE is rendered in turn and written to stdout. Without files, the template is read from stdin.</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--allow-function-arguments</code></td>
+<td>Pass the arguments in a tag to the function as <code>$1</code>, <code>$2</code> and so on. Same as <code>MO_ALLOW_FUNCTION_ARGUMENTS</code>.</td>
+</tr>
+<tr>
+<td><code>-d</code>, <code>--debug</code></td>
+<td>Write debug information to stderr. Same as <code>MO_DEBUG</code>.</td>
+</tr>
+<tr>
+<td><code>-u</code>, <code>--fail-not-set</code></td>
+<td>Fail when a variable is not set, instead of using an empty string. Same as <code>MO_FAIL_ON_UNSET</code>.</td>
+</tr>
+<tr>
+<td><code>-x</code>, <code>--fail-on-function</code></td>
+<td>Fail when a function returns a non-zero status. Same as <code>MO_FAIL_ON_FUNCTION</code>.</td>
+</tr>
+<tr>
+<td><code>-f</code>, <code>-p</code>, <code>--fail-on-file</code></td>
+<td>Fail when a file or partial does not exist. Same as <code>MO_FAIL_ON_FILE</code>.</td>
+</tr>
+<tr>
+<td><code>-e</code>, <code>--false</code></td>
+<td>Treat the string "false" as empty in sections. Same as <code>MO_FALSE_IS_EMPTY</code>.</td>
+</tr>
+<tr>
+<td><code>-s=FILE</code>, <code>--source=FILE</code></td>
+<td>Source FILE (a Bash script with variable assignments) before rendering. Can be used more than once. Fails when FILE does not exist.</td>
+</tr>
+<tr>
+<td><code>-o=DELIM</code>, <code>--open=DELIM</code></td>
+<td>Set the opening delimiter. Default <code>{{</code>.</td>
+</tr>
+<tr>
+<td><code>-c=DELIM</code>, <code>--close=DELIM</code></td>
+<td>Set the closing delimiter. Default <code>}}</code>.</td>
+</tr>
+<tr>
+<td><code>-h</code>, <code>--help</code></td>
+<td>Show the help and <code>MO_VERSION</code>.</td>
+</tr>
+<tr>
+<td><code>--</code></td>
+<td>The arguments after this are files, even if they start with <code>-</code>.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><code>mo</code> exits with 1 on errors, such as an unknown option, an unbalanced tag, a section that is not closed, or one of the failures turned on above. With <code>--fail-on-function</code>, it exits with the function's status.</p>
+<p dir="auto">Errors are written to stderr, most with the template text near the problem:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="$ echo 'Hi {{#name}}there' | mo
+ERROR: Unclosed section: {{#name}}
+ERROR STARTS NEAR: $'{{#name}}there\n'"><pre class="notranslate"><code>$ echo 'Hi {{#name}}there' | mo
+ERROR: Unclosed section: {{#name}}
+ERROR STARTS NEAR: $'{{#name}}there\n'
+</code></pre></div>
+<p dir="auto">The whole output is rendered before any of it is written, so after an error nothing is written to stdout. When <code>mo</code> is loaded into a script, the <code>mo</code> function returns 1 instead, because it runs in a subshell. An error in a template that a function renders with <code>mo::parse</code> makes that function fail; see <code>--fail-on-function</code>.</p>
+<p dir="auto">A command can only receive exported strings in its environment. To use arrays and functions, load <code>mo</code> into your script instead.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Using mo in a script</h2><a id="user-content-using-mo-in-a-script" class="anchor" aria-label="Permalink: Using mo in a script" href="#using-mo-in-a-script"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Sourcing the <code>mo</code> file defines the <code>mo</code> function and its helpers and runs nothing. Then set up your data and call <code>mo</code> like the command. The <code>mo</code> function runs in a subshell, so it does not change your variables or shell options.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. ./mo   # or: . bpm; bpm::include mo
+
+ARRAY=(one two &quot;three three three&quot;)
+greet() { printf 'Hello'; }   # The output is used as is, newlines too
+
+mo &lt;&lt;'EOF'
+{{greet}}! The items:
+{{#ARRAY}}
+* {{.}}
+{{/ARRAY}}
+EOF"><pre class="notranslate"><code>#!/usr/bin/env bash
+. ./mo   # or: . bpm; bpm::include mo
+
+ARRAY=(one two "three three three")
+greet() { printf 'Hello'; }   # The output is used as is, newlines too
+
+mo &lt;&lt;'EOF'
+{{greet}}! The items:
+{{#ARRAY}}
+* {{.}}
+{{/ARRAY}}
+EOF
+</code></pre></div>
+<p dir="auto"><code>libmo</code> in this repository is the library alone; the <code>mo</code> file is <code>libmo</code> plus the few lines that run the command. Either one can be sourced. Functions and variables are namespaced: <code>mo</code> uses functions named <code>mo::*</code>, variables named <code>MO_*</code>, and local variables named <code>mo[A-Z]*</code>. <code>mo</code> and <code>mo::parse</code> are public; the other functions may change. See <a href="API.md">API.md</a>.</p>
+<p dir="auto">Inside a function called from a template, <code>mo::parse</code> renders a string with the current delimiters:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="mo::parse result &quot;Hello, {{username}}&quot;
+echo -n &quot;$result&quot;"><pre class="notranslate"><code>mo::parse result "Hello, {{username}}"
+echo -n "$result"
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Templates</h2><a id="user-content-templates" class="anchor" aria-label="Permalink: Templates" href="#templates"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><code>mo</code> supports these Mustache features, plus a few of its own.</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{{name}}</code></td>
+<td>The value of the variable, or the output of the function <code>name</code>. Arrays are joined with commas.</td>
+</tr>
+<tr>
+<td><code>{{#name}}...{{/name}}</code></td>
+<td>A section. Shown when the value is not empty; repeated for each element of an array (<code>{{.}}</code> is the element, <code>{{@key}}</code> its index or key). When <code>name</code> is a function, the function is called with the section's unrendered content on stdin and its output is used.</td>
+</tr>
+<tr>
+<td><code>{{^name}}...{{/name}}</code></td>
+<td>An inverted section, shown when the value is empty, unset, or an empty array.</td>
+</tr>
+<tr>
+<td><code>{{! comment }}</code></td>
+<td>A comment.</td>
+</tr>
+<tr>
+<td><code>{{&gt; file}}</code></td>
+<td>A partial; see <a href="#partials">Partials</a>.</td>
+</tr>
+<tr>
+<td><code>{{=&lt;% %&gt;=}}</code></td>
+<td>Change the delimiters.</td>
+</tr>
+<tr>
+<td><code>{{{name}}}</code>, <code>{{&amp;name}}</code></td>
+<td>Same as <code>{{name}}</code>; see below for what braces do. <code>mo</code> never HTML-escapes.</td>
+</tr>
+<tr>
+<td><code>{{name.key}}</code></td>
+<td>An element of an indexed or associative array, such as <code>{{list.0}}</code> or <code>{{config.host}}</code>. Keys may contain dots. A name with an empty key, such as <code>{{list.}}</code>, is unset.</td>
+</tr>
+<tr>
+<td><code>{{@key}}</code></td>
+<td>The index or key of the current element in a loop.</td>
+</tr>
+<tr>
+<td><code>{{func arg1 'arg2'}}</code></td>
+<td>Call a function with arguments; see <a href="#functions">Functions</a>.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Lines that only hold a section, inverted section, comment, partial or delimiter tag, plus whitespace, are removed from the output, as the Mustache spec says.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Names, values, parentheses and braces</h3><a id="user-content-names-values-parentheses-and-braces" class="anchor" aria-label="Permalink: Names, values, parentheses and braces" href="#names-values-parentheses-and-braces"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Inside a tag, a bare word is a name to look up, <code>'single quoted'</code> text is a value, and <code>"double quoted"</code> text is a value with these escapes: <code>\"</code>, <code>\b</code>, <code>\e</code>, <code>\f</code>, <code>\n</code>, <code>\r</code>, <code>\t</code>, <code>\v</code> (any other <code>\x</code> gives <code>x</code>). Several parts are joined together.</p>
+<p dir="auto">Parentheses compute a name: the parts are looked up, joined, and the result is used as a name. Braces compute a value: the parts are looked up and joined, and the result is used as is. This works in sections too.</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="var=abc
+user=admin
+admin=Administrator
+u=user
+abc=([0]=zero [1]=one [2]=two)
+declare -A URL=([a]=A1 [b]=B1)
+KEYS=(a b)"><pre>var=abc
+user=admin
+admin=Administrator
+u=user
+abc=([0]=zero [1]=one [2]=two)
+<span class="pl-k">declare</span> -A URL=([a]=A1 [b]=B1)
+KEYS=(a b)</pre></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Output</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{{var}}</code></td>
+<td><code>abc</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>{{var u}}</code></td>
+<td><code>abcuser</code></td>
+<td>Joined</td>
+</tr>
+<tr>
+<td><code>{{'var'}}</code></td>
+<td><code>var</code></td>
+<td>A value</td>
+</tr>
+<tr>
+<td><code>{{"a\tb"}}</code></td>
+<td><code>a	b</code></td>
+<td>A value with a tab</td>
+</tr>
+<tr>
+<td><code>{{{u}}}</code></td>
+<td><code>user</code></td>
+<td>The value of <code>u</code></td>
+</tr>
+<tr>
+<td><code>{{(u)}}</code></td>
+<td><code>admin</code></td>
+<td>The value of <code>u</code> used as a name, <code>{{user}}</code></td>
+</tr>
+<tr>
+<td><code>{{(var '.1')}}</code></td>
+<td><code>one</code></td>
+<td><code>{{abc.1}}</code></td>
+</tr>
+<tr>
+<td><code>{{#KEYS}}{{("URL." .)}} {{/KEYS}}</code></td>
+<td><code>A1 B1 </code></td>
+<td><code>{{URL.a}}</code>, then <code>{{URL.b}}</code></td>
+</tr>
+<tr>
+<td><code>{{#KEYS}}{{#("URL." .)}}[{{.}}]{{/("URL." .)}}{{/KEYS}}</code></td>
+<td><code>[A1][B1]</code></td>
+<td>A section with a computed name; <code>{{.}}</code> is its value</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">A section with a computed name uses the computed name: it loops when the name is an array, calls the function when it is a function, and otherwise is shown when the value is not empty. The closing tag repeats the opening tag's text.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Functions</h3><a id="user-content-functions" class="anchor" aria-label="Permalink: Functions" href="#functions"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">A function named in a tag is called in a subshell and its output is used, so it can not change variables for the rest of the template. Its output is not rendered again; call <code>mo::parse</code> in the function to do that.</p>
+<p dir="auto">Arguments in the tag are evaluated like the parts above, so <code>{{myfunc 'foo' name}}</code> passes the text <code>foo</code> and the value of <code>name</code>. They are in the <code>MO_FUNCTION_ARGS</code> array. With <code>--allow-function-arguments</code> (or <code>MO_ALLOW_FUNCTION_ARGUMENTS</code>), they are also passed as <code>$1</code>, <code>$2</code> and so on; this is off by default because the arguments come from the template. Functions run with <code>set -eEu -o pipefail</code>, as <code>mo</code> does, so use <code>${1-}</code> for arguments that may be missing.</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="myfunc() {
+    echo &quot;${MO_FUNCTION_ARGS[0]}, ${MO_FUNCTION_ARGS[1]}&quot;   # always works
+    echo &quot;${1-}, ${2-}&quot;                                     # needs --allow-function-arguments
+}"><pre><span class="pl-en">myfunc</span>() {
+    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${MO_FUNCTION_ARGS[0]}</span>, <span class="pl-smi">${MO_FUNCTION_ARGS[1]}</span><span class="pl-pds">"</span></span>   <span class="pl-c"><span class="pl-c">#</span> always works</span>
+    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${1-}</span>, <span class="pl-smi">${2-}</span><span class="pl-pds">"</span></span>                                     <span class="pl-c"><span class="pl-c">#</span> needs --allow-function-arguments</span>
+}</pre></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Partials</h3><a id="user-content-partials" class="anchor" aria-label="Permalink: Partials" href="#partials"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><code>{{&gt; file}}</code> renders another template file in place, indented like the tag when the tag is alone on its line. The file name is relative to the directory of the file that has the tag. For a template read from stdin, that is the current directory. Files named on the command line are loaded the same way, so their partials are found next to them.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="templates/page       contains {{&gt; parts/header}}
+templates/parts/header  contains {{&gt; logo}}, which loads templates/parts/logo"><pre class="notranslate"><code>templates/page       contains {{&gt; parts/header}}
+templates/parts/header  contains {{&gt; logo}}, which loads templates/parts/logo
+</code></pre></div>
+<p dir="auto">A missing partial is an empty string, or an error with <code>--fail-on-file</code>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Environment variables</h2><a id="user-content-environment-variables" class="anchor" aria-label="Permalink: Environment variables" href="#environment-variables"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MO_ALLOW_FUNCTION_ARGUMENTS</code></td>
+<td>When not empty, functions also get their arguments as <code>$1</code>, <code>$2</code> and so on.</td>
+</tr>
+<tr>
+<td><code>MO_DEBUG</code></td>
+<td>When not empty, write debug information to stderr.</td>
+</tr>
+<tr>
+<td><code>MO_FAIL_ON_FILE</code></td>
+<td>When not empty, fail when a file or partial does not exist.</td>
+</tr>
+<tr>
+<td><code>MO_FAIL_ON_FUNCTION</code></td>
+<td>When not empty, fail when a function returns a non-zero status.</td>
+</tr>
+<tr>
+<td><code>MO_FAIL_ON_UNSET</code></td>
+<td>When not empty, fail when a variable is not set.</td>
+</tr>
+<tr>
+<td><code>MO_FALSE_IS_EMPTY</code></td>
+<td>When not empty, the string "false" is empty in sections.</td>
+</tr>
+<tr>
+<td><code>MO_FUNCTION_ARGS</code></td>
+<td>Set for functions: the arguments from the tag.</td>
+</tr>
+<tr>
+<td><code>MO_VERSION</code></td>
+<td>The version of <code>mo</code> that is loaded.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">These are used by <code>mo</code> while rendering; functions may read them: <code>MO_CURRENT</code> (the name <code>{{.}}</code> refers to), <code>MO_OPEN_DELIMITER</code>, <code>MO_CLOSE_DELIMITER</code> and their <code>_DEFAULT</code> values, <code>MO_PARSED</code>, <code>MO_UNPARSED</code>, <code>MO_STANDALONE_CONTENT</code> and <code>MO_ORIGINAL_COMMAND</code> (the file that <code>--help</code> is read from).</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Bash 3.2 and other limits</h2><a id="user-content-bash-32-and-other-limits" class="anchor" aria-label="Permalink: Bash 3.2 and other limits" href="#bash-32-and-other-limits"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>Bash 3.2, the version that macOS ships, has no associative arrays, so <code>{{name.key}}</code> only works with indexed arrays there. Everything else works on Bash 3.2.</li>
+<li>Bash has no nested data: values are strings, and arrays hold strings.</li>
+<li>There is no top-level object, so <code>{{.}}</code> only means something inside a section.</li>
+<li>No HTML escaping; <a href="https://mustache.github.io/mustache.5.html#Parents" rel="nofollow">Parents</a> and dynamic names from the newer Mustache spec are not supported.</li>
+<li>Functions run in a subshell, so a function can not keep state between calls.</li>
+<li><code>mo</code> needs <code>cat</code> and <code>dirname</code>, besides Bash.</li>
+</ul>
+<p dir="auto"><code>run-spec</code> runs the official <a href="https://github.com/mustache/spec">Mustache spec</a>; <code>run-spec.js</code> lists the spec tests that are skipped or changed for these reasons.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Security</h2><a id="user-content-security" class="anchor" aria-label="Permalink: Security" href="#security"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Versions before 4.0.0 could run array indexes from a template as code; see the <a href="https://github.com/tests-always-included/mo/security/advisories/GHSA-9jcx-x4jr-8vhc">security advisory</a>. Render templates that you trust. Template text is not run as code, but a template can read any variable in the environment, call any shell function that is defined (with <code>--allow-function-arguments</code>, with arguments it chooses), and include any file the user can read as a partial, such as <code>{{&gt; /etc/passwd}}</code>. <code>--source=FILE</code> runs FILE as Bash. Run <code>mo</code> in a clean environment (<code>env -i</code>) when the data should be limited.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Changes in 4.1.0</h2><a id="user-content-changes-in-410" class="anchor" aria-label="Permalink: Changes in 4.1.0" href="#changes-in-410"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>A section that is not closed, such as <code>{{#name}}</code> with no <code>{{/name}}</code>, is an error. This was never valid Mustache; before, the template was rendered as if the section ended at the end of the template.</li>
+<li>A closing tag that does not match shows the tag that was expected, such as <code>Unbalanced closing tag, expected: {{/name}}</code>.</li>
+<li>Delimiters can be changed inside a section. Before, a section with <code>{{=&lt;% %&gt;=}}</code> inside it failed with "Unbalanced close tag".</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Upgrading from 3.x</h2><a id="user-content-upgrading-from-3x" class="anchor" aria-label="Permalink: Upgrading from 3.x" href="#upgrading-from-3x"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>A section with a computed name, such as <code>{{#("URL." key)}}</code>, now uses the computed name. Before, it used the first part of the name literally, so <code>{{.}}</code> inside it gave the whole array.</li>
+<li>A name with an empty key, such as <code>{{list.}}</code>, is unset (an error with <code>--fail-not-set</code>). Before, it was the whole array joined with commas.</li>
+<li>Keys of associative arrays may contain dots: <code>{{hosts.foo.com}}</code> and <code>{{.}}</code> in a loop give the value of the key <code>foo.com</code>. Before, the key was cut at the first dot.</li>
+<li>An array used as a value keeps elements with spaces whole (<code>one two,three</code>, not <code>one,two,three</code>), and an empty array is empty instead of an error.</li>
+<li>Array indexes from a template are never run as code. Before, a template such as <code>{{list.`command`}}</code> ran the command when <code>list</code> was an array. An index of an indexed array must be a number: <code>{{list.x}}</code> is empty instead of using the variable <code>x</code> as a number.</li>
+<li><code>-f</code> works as the short form of <code>--fail-on-file</code>, as <code>--help</code> always said; <code>-p</code> still works.</li>
+<li>The Docker image passes its arguments to <code>mo</code>, so <code>docker run IMAGE file</code> and <code>docker run IMAGE --help</code> work.</li>
+<li>bpm installs <code>sourced</code> with <code>mo</code>; it is only used by the <code>mo</code> command.</li>
+</ul>
+<p dir="auto">Running <code>mo</code>, sourcing the <code>mo</code> file, <code>bpm::include mo</code> and the options work as before.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Developing</h2><a id="user-content-developing" class="anchor" aria-label="Permalink: Developing" href="#developing"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The library is <code>libmo</code>; the <code>mo</code> command is built from <code>src/mo</code> with <a href="https://github.com/bpm-rocks/bpm">bpm</a> and is committed, so users do not need bpm.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="bpm install       # Gets sourced, which is built into mo
+bpm run build     # Builds mo from src/mo and libmo
+./run-tests       # Runs the tests in tests/
+./run-spec        # Runs the Mustache spec; needs Node.js and git
+./make-api-doc &gt; API.md   # Needs tomdoc.sh"><pre class="notranslate"><code>bpm install       # Gets sourced, which is built into mo
+bpm run build     # Builds mo from src/mo and libmo
+./run-tests       # Runs the tests in tests/
+./run-spec        # Runs the Mustache spec; needs Node.js and git
+./make-api-doc &gt; API.md   # Needs tomdoc.sh
+</code></pre></div>
+<p dir="auto">Please add a test that shows a bug before fixing it, keep the code working on Bash 3.2, and check it with <a href="https://github.com/koalaman/shellcheck">ShellCheck</a>. Set <code>MO_DEBUG=1</code> to see what the parser does. CI runs the tests on Bash 5 and on Bash 3.2 in Docker.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><code>mo</code> is licensed under the MIT license with additional non-advertising and acknowledgment clauses: the copyright holders' names may not be used to promote products without permission, and documentation for redistributions must include the acknowledgment given in the license. See <a href="LICENSE.md">LICENSE.md</a> for the full text.</p>
+</article></div>

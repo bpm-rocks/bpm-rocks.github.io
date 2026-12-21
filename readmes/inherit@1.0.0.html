@@ -1,0 +1,142 @@
+<!-- bpm-readme url=https://github.com/bpm-rocks/inherit/archive/refs/tags/1.0.0.tar.gz status=ok -->
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">BPM Library: Inherit</h1><a id="user-content-bpm-library-inherit" class="anchor" aria-label="Permalink: BPM Library: Inherit" href="#bpm-library-inherit"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Share bpm libraries, functions and variables with new Bash processes, such as <code>bash -c</code>, <code>xargs</code> and <code>find -exec</code>. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> 2 for packaging.</p>
+<p dir="auto">Subshells (<code>$(...)</code>, <code>( ... )</code> and pipelines) are copies of your script, so they already have every function and variable. A new Bash process does not: <code>bash -c</code>, another Bash script, or Bash started by <code>xargs</code> or <code>find -exec</code> starts empty. This library fixes that.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include inherit
+bpm::include log
+inherit::libraries log
+
+# Each &quot;bash&quot; here loads log and the libraries that log needs.
+find . -name '*.txt' -exec bash -c 'log::info &quot;Found $1&quot;' _ {} \;"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include inherit
+bpm::include log
+inherit::libraries log
+
+# Each "bash" here loads log and the libraries that log needs.
+find . -name '*.txt' -exec bash -c 'log::info "Found $1"' _ {} \;
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Add to your <code>bpm.ini</code> file the following dependency.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[dependencies]
+inherit=^1.0.0"><pre class="notranslate"><code>[dependencies]
+inherit=^1.0.0
+</code></pre></div>
+<p dir="auto">Run <code>bpm install</code> to add the library. Finally, use it in your scripts.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include inherit"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include inherit
+</code></pre></div>
+<p dir="auto"><code>inherit::libraries</code> needs bpm at run time, so the library is meant for bpm. <code>inherit::functions</code> and <code>inherit::variables</code> also work when <code>libinherit</code> is sourced on its own.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Which function to use</h1><a id="user-content-which-function-to-use" class="anchor" aria-label="Permalink: Which function to use" href="#which-function-to-use"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><code>inherit::libraries</code> is the one to use with bpm. It sets <code>BASH_ENV</code>, so every new non-interactive Bash loads bpm and the libraries again from their files, with their global variables (arrays too) and the libraries they need (from each library's <code>bpm.ini</code>), in the right order.</li>
+<li><code>inherit::functions</code> and <code>inherit::variables</code> export single functions and variables (<code>export -f</code> and <code>export</code>). Use them for your own functions, and in scripts made by <code>bpm bundle</code>.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Scripts made with <code>bpm bundle</code></h2><a id="user-content-scripts-made-with-bpm-bundle" class="anchor" aria-label="Permalink: Scripts made with bpm bundle" href="#scripts-made-with-bpm-bundle"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">A bundle has every library built in and works without bpm. A new process has nothing to load the libraries from, so in a bundle <code>inherit::libraries</code> prints an error, returns 2 and changes nothing (it sees that <code>bpm::include</code> is not defined). It does not try to export the bundled functions instead: it can not tell which functions and variables belong to which library, and arrays can not be exported, so children would break in confusing ways. Export what the children need yourself, including the functions of the libraries they need, and the variables:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="inherit::functions 'log::*' 'array::*' 'string::*' 'assign::*' 'is::*'
+inherit::variables 'LOG_*'"><pre class="notranslate"><code>inherit::functions 'log::*' 'array::*' 'string::*' 'assign::*' 'is::*'
+inherit::variables 'LOG_*'
+</code></pre></div>
+<p dir="auto"><code>bpm bundle</code> accepts the library. It warns that <code>inherit</code> uses <code>bpm::include</code>; that is the call that <code>inherit::libraries</code> skips in a bundle.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>bpm 2.0.0 or newer (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x is not supported.</li>
+<li>Bash 3.2 or newer. Tested with Bash 3.2 and 5.3.</li>
+<li>No runtime dependencies.</li>
+</ul>
+<p dir="auto">This is the first release, so there is nothing to upgrade from.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Caveats</h1><a id="user-content-caveats" class="anchor" aria-label="Permalink: Caveats" href="#caveats"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><code>BASH_ENV</code> is only read by non-interactive Bash: <code>bash -c</code>, Bash scripts and commands that start Bash. It is not read by interactive shells, by <code>sh</code> (dash, or Bash started as <code>sh</code> or with <code>--posix</code>), or by other shells.</li>
+<li>Exported functions also only work in Bash. Some shells, such as dash as <code>sh</code>, drop them, so a Bash started from <code>sh -c</code> does not get them. Bash in POSIX mode (<code>bash --posix</code>) reports an error for function names that are not plain words, such as <code>log::info</code>. Names with <code>::</code> work in Bash 3.2 to 5.</li>
+<li>Bash can not export arrays. <code>inherit::variables</code> skips them. <code>inherit::libraries</code> does not have this problem because the libraries set their arrays again when they load.</li>
+<li>With <code>inherit::libraries</code>, every Bash script that your script starts, directly or not, loads the libraries first. That costs a little time for each one, and it also applies to other programs' Bash scripts. Use <code>inherit::clear</code> when you no longer need it.</li>
+<li><code>env -i</code>, <code>sudo</code> and similar commands remove <code>BASH_ENV</code> and exported functions from the environment, so commands started by them do not get the libraries.</li>
+<li>Bash expands <code>$VAR</code>, <code>$(...)</code> and backquotes in <code>BASH_ENV</code>. <code>inherit::libraries</code> refuses paths with <code>$</code> or backquotes so this can not run code.</li>
+<li>Security: anything that can set environment variables for a Bash process, including <code>BASH_ENV</code> and exported functions, can run code in it. Do not pass an environment from untrusted sources to Bash, and keep in mind that the exported variables and functions are visible to every command your script starts.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>inherit::clear()</code></h2><a id="user-content-inheritclear" class="anchor" aria-label="Permalink: inherit::clear()" href="#inheritclear"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Stops new Bash processes from loading the libraries that <code>inherit::libraries</code> set up. <code>BASH_ENV</code> gets back the value it had before the first call to <code>inherit::libraries</code> (or is unset when none was exported), and <code>INHERIT_LIBRARIES</code>, <code>INHERIT_PREVIOUS_BASH_ENV</code> and <code>INHERIT_BPM</code> are unset.</p>
+<p dir="auto"><code>BASH_ENV</code> is only changed when it still points at inherit's loader, so a <code>BASH_ENV</code> that you set afterwards is kept. Functions and variables exported with <code>inherit::functions</code> and <code>inherit::variables</code> stay exported; use <code>export -n</code> or <code>export -fn</code> for those.</p>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="inherit::libraries log
+bash -c 'log::info &quot;This works&quot;'
+inherit::clear
+bash -c 'log::info &quot;This fails&quot;'"><pre class="notranslate"><code>inherit::libraries log
+bash -c 'log::info "This works"'
+inherit::clear
+bash -c 'log::info "This fails"'
+</code></pre></div>
+<p dir="auto">Returns true (0).</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>inherit::functions()</code></h2><a id="user-content-inheritfunctions" class="anchor" aria-label="Permalink: inherit::functions()" href="#inheritfunctions"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Exports every function whose name matches one of the glob patterns, so child Bash processes have them. This includes <code>bash -c</code>, scripts and commands started by <code>xargs</code> or <code>find -exec</code>, as long as they are Bash.</p>
+<ul dir="auto">
+<li>$@ - Glob patterns, such as <code>log::*</code>. Quote them so the shell does not expand them as file names.</li>
+</ul>
+<p dir="auto">Only functions that exist when this is called are exported. Exported functions are passed in the environment and only Bash reads them. Some shells, such as dash as <code>sh</code>, drop them, so a Bash started by those does not get them. Bash in POSIX mode (<code>bash --posix</code>) reports an error for names that are not plain words, such as <code>log::info</code>. A function that calls other functions needs those exported as well, and global variables it uses are not copied; <code>inherit::libraries</code> loads whole libraries instead.</p>
+<p dir="auto">The patterns are only compared with the names that <code>declare -F</code> lists, so nothing in a pattern is run or evaluated.</p>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# log::info needs functions from array, string, assign and is.
+inherit::functions 'log::*' 'array::*' 'string::*' 'assign::*' 'is::*'
+find . -name '*.txt' -exec bash -c 'log::info &quot;Found $1&quot;' _ {} \;"><pre class="notranslate"><code># log::info needs functions from array, string, assign and is.
+inherit::functions 'log::*' 'array::*' 'string::*' 'assign::*' 'is::*'
+find . -name '*.txt' -exec bash -c 'log::info "Found $1"' _ {} \;
+</code></pre></div>
+<p dir="auto">Returns true (0) when every pattern matched at least one function. Returns false (1) when no pattern was given, a pattern is empty or a pattern matched no function. Functions matched by the other patterns are still exported.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>inherit::libraries()</code></h2><a id="user-content-inheritlibraries" class="anchor" aria-label="Permalink: inherit::libraries()" href="#inheritlibraries"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Makes every new non-interactive Bash process load these bpm libraries, with their functions, their global variables (arrays too) and the libraries they need, in the right order. This covers <code>bash -c</code>, Bash scripts and Bash started by <code>xargs</code>, <code>find -exec</code> and similar commands. Subshells, such as <code>$(...)</code> and <code>( ... )</code>, already have everything and do not need this.</p>
+<ul dir="auto">
+<li>$@ - Names of bpm libraries, such as <code>log</code>.</li>
+</ul>
+<p dir="auto">The libraries are loaded here first with <code>bpm::include</code>, so a name that can not be loaded is reported now and not in every child. Include them in the script before calling this, as in the example: for a library that is not loaded yet, <code>bpm::include</code> searches from the current directory. Then these are exported:</p>
+<ul dir="auto">
+<li><code>BASH_ENV</code> - set to the <code>bash-env</code> file in this package. Bash runs that file when a non-interactive shell starts.</li>
+<li><code>INHERIT_LIBRARIES</code> - the library names, separated by spaces. Calling this again adds names that are not in the list yet.</li>
+<li><code>INHERIT_BPM</code> - full path of <code>bpm</code>, found on <code>PATH</code> now.</li>
+<li><code>INHERIT_PREVIOUS_BASH_ENV</code> - the exported <code>BASH_ENV</code> from before the first call, if there was one. The <code>bash-env</code> file runs it first, so it keeps working. Set <code>BASH_ENV</code> before the first call; changes made to it later are lost.</li>
+</ul>
+<p dir="auto">The <code>bash-env</code> file loads <code>bpm</code> from <code>INHERIT_BPM</code> and then includes each library with <code>bpm::include</code>, which looks for it starting at this package's folder (normally the same <code>bpm-modules</code> folder as the libraries the script uses), then in <code>~/.bpm</code> and the system folders.</p>
+<p dir="auto">This needs bpm 2: the script must have loaded bpm (<code>. bpm</code>), and the libraries' dependencies come from their <code>bpm.ini</code> files. A script made by <code>bpm bundle</code> has no <code>bpm</code> and no library files that a new process could load, so this returns 2 there and changes nothing. Use <code>inherit::functions</code> and <code>inherit::variables</code> instead.</p>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content=". bpm
+bpm::include inherit
+bpm::include log
+inherit::libraries log
+
+# Each &quot;bash&quot; here has log::info and the libraries it needs.
+printf '%s\n' one two | xargs -n 1 bash -c 'log::info &quot;Got $1&quot;' _"><pre class="notranslate"><code>. bpm
+bpm::include inherit
+bpm::include log
+inherit::libraries log
+
+# Each "bash" here has log::info and the libraries it needs.
+printf '%s\n' one two | xargs -n 1 bash -c 'log::info "Got $1"' _
+</code></pre></div>
+<p dir="auto">Returns true (0) on success. Returns false (1) when no name is given, a name has characters other than letters, numbers, <code>_</code> and <code>-</code>, or a library can not be loaded. Returns 2 when bpm is not loaded (as in a bundle), when the <code>bash-env</code> file is missing, when <code>bpm</code> is not on <code>PATH</code>, or when the path of the <code>bash-env</code> file or the exported <code>BASH_ENV</code> has <code>$</code> or a backquote in it (Bash expands those in <code>BASH_ENV</code>, the <code>bash-env</code> file does not). <code>BASH_ENV</code> and the <code>INHERIT_</code> variables are not changed when this does not return 0.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>inherit::variables()</code></h2><a id="user-content-inheritvariables" class="anchor" aria-label="Permalink: inherit::variables()" href="#inheritvariables"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Exports every variable whose name matches one of the glob patterns, so child processes have them.</p>
+<ul dir="auto">
+<li>$@ - Glob patterns, such as <code>LOG_*</code>. Quote them so the shell does not expand them as file names.</li>
+</ul>
+<p dir="auto">Bash can not export arrays (normal or associative), so arrays are skipped. Values are copied as they are now; later changes are exported too, because the variable stays exported. Unlike exported functions, exported variables reach every program, not only Bash.</p>
+<p dir="auto">The patterns are only compared with the names that <code>compgen -v</code> lists, so nothing in a pattern is run or evaluated.</p>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="inherit::libraries log
+LOG_COLOR=true
+inherit::variables 'LOG_*'
+bash -c 'log::info &quot;In color&quot;'"><pre class="notranslate"><code>inherit::libraries log
+LOG_COLOR=true
+inherit::variables 'LOG_*'
+bash -c 'log::info "In color"'
+</code></pre></div>
+<p dir="auto">Returns true (0) when every pattern matched at least one variable that is not an array. Returns false (1) when no pattern was given, a pattern is empty or a pattern matched no such variable. Variables matched by the other patterns are still exported.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>
+</article></div>

@@ -1,0 +1,144 @@
+<!-- bpm-readme url=https://github.com/bpm-rocks/profile/archive/refs/tags/2.0.1.tar.gz status=ok -->
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">BPM Library: Profile</h1><a id="user-content-bpm-library-profile" class="anchor" aria-label="Permalink: BPM Library: Profile" href="#bpm-library-profile"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Find out how long each line of your shell script takes. Very useful for finding areas of improvement or testing what technique works the fastest. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it has no bpm dependencies.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bash-profile-start -o /tmp/the-profile.txt
+
+slowFunction
+fastFunction
+
+. bash-profile-stop"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bash-profile-start -o /tmp/the-profile.txt
+
+slowFunction
+fastFunction
+
+. bash-profile-stop
+</code></pre></div>
+<p dir="auto">The profile lists each command with the time it started and how long it took:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="0.000023127 0.967990875 + slowFunction
+0.968014002 0.000031948 + fastFunction"><pre class="notranslate"><code>0.000023127 0.967990875 + slowFunction
+0.968014002 0.000031948 + fastFunction
+</code></pre></div>
+<p dir="auto">From a bpm project, use the library functions instead: <code>profile::start FILE</code> and <code>profile::stop</code>.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">As a library in a bpm project, add a development dependency to your <code>bpm.ini</code>.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[devDependencies]
+profile=^2.0.0"><pre class="notranslate"><code>[devDependencies]
+profile=^2.0.0
+</code></pre></div>
+<p dir="auto">Run <code>bpm install</code>, then use it in your scripts.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include profile
+
+profile::start /tmp/the-profile.txt
+# Code to profile
+profile::stop"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include profile
+
+profile::start /tmp/the-profile.txt
+# Code to profile
+profile::stop
+</code></pre></div>
+<p dir="auto">The package also installs two commands, <code>bash-profile-start</code> and <code>bash-profile-stop</code>, into <code>bpm-modules/.bin</code> (or <code>~/.bpm/.bin</code> with a global <code>bpm install profile</code> run outside a project). Put that folder in your <code>PATH</code> to source them by name.</p>
+<p dir="auto">The commands are built with <code>bpm bundle</code> and have <code>libprofile</code> built in, so each one works on its own. Without bpm, copy <code>bash-profile-start</code> and <code>bash-profile-stop</code> anywhere and source them from there, or source <code>libprofile</code> for the functions. With <a href="https://github.com/bpkg/bpkg">bpkg</a>, <code>bpkg install bpm-rocks/profile</code> puts them in <code>deps/profile/</code> (<code>. deps/profile/bash-profile-start</code>).</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>Bash 3.2 or newer. On Bash 4.1 and newer, the trace is sent to the profile through <code>BASH_XTRACEFD</code>, so anything your script writes to stderr still shows up as usual. Older versions of Bash trace to stderr, so while profiling there, your script's stderr also ends up in the profile. Bash 4.1 keeps the profiler's pipe open until the outermost command that called <code>profile::start</code> finishes, so when you start profiling inside a function, the profile is only complete after that function returns.</li>
+<li>Python: <code>python3</code> is used when it is available, otherwise <code>python</code> (Python 2 also works). Python timestamps each line in a single process to keep the times accurate. No Python is used to analyze the timestamps. <code>mktemp</code> makes the temporary profile file.</li>
+<li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>) when installed with bpm. bpm 1.x installs profile 1.x.</li>
+<li>No other libraries. Loading <code>libprofile</code> runs no commands.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Capturing A Profile</h1><a id="user-content-capturing-a-profile" class="anchor" aria-label="Permalink: Capturing A Profile" href="#capturing-a-profile"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">With The Library</h2><a id="user-content-with-the-library" class="anchor" aria-label="Permalink: With The Library" href="#with-the-library"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Call <code>profile::start</code> to start profiling and <code>profile::stop</code> to stop.</p>
+<p dir="auto">When you start profiling, a new temporary file is created. Its location will be written to <code>/dev/stderr</code> (file descriptor 2). You can instead force the filename when you call <code>profile::start</code> by placing the desired filename after the function.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="profile::start /tmp/the-profile.txt"><pre class="notranslate"><code>profile::start /tmp/the-profile.txt
+</code></pre></div>
+<p dir="auto"><code>profile::stop</code> puts <code>set -x</code>, <code>PS4</code>, <code>BASH_XTRACEFD</code> and stderr back the way they were before <code>profile::start</code>. The profile file is complete once the timestamping process sees the end of the trace, which is just after <code>profile::stop</code> (or when your script exits).</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">With The Commands</h2><a id="user-content-with-the-commands" class="anchor" aria-label="Permalink: With The Commands" href="#with-the-commands"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Source the commands to start and stop profiling. They must be sourced; running them as programs prints an error.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+# This is your script and you simply add the one following line
+. bash-profile-start
+
+# If you want to turn it off, you can source this file.
+. bash-profile-stop"><pre class="notranslate"><code>#!/usr/bin/env bash
+# This is your script and you simply add the one following line
+. bash-profile-start
+
+# If you want to turn it off, you can source this file.
+. bash-profile-stop
+</code></pre></div>
+<p dir="auto">When you start profiling, a new temporary file is created and <code>Profiling to &lt;file&gt;</code> is written to <code>/dev/stderr</code> (file descriptor 2). You can instead name the profile file with <code>-o</code> (or <code>--output</code>).</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content=". bash-profile-start -o /tmp/the-profile.txt
+. bash-profile-start --output /tmp/the-profile.txt
+. bash-profile-start --output=/tmp/the-profile.txt"><pre class="notranslate"><code>. bash-profile-start -o /tmp/the-profile.txt
+. bash-profile-start --output /tmp/the-profile.txt
+. bash-profile-start --output=/tmp/the-profile.txt
+</code></pre></div>
+<p dir="auto"><code>-o</code> can appear anywhere in the arguments. If it is given more than once, the last one wins. All other arguments are ignored and are never used as a file name. If <code>-o</code> has no file name after it (or an empty one), <code>bash-profile-start</code> writes an error to stderr and returns 1 without starting the profiler.</p>
+<p dir="auto">This matters because when a file is sourced without arguments, Bash gives it the arguments of your script. Running <code>./myscript input.txt</code> is safe: <code>input.txt</code> is ignored and the profile goes to a new temporary file. The one exception is when your script's own arguments contain <code>-o</code> or <code>--output</code>, since a sourced file cannot tell your script's arguments from its own. If your script takes <code>-o</code>, always pass an argument when sourcing so your script's arguments are not seen, such as <code>-o FILE</code> or an empty string.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content=". bash-profile-start &quot;&quot;"><pre class="notranslate"><code>. bash-profile-start ""
+</code></pre></div>
+<p dir="auto"><code>bash-profile-stop</code> takes no arguments and ignores any it gets.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Analyzing A Profile</h1><a id="user-content-analyzing-a-profile" class="anchor" aria-label="Permalink: Analyzing A Profile" href="#analyzing-a-profile"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">When a profile is written, it will contain lines like the following:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="0.000000000 0.000023127 Initialization and waiting for first command
+0.000023127 0.000022888 + echo 'This line is being profiled.'
+0.000046015 0.000003099 + echo 'These echo statements should take almost no time.'
+0.000049114 0.000002861 + echo 'Defining a function'
+0.000051975 0.000000954 + echo 'Sleeping 1 second'
+0.000052929 0.967961073 + sleep 1
+0.968014002 0.000031948 + echo 'Testing Ackermann 3 3'
+0.968045950 0.000022173 + ackermann 3 3
+0.968068123 0.000087976 + local a"><pre class="notranslate"><code>0.000000000 0.000023127 Initialization and waiting for first command
+0.000023127 0.000022888 + echo 'This line is being profiled.'
+0.000046015 0.000003099 + echo 'These echo statements should take almost no time.'
+0.000049114 0.000002861 + echo 'Defining a function'
+0.000051975 0.000000954 + echo 'Sleeping 1 second'
+0.000052929 0.967961073 + sleep 1
+0.968014002 0.000031948 + echo 'Testing Ackermann 3 3'
+0.968045950 0.000022173 + ackermann 3 3
+0.968068123 0.000087976 + local a
+</code></pre></div>
+<p dir="auto">The first number is the time elapsed (in seconds) since profiling started until the start of the command shown. The second number is the amount of time a single call consumed. To be very specific, it's the amount of time that elapsed since the command was reported to the profiling script and when the next command is reported to the profiling script. After that you can have a series of plus symbols (<code>+</code>) that indicate the call depth in Bash. There will be more as you dive deeper into subshells. Finally, there is the command that was executed.</p>
+<p dir="auto">The first line is created by the profiling script when it starts and it waits for the first command to be sent to it from Bash. What happens in this script is that it leaves the <code>profile::start</code> function and is immediately followed by an <code>echo</code>. From this, one could guess that calling <code>echo</code> takes 0.00002 seconds, but that also includes leaving the profiling function and any teardown of internal structures in Bash, which don't print out in the profile.</p>
+<p dir="auto">You can also see that the <code>sleep</code> command doesn't actually sleep for 1 full second. Are you interested by that result?</p>
+<p dir="auto">Near the end of this snippet is <code>local a</code>. This is the first line in the <code>ackermann</code> function. The setup of anything internal to Bash took nearly 0.00009 seconds, which isn't really too bad.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>profile::start()</code></h2><a id="user-content-profilestart" class="anchor" aria-label="Permalink: profile::start()" href="#profilestart"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Start profiling.</p>
+<p dir="auto">Turns on command tracing (<code>set -x</code>) and sends the trace to a small Python program that timestamps each line and writes the profile file. Python 3 is used when available, otherwise <code>python</code> (Python 2).</p>
+<p dir="auto">On Bash 4.1 and newer, the trace goes through <code>BASH_XTRACEFD</code>, so your script's own stderr is left alone. Older versions of Bash trace to stderr, so stderr is sent to the profile until <code>profile::stop</code> is called.</p>
+<p dir="auto">Calling this while profiling is already running stops the current profile and starts a new one.</p>
+<ul dir="auto">
+<li>$1 - Profile filename to use. Optional. If not specified, generates a random filename.</li>
+</ul>
+<p dir="auto">Returns 0 (true) on success, 1 if it could not generate a random file or could not find Python.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>profile::stop()</code></h2><a id="user-content-profilestop" class="anchor" aria-label="Permalink: profile::stop()" href="#profilestop"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Turn off profiling.</p>
+<p dir="auto">Restores stderr, <code>PS4</code>, <code>BASH_XTRACEFD</code> and the <code>set -x</code> setting to what they were before <code>profile::start</code> was called. Does nothing if profiling is not running.</p>
+<p dir="auto">The profile file is finished when the Python program sees the end of the trace, which happens just after this function returns (or later, if background jobs started while profiling still hold the trace open).</p>
+<p dir="auto">Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The functions, the commands and the profiles are the same as in 1.1.0, including <code>-o</code> for <code>bash-profile-start</code>. Version 2.0.0 is packaged for bpm 2:</p>
+<ul dir="auto">
+<li>It needs bpm 2.0.0 or newer (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code>). Install bpm 2 and depend on <code>profile=^2.0.0</code>.</li>
+<li>Sourcing <code>libprofile</code>, <code>bash-profile-start</code> or <code>bash-profile-stop</code> directly works as before.</li>
+<li>Since 2.0.1 the commands have <code>libprofile</code> built in (made with <code>bpm bundle</code>), so they no longer need <code>libprofile</code> next to them. They work the same way.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">From 1.0.x to 1.1.0</h3><a id="user-content-from-10x-to-110" class="anchor" aria-label="Permalink: From 1.0.x to 1.1.0" href="#from-10x-to-110"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Version 1.1.0 changed how <code>bash-profile-start</code> gets the profile file name. In 1.0.x the first argument was the file name, which meant a script run as <code>./myscript input.txt</code> that sourced <code>bash-profile-start</code> without arguments would write its profile over <code>input.txt</code>. Now the file is only ever set with <code>-o</code>, and a plain file argument is ignored (profiling goes to a new temporary file instead).</p>
+<p dir="auto">Before (1.0.x):</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content=". bash-profile-start /tmp/the-profile.txt"><pre class="notranslate"><code>. bash-profile-start /tmp/the-profile.txt
+</code></pre></div>
+<p dir="auto">After (1.1.0 and newer):</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content=". bash-profile-start -o /tmp/the-profile.txt"><pre class="notranslate"><code>. bash-profile-start -o /tmp/the-profile.txt
+</code></pre></div>
+<p dir="auto">The library functions are not affected: <code>profile::start /tmp/the-profile.txt</code> still takes the file name as its first argument, because a function only ever gets the arguments it is called with. The message written to stderr when profiling starts changed from <code>Starting profile: &lt;file&gt;</code> to <code>Profiling to &lt;file&gt;</code> for both the command and the function.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>
+</article></div>

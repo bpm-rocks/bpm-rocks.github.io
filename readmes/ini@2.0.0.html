@@ -1,0 +1,263 @@
+<!-- bpm-readme url=https://github.com/bpm-rocks/ini/archive/refs/tags/2.0.0.tar.gz status=ok -->
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">BPM Library: INI</h1><a id="user-content-bpm-library-ini" class="anchor" aria-label="Permalink: BPM Library: INI" href="#bpm-library-ini"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Read INI files into memory, then list sections and keys, get and set values, remove them, or write the INI back out as a string. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/array">array</a>, <a href="https://github.com/bpm-rocks/assign">assign</a>, <a href="https://github.com/bpm-rocks/is">is</a> and <a href="https://github.com/bpm-rocks/string">string</a> libraries.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include ini
+
+ini::prefix prefix
+ini::parse &quot;$prefix&quot; &quot;$(cat settings.ini)&quot;
+ini::get sections &quot;$prefix&quot;            # (&quot;&quot; &quot;SERVER&quot; ...)
+ini::get port &quot;$prefix&quot; server port    # &quot;8080&quot;
+ini::set &quot;$prefix&quot; server host example.com
+ini::toString text &quot;$prefix&quot;"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include ini
+
+ini::prefix prefix
+ini::parse "$prefix" "$(cat settings.ini)"
+ini::get sections "$prefix"            # ("" "SERVER" ...)
+ini::get port "$prefix" server port    # "8080"
+ini::set "$prefix" server host example.com
+ini::toString text "$prefix"
+</code></pre></div>
+<p dir="auto">Section and key names are case insensitive. Every function stores its result in the variable named by the first argument, so no subshell is needed.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Add to your <code>bpm.ini</code> file the following dependency.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[dependencies]
+ini=^2.0.0"><pre class="notranslate"><code>[dependencies]
+ini=^2.0.0
+</code></pre></div>
+<p dir="auto">Run <code>bpm install</code> to add the library with its dependencies. Finally, use it in your scripts.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include ini"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include ini
+</code></pre></div>
+<p dir="auto"><code>bpm::include ini</code> loads <code>is</code>, <code>assign</code>, <code>strict</code>, <code>array</code> and <code>string</code> first. Programs that use it can be built into one file with <code>bpm bundle</code>. Without bpm, source <code>libis</code>, <code>libassign</code>, <code>libstrict</code>, <code>libarray</code>, <code>libstring</code> and then <code>libini</code>.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>Bash 3.2 or newer.</li>
+<li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x installs ini 1.x.</li>
+<li><a href="https://github.com/bpm-rocks/array">array</a>, <a href="https://github.com/bpm-rocks/assign">assign</a>, <a href="https://github.com/bpm-rocks/is">is</a> and <a href="https://github.com/bpm-rocks/string">string</a> <code>^2.0.0</code>.</li>
+<li>No external commands.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Example</h1><a id="user-content-example" class="anchor" aria-label="Permalink: Example" href="#example"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Assume we have the following INI file, <code>example/test.ini</code>.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[section name]
+key1=value1
+
+[Section Name]
+key 2 = value 2
+
+[repeated]
+key=value1
+key=value2
+key=value3
+feeling=happy
+key=value4"><pre class="notranslate"><code>[section name]
+key1=value1
+
+[Section Name]
+key 2 = value 2
+
+[repeated]
+key=value1
+key=value2
+key=value3
+feeling=happy
+key=value4
+</code></pre></div>
+<p dir="auto">Here is the bulk of a script that reads the file and displays information. The full script is <code>example/test-script</code>.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content=". bpm
+bpm::include ini
+
+# Get a unique prefix for loading the file
+ini::prefix prefix
+
+# Load the file into memory.
+ini::parse &quot;$prefix&quot; &quot;$(cat ./test.ini)&quot;
+
+# Get the list of section names.
+ini::get sectionNames &quot;$prefix&quot;
+set | grep ^sectionNames=
+# sectionNames=([0]=&quot;&quot; [1]=&quot;SECTION NAME&quot; [2]=&quot;REPEATED&quot;)
+
+# Get the keys, note that the section is not case sensitive.
+ini::get keys &quot;$prefix&quot; &quot;section name&quot;
+set | grep ^keys=
+# keys=([0]=&quot;KEY1&quot; [1]=&quot;KEY 2&quot;)
+
+# Get the values and note that keys are not case sensitive.
+ini::get key1 &quot;$prefix&quot; &quot;section name&quot; KEY1
+set | grep ^key1=
+# key1=value1
+ini::get key2 &quot;$prefix&quot; &quot;section name&quot; &quot;Key 2&quot;
+set | grep ^key2=
+# key2='value 2'"><pre class="notranslate"><code>. bpm
+bpm::include ini
+
+# Get a unique prefix for loading the file
+ini::prefix prefix
+
+# Load the file into memory.
+ini::parse "$prefix" "$(cat ./test.ini)"
+
+# Get the list of section names.
+ini::get sectionNames "$prefix"
+set | grep ^sectionNames=
+# sectionNames=([0]="" [1]="SECTION NAME" [2]="REPEATED")
+
+# Get the keys, note that the section is not case sensitive.
+ini::get keys "$prefix" "section name"
+set | grep ^keys=
+# keys=([0]="KEY1" [1]="KEY 2")
+
+# Get the values and note that keys are not case sensitive.
+ini::get key1 "$prefix" "section name" KEY1
+set | grep ^key1=
+# key1=value1
+ini::get key2 "$prefix" "section name" "Key 2"
+set | grep ^key2=
+# key2='value 2'
+</code></pre></div>
+<p dir="auto">Repeated keys (<code>key</code> in <code>[repeated]</code>) become an array of all their values. Repeated sections are merged.</p>
+<p dir="auto">Lines that start with <code>#</code> or <code>;</code> are comments. A backslash escapes the next character (use <code>\\</code> for one backslash) and a backslash at the end of a line joins it with the next line.</p>
+<p dir="auto">Prefixes and target variable names must be plain variable names (letters, digits and underscores, not starting with a digit). The functions return 1 for anything else, so a name such as <code>z[$(cmd)]</code> can never run code. Use <code>ini::prefix</code> to get a prefix.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>ini::get()</code></h2><a id="user-content-iniget" class="anchor" aria-label="Permalink: ini::get()" href="#iniget"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Retrieves a list of sections, list of keys, or a key's value.</p>
+<ul dir="auto">
+<li>$1 - Target variable.</li>
+<li>$2 - Prefix, required.</li>
+<li>$3 - Section, optional. Required if you want to access a key.</li>
+<li>$4 - Key name, optional</li>
+</ul>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Assume the following INI file:
+#
+# [sectionName]
+# keyName = theValue
+
+ini::parse INI &quot;$iniFileContents&quot;
+ini::get target INI
+set | grep ^target=
+# target=([0]=&quot;&quot; [1]=&quot;SECTIONNAME&quot;)
+
+ini::get target INI sectionName
+set | grep ^target=
+# target=([0]=&quot;KEYNAME&quot;)
+
+ini::get target INI sectionName keyName
+# target=&quot;theValue&quot;"><pre class="notranslate"><code># Assume the following INI file:
+#
+# [sectionName]
+# keyName = theValue
+
+ini::parse INI "$iniFileContents"
+ini::get target INI
+set | grep ^target=
+# target=([0]="" [1]="SECTIONNAME")
+
+ini::get target INI sectionName
+set | grep ^target=
+# target=([0]="KEYNAME")
+
+ini::get target INI sectionName keyName
+# target="theValue"
+</code></pre></div>
+<p dir="auto">Returns 1 if the target or prefix is not a valid variable name.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>ini::keyName()</code></h2><a id="user-content-inikeyname" class="anchor" aria-label="Permalink: ini::keyName()" href="#inikeyname"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Encode a prefix, section and key in order to generate a safe variable name for Bash. All section names and key names are case insensitive.</p>
+<ul dir="auto">
+<li>$1 - Target variable for the generated name.</li>
+<li>$2 - Prefix for environment variables, required.</li>
+<li>$3 - Section, optional. Required if you want to access a key.</li>
+<li>$4 - Key name, optional.</li>
+</ul>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="ini::keyName name INI sec key
+# name=&quot;INI_534543_4B4559&quot;"><pre class="notranslate"><code>ini::keyName name INI sec key
+# name="INI_534543_4B4559"
+</code></pre></div>
+<p dir="auto">Returns 1 if the target or prefix is not a valid variable name.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>ini::parse()</code></h2><a id="user-content-iniparse" class="anchor" aria-label="Permalink: ini::parse()" href="#iniparse"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Parses an INI file into the environment.</p>
+<ul dir="auto">
+<li>$1 - Prefix for environment variables that will be assigned.</li>
+<li>$2 - INI file contents</li>
+</ul>
+<p dir="auto">Lines starting with <code>#</code> or <code>;</code> (after leading whitespace) are comments and are ignored. Comments after a value are kept as part of the value. A backslash escapes the next character (<code>\\</code> is one backslash) and a backslash at the end of a line joins it with the next line.</p>
+<p dir="auto">Variables are stored in memory, encoded in hex to ensure the variable names are valid variables.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="PREFIX=(array of unencoded section names)
+PREFIX_SECTIONENCODED=(array of unencoded key names)
+PREFIX_SECTIONENCODED_KEYENCODED=value"><pre class="notranslate"><code>PREFIX=(array of unencoded section names)
+PREFIX_SECTIONENCODED=(array of unencoded key names)
+PREFIX_SECTIONENCODED_KEYENCODED=value
+</code></pre></div>
+<p dir="auto">Duplicated section names are merged together. Duplicated keys will have their values changed into an array so all of the values will be captured. For example, the INI on the left will be parsed into variables similar to the right side. Keep in mind that section names and keys are case insensitive.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[Section1]       PREFIX=(SECTION1 SECTION2
+Key=value
+kEy=value2       PREFIX_SECTION1=(KEY)
+
+[Section2]       PREFIX_SECTION2=(ANOTHER)
+another=value
+                 PREFIX_SECTION1_KEY=(value value2 value3)
+[SECTION1]
+KEY=value3       PREFIX_SECTION2_ANOTHER=value"><pre class="notranslate"><code>[Section1]       PREFIX=(SECTION1 SECTION2
+Key=value
+kEy=value2       PREFIX_SECTION1=(KEY)
+
+[Section2]       PREFIX_SECTION2=(ANOTHER)
+another=value
+                 PREFIX_SECTION1_KEY=(value value2 value3)
+[SECTION1]
+KEY=value3       PREFIX_SECTION2_ANOTHER=value
+</code></pre></div>
+<p dir="auto">You should not use the generated environment variables directly. Instead, use the other utility functions (eg. <code>ini::get</code>) to access the values.</p>
+<p dir="auto">The prefix must be a plain variable name (letters, digits and underscores, not starting with a digit). Use <code>ini::prefix</code> to get one that is not in use; a prefix that matches a variable used inside these functions, such as <code>value</code> or <code>sections</code>, does not work.</p>
+<p dir="auto">Returns 1 if the prefix is not a valid variable name.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>ini::prefix()</code></h2><a id="user-content-iniprefix" class="anchor" aria-label="Permalink: ini::prefix()" href="#iniprefix"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Generates a unique INI file prefix that has not yet been used.</p>
+<ul dir="auto">
+<li>$1 - Destination variable name for the INI prefix.</li>
+</ul>
+<p dir="auto">Returns 1 if the destination is not a valid variable name.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>ini::remove()</code></h2><a id="user-content-iniremove" class="anchor" aria-label="Permalink: ini::remove()" href="#iniremove"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Removes a key from a section or a section from a loaded INI. Frees up memory by unsetting environment variables. If no section is specified, removes all of the INI from memory.</p>
+<p dir="auto">Removing the root section (the section named "") removes its keys but keeps the section, so keys added to it later are still written first.</p>
+<ul dir="auto">
+<li>$1 - Prefix for environment variables, required.</li>
+<li>$2 - Section name, optional.</li>
+<li>$3 - Key name, optional.</li>
+</ul>
+<p dir="auto">Returns 1 if the prefix is not a valid variable name.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>ini::set()</code></h2><a id="user-content-iniset" class="anchor" aria-label="Permalink: ini::set()" href="#iniset"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Assigns a value to a property</p>
+<p dir="auto">This will set the value if it isn't already assigned. If it is assigned, it will add the value to the array in memory.</p>
+<ul dir="auto">
+<li>$1 - Prefix for environment variables, required.</li>
+<li>$2 - Section name, required.</li>
+<li>$3 - Key, required.</li>
+<li>$4 - Value, required.</li>
+</ul>
+<p dir="auto">Returns 1 if the prefix is not a valid variable name.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>ini::toString()</code></h2><a id="user-content-initostring" class="anchor" aria-label="Permalink: ini::toString()" href="#initostring"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Transfers the in-memory contents of the INI file back into a string.</p>
+<p dir="auto">You will lose all of your comments that were in the INI file. The order of the sections may not be preserved. The order of the keys may not be preserved. Any values that were overwritten in the original INI file shall be eliminated.</p>
+<p dir="auto">Think of it as a cleansing to see what's really parsed instead of losing data.</p>
+<ul dir="auto">
+<li>$1 - Destination variable name for the string.</li>
+<li>$2 - INI prefix</li>
+</ul>
+<p dir="auto">Returns 1 if the destination or prefix is not a valid variable name.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The functions and their results are the same as in 1.2.1. Version 2.0.0 is packaged for bpm 2:</p>
+<ul dir="auto">
+<li>It needs bpm 2.0.0 or newer (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code>). Install bpm 2 and depend on <code>ini=^2.0.0</code>.</li>
+<li><code>libini</code> no longer runs <code>. bpm</code> and <code>bpm::include</code> for its dependencies when it is loaded. <code>bpm::include ini</code> loads <code>array</code>, <code>assign</code>, <code>is</code> and <code>string</code> (and <code>strict</code>) from <code>bpm.ini</code>. If you source <code>libini</code> yourself, source its dependencies first.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>
+</article></div>

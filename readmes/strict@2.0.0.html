@@ -1,0 +1,506 @@
+<!-- bpm-readme url=https://github.com/bpm-rocks/strict/archive/refs/tags/2.0.0.tar.gz status=ok -->
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">BPM Library: Strict</h1><a id="user-content-bpm-library-strict" class="anchor" aria-label="Permalink: BPM Library: Strict" href="#bpm-library-strict"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Enable a "strict mode" for Bash (<code>set -eEu -o pipefail</code> and friends) with an <code>ERR</code> trap that prints a stack trace, so you know exactly where your script stopped. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/assign">assign</a> library.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include strict
+
+strict::mode
+
+# Get a status code without stopping the script.
+strict::run status grep -q &quot;needle&quot; haystack.txt
+echo &quot;grep returned $status&quot;
+
+false  # Stops the script and prints a stack trace."><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include strict
+
+strict::mode
+
+# Get a status code without stopping the script.
+strict::run status grep -q "needle" haystack.txt
+echo "grep returned $status"
+
+false  # Stops the script and prints a stack trace.
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Add to your <code>bpm.ini</code> file the following dependency.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[dependencies]
+strict=^2.0.0"><pre class="notranslate"><code>[dependencies]
+strict=^2.0.0
+</code></pre></div>
+<p dir="auto">Run <code>bpm install</code> to add the library with <code>assign</code> and <code>is</code>. Without a <code>bpm.ini</code> file, <code>bpm install strict</code> installs it for your user. Finally, use it in your scripts.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include strict
+
+strict::mode"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include strict
+
+strict::mode
+</code></pre></div>
+<p dir="auto"><code>bpm::include strict</code> loads <code>is</code> and <code>assign</code> first. Programs that use it can be built into one file with <code>bpm bundle</code>. Without bpm, source <code>libis</code>, <code>libassign</code> and then <code>libstrict</code>.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>Bash 3.2 or newer. Bash 3.2 can not detect the contexts that ignore errors, so <code>strict::checkErrorsHonored</code> always reports <code>true</code> there.</li>
+<li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x installs strict 1.x.</li>
+<li><a href="https://github.com/bpm-rocks/assign">assign</a> <code>^2.0.0</code>, which needs <a href="https://github.com/bpm-rocks/is">is</a>.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Strict Mode</h1><a id="user-content-strict-mode" class="anchor" aria-label="Permalink: Strict Mode" href="#strict-mode"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">There is a tip on <a href="http://redsymbol.net/articles/unofficial-bash-strict-mode/" rel="nofollow">another website</a> for how to enable a stricter environment for Bash. It is a combination of flags and settings that will help point out problematic code.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="set -eEu -o pipefail
+shopt -s extdebug
+IFS=$'\t\n'
+trap 'strict::failure $?' ERR"><pre class="notranslate"><code>set -eEu -o pipefail
+shopt -s extdebug
+IFS=$'\t\n'
+trap 'strict::failure $?' ERR
+</code></pre></div>
+<p dir="auto">A brief summary of what each option does:</p>
+<ul dir="auto">
+<li><code>set -e</code>: Exit immediately if a command exits with a non-zero status, unless that command is part a test condition. On failure this triggers the <code>ERR</code> trap. <strong>There are some contexts that will disable this setting!</strong></li>
+<li><code>set -E</code>: The <code>ERR</code> trap is inherited by shell functions, command substitutions and commands in subshells. This helps us use <code>strict::failure</code> wherever <code>set -e</code> is enabled.</li>
+<li><code>set -u</code>: Exit and trigger the <code>ERR</code> trap when accessing an unset variable. This helps catch typos in variable names.</li>
+<li><code>set -o pipefail</code>: The return value of a pipeline is the value of the last (rightmost) command to exit with a non-zero status. So, <code>a | b | c</code> will return <code>a</code>'s status if it fails, <code>b</code>'s status if <code>b</code> fails and <code>a</code> passes, or <code>c</code>'s status if the other two worked. It is easier to catch problems during the middle of processing a pipeline this way.</li>
+<li><code>shopt -s extdebug</code>: Enable extended debugging. Bash will track the parameters to all of the functions in the call stack, allowing the stack trace to also display the parameters that were used.</li>
+<li><code>IFS=$'\t\n'</code>: Set the "internal field separator", which is a list of characters used for word splitting after expansion and to split lines into words with the <code>read</code> builtin command. Normally this is <code>$' \t\n'</code> and we're removing the space. This helps us catch other issues when we may rely on <code>$IFS</code> or accidentally use it incorrectly.</li>
+<li><code>trap 'strict::failure $?' ERR</code>: The ERR trap is triggered when a script catches an error. <code>strict::failure</code> attempts to produce a stack trace to aid in debugging. We pass <code>$?</code> as the first argument so we have access to the return code of the failed command.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Why Use Strict Mode?</h1><a id="user-content-why-use-strict-mode" class="anchor" aria-label="Permalink: Why Use Strict Mode?" href="#why-use-strict-mode"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">This sure sounds like it causes many more problems than it solves. People will say that their scripts complain loudly and now break often. The normal way of dealing with variables now causes fatal errors in scripts. Variables that had entire commands now do not execute properly and non-zero status codes are now being reported where they used to just work.</p>
+<p dir="auto">So why use this?</p>
+<p dir="auto">For the same reason that you use <code>jslint</code> for testing if JavaScript is good enough or <code>-Wall</code> when compiling C code: you want to know when there are problems and you want those problems exposed very early in the process. Also, if a calling program runs your code in strict mode, you want to make sure it still works, right?</p>
+<p dir="auto">For an example of what the stack trace looks like, here is one from a test program I used:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="Error detected - status code 1
+Command:  false
+Location:  ./in-functions, line 13
+Stack Trace:
+    [1] two(): ./in-functions, line 13 -&gt; two 2 22 Two
+    [2] one(): ./in-functions, line 8 -&gt; one Three\ words\ together second-argument
+    [3] main(): ./in-functions, line 17 -&gt; main"><pre class="notranslate"><code>Error detected - status code 1
+Command:  false
+Location:  ./in-functions, line 13
+Stack Trace:
+    [1] two(): ./in-functions, line 13 -&gt; two 2 22 Two
+    [2] one(): ./in-functions, line 8 -&gt; one Three\ words\ together second-argument
+    [3] main(): ./in-functions, line 17 -&gt; main
+</code></pre></div>
+<p dir="auto">You can see the file's name, line number and the name of the function that was called. The exact command is also preserved and is shown after the arrow on the right. At the top you can see that there is a status code displayed and the command which actually failed (it was executing <code>false</code>). If this was in a pipeline you would see the pipe status for each command in the pipeline.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Common Problems and Solutions</h1><a id="user-content-common-problems-and-solutions" class="anchor" aria-label="Permalink: Common Problems and Solutions" href="#common-problems-and-solutions"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">When you enable strict mode, it will gladly show you many errors and happily kill your program. Bash doesn't apparently have any feelings and doesn't care about a programmer's emotional state, but we do. Here's many common problems, why it's bad, and ways to correct them.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Early Termination</h2><a id="user-content-early-termination" class="anchor" aria-label="Permalink: Early Termination" href="#early-termination"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Whenever any command fails and isn't caught, the script will terminate. For instance, you could have this command to remove lines saying "REMOVE".</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="grep -v &quot;REMOVE&quot; old-file.txt &gt; new-file.txt"><pre class="notranslate"><code>grep -v "REMOVE" old-file.txt &gt; new-file.txt
+</code></pre></div>
+<p dir="auto">If there are no lines with "REMOVE", then <code>grep</code> will return a non-zero status code, causing an abrupt termination of the program. To solve this we have several techniques.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Option 1 - use it as a condition
+# Try to use it in a condition
+if grep -v &quot;REMOVE&quot; old-file.txt &gt; new-file.txt; then
+    log::debug &quot;One or more lines were removed&quot;
+else
+    log::debug &quot;No lines were found&quot;
+fi
+
+
+# Option 2 - ignore failures for one command
+grep -v &quot;REMOVE&quot; old-file.txt &gt; new-file.txt || :"><pre class="notranslate"><code># Option 1 - use it as a condition
+# Try to use it in a condition
+if grep -v "REMOVE" old-file.txt &gt; new-file.txt; then
+    log::debug "One or more lines were removed"
+else
+    log::debug "No lines were found"
+fi
+
+
+# Option 2 - ignore failures for one command
+grep -v "REMOVE" old-file.txt &gt; new-file.txt || :
+</code></pre></div>
+<p dir="auto">The <code>|| :</code> at the end means it should run <code>grep</code> and if that fails, run <code>:</code>.  Calling <code>:</code> is the same as calling <code>true</code> and is the more traditional method.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Failures in Pipes</h2><a id="user-content-failures-in-pipes" class="anchor" aria-label="Permalink: Failures in Pipes" href="#failures-in-pipes"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">You may send data through some sort of formatting utility, similar to this:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="myProgram | formatter"><pre class="notranslate"><code>myProgram | formatter
+</code></pre></div>
+<p dir="auto">The <code>formatter</code> command is pretty simple and will always return 0 (success). Your command seems to fail even though formatter always succeeds and that's because the return code from <code>myProgram</code> is not zero.</p>
+<p dir="auto">To counter this issue, you really want to ignore the return value from <code>myProgram</code>.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# You can ignore just the return code for myProgram
+(myProgram || :) | formatter
+
+# You can ignore the return code for the whole line
+myProgram | formatter || :"><pre class="notranslate"><code># You can ignore just the return code for myProgram
+(myProgram || :) | formatter
+
+# You can ignore the return code for the whole line
+myProgram | formatter || :
+</code></pre></div>
+<p dir="auto">The better option is to ignore only the return code for <code>myProgram</code>. That way errors from other parts of the line can still be caught. Also, be wary of using Bash functions in pipes like this because errors can be disabled in some contexts.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>Unbound variable $1</code> and Optional Parameters</h2><a id="user-content-unbound-variable-1-and-optional-parameters" class="anchor" aria-label="Permalink: Unbound variable $1 and Optional Parameters" href="#unbound-variable-1-and-optional-parameters"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">With <code>set -u</code> enabled, you are unable to use positional parameters that are not defined. Let's say you have a function that will <code>echo</code> the first parameter.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# This is the old function
+echoFirst() {
+    echo &quot;$1&quot;
+}"><pre class="notranslate"><code># This is the old function
+echoFirst() {
+    echo "$1"
+}
+</code></pre></div>
+<p dir="auto">When you run <code>echoFirst</code> with no arguments, the above will fail. To adapt this you should do one of two things.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# You can default to an empty value, which is similar to how Bash
+# would interpret this without set -u
+echoFirst() {
+    echo &quot;${1-}&quot;
+}
+
+# Alternately you can test for the number of arguments
+echoFirst() {
+    if [[ $# -gt 0 ]]; then
+        echo &quot;$1&quot;
+    fi
+}"><pre class="notranslate"><code># You can default to an empty value, which is similar to how Bash
+# would interpret this without set -u
+echoFirst() {
+    echo "${1-}"
+}
+
+# Alternately you can test for the number of arguments
+echoFirst() {
+    if [[ $# -gt 0 ]]; then
+        echo "$1"
+    fi
+}
+</code></pre></div>
+<p dir="auto">Using <code>$@</code> will never give an error. It is because that magical construct will expand to nothing when nothing is passed, or expand to each passed argument, and have them all quoted.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# This works but would also send $2, $3, etc.
+echoFirst() {
+    echo &quot;$@&quot;
+}"><pre class="notranslate"><code># This works but would also send $2, $3, etc.
+echoFirst() {
+    echo "$@"
+}
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>Unbound variable ${ARRAY[@]}</code></h2><a id="user-content-unbound-variable-array" class="anchor" aria-label="Permalink: Unbound variable ${ARRAY[@]}" href="#unbound-variable-array"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">When working with arrays, Bash exhibits some odd behavior and it varies based on what version of Bash is being used. Let's start with this example:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="ARR=()
+echo &quot;All elements in the array:&quot; &quot;${ARR[@]}&quot;"><pre class="notranslate"><code>ARR=()
+echo "All elements in the array:" "${ARR[@]}"
+</code></pre></div>
+<p dir="auto">That code will break in strict mode even though <code>$ARR</code> is defined. Bash before 4.4 treats empty arrays as though they are unset variables.</p>
+<p dir="auto">You could wrap it in a conditional, which adds more code to the project.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="if [[ ${#ARR[@]} -gt 0 ]]; then
+    echo &quot;All elements in the array:&quot; &quot;${ARR[@]}&quot;
+fi"><pre class="notranslate"><code>if [[ ${#ARR[@]} -gt 0 ]]; then
+    echo "All elements in the array:" "${ARR[@]}"
+fi
+</code></pre></div>
+<p dir="auto">You could substitute an empty value. This would end up sending an empty string as a second argument to <code>echo</code>, which could potentially cause problems with other functions.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Option 2 - Substitute an empty value
+echo &quot;All elements in the array:&quot; &quot;${ARR[@]-}&quot;"><pre class="notranslate"><code># Option 2 - Substitute an empty value
+echo "All elements in the array:" "${ARR[@]-}"
+</code></pre></div>
+<p dir="auto">The best option is to use some interesting Bash syntax. It will use the values of the expanded array if the array is set. Please be very careful with the quotes; adding more quotes will cause this syntax to break.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="echo &quot;All elements in the array:&quot; ${ARR[@]+&quot;${ARR[@]}&quot;}"><pre class="notranslate"><code>echo "All elements in the array:" ${ARR[@]+"${ARR[@]}"}
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Appending to an Array</h2><a id="user-content-appending-to-an-array" class="anchor" aria-label="Permalink: Appending to an Array" href="#appending-to-an-array"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">There are several ways to append values to an array.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Define an array.
+ARR=()
+
+# Does not work when ARR is empty.
+ARR=(&quot;${ARR[@]}&quot; &quot;another value&quot;)
+
+# Bash 3.1 and newer.
+ARR+=(&quot;another value&quot;)
+
+# Works in Bash 3 and newer.
+ARR[${#ARR[@]}]=&quot;another value&quot;"><pre class="notranslate"><code># Define an array.
+ARR=()
+
+# Does not work when ARR is empty.
+ARR=("${ARR[@]}" "another value")
+
+# Bash 3.1 and newer.
+ARR+=("another value")
+
+# Works in Bash 3 and newer.
+ARR[${#ARR[@]}]="another value"
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Getting the Return Code</h2><a id="user-content-getting-the-return-code" class="anchor" aria-label="Permalink: Getting the Return Code" href="#getting-the-return-code"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">We used to be able to run a command and catch its return code.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Will fail with strict mode
+someCommandThatMayFail
+
+if [[ $? -ne 0 ]]; then
+    echo &quot;There was a failure that will need to get handled&quot;
+fi"><pre class="notranslate"><code># Will fail with strict mode
+someCommandThatMayFail
+
+if [[ $? -ne 0 ]]; then
+    echo "There was a failure that will need to get handled"
+fi
+</code></pre></div>
+<p dir="auto">With the strict mode in place it is much harder to do that. Instead of fiddling around with temporarily disabling strict mode, use the helper function.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="strict::run RESULT someCommandThatMayFail
+
+if [[ $RESULT -ne 0 ]]; then
+    echo &quot;There was a failure that will need to get handled&quot;
+fi"><pre class="notranslate"><code>strict::run RESULT someCommandThatMayFail
+
+if [[ $RESULT -ne 0 ]]; then
+    echo "There was a failure that will need to get handled"
+fi
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Running a Command in a Variable</h3><a id="user-content-running-a-command-in-a-variable" class="anchor" aria-label="Permalink: Running a Command in a Variable" href="#running-a-command-in-a-variable"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Many Bash scripts will create a command in a variable and execute it. Because <code>$IFS</code> changed, the code no longer works. This is a good thing! It is difficult to get the escaping correct in case paths or arguments contain spaces or other characters. Let's explore the problem.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Secretly this command relies on IFS.
+CMD=&quot;echo one two three&quot;  # Initial command
+CMD=&quot;$CMD four&quot;  # Append an argument
+$CMD  # Run the command"><pre class="notranslate"><code># Secretly this command relies on IFS.
+CMD="echo one two three"  # Initial command
+CMD="$CMD four"  # Append an argument
+$CMD  # Run the command
+</code></pre></div>
+<p dir="auto">The correct thing to do is to use an array and add all arguments to the array.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# This command does not rely on IFS
+# Use this instead.
+CMD=(echo one two three)  # Initial command
+CMD+=(four)  # Append an argument
+&quot;${CMD[@]}&quot;  # Run the command"><pre class="notranslate"><code># This command does not rely on IFS
+# Use this instead.
+CMD=(echo one two three)  # Initial command
+CMD+=(four)  # Append an argument
+"${CMD[@]}"  # Run the command
+</code></pre></div>
+<p dir="auto">Let's take another example to show why you should not use the first method.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Intentionally do not use the built-in echo.
+CMD=&quot;$(which echo) \&quot;I'm here!\&quot;&quot;
+$CMD"><pre class="notranslate"><code># Intentionally do not use the built-in echo.
+CMD="$(which echo) \"I'm here!\""
+$CMD
+</code></pre></div>
+<p dir="auto">That could fail, especially if someone has updated their <code>$PATH</code> to use newer versions of tools and if the command now has a space in its file path. For instance, my <code>which echo</code> could easily report <code>/home/user/testing programs/bin/echo</code> and you can see the command that gets executed would look like this.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="/home/user/testing programs/bin/echo &quot;I'm here!&quot;
+^^^^^^^^^^^^^^^^^^ ^^^^^^^^^^^^^^^^^ ^^^^^^^^^^^
+command            argument 1        argument 2"><pre class="notranslate"><code>/home/user/testing programs/bin/echo "I'm here!"
+^^^^^^^^^^^^^^^^^^ ^^^^^^^^^^^^^^^^^ ^^^^^^^^^^^
+command            argument 1        argument 2
+</code></pre></div>
+<p dir="auto">What you really want is for the spaces in the command to be kept. Your two options are detailed here.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Add more quoting and escaping, which doesn't work with some files.
+CMD=&quot;\&quot;$(which echo)\&quot; \&quot;I'm here!\&quot;&quot;
+$CMD
+
+# Switch to using an array
+CMD=(&quot;$(which echo)&quot; &quot;I\'m here!&quot;)
+&quot;${CMD[@]}&quot;"><pre class="notranslate"><code># Add more quoting and escaping, which doesn't work with some files.
+CMD="\"$(which echo)\" \"I'm here!\""
+$CMD
+
+# Switch to using an array
+CMD=("$(which echo)" "I\'m here!")
+"${CMD[@]}"
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Slicing an Array</h2><a id="user-content-slicing-an-array" class="anchor" aria-label="Permalink: Slicing an Array" href="#slicing-an-array"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The syntax <code>("${array[@]:1}")</code> is supposed to return a copy of <code>$array</code> without the first element. Until Bash 4.0-rc1, this does not work when <code>$IFS</code> is set to a non-standard value. Unsetting <code>$IFS</code> or setting it to a space works. So, here's the best way to slice the array:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="local oldIfs
+
+oldIfs=$IFS
+IFS=
+arrayCopy=(&quot;${array[@]:1}&quot;)
+IFS=$oldIfs"><pre class="notranslate"><code>local oldIfs
+
+oldIfs=$IFS
+IFS=
+arrayCopy=("${array[@]:1}")
+IFS=$oldIfs
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Contexts That Disable Exit On Error</h1><a id="user-content-contexts-that-disable-exit-on-error" class="anchor" aria-label="Permalink: Contexts That Disable Exit On Error" href="#contexts-that-disable-exit-on-error"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">When running in strict mode (specifically <code>set -e</code>), Bash should exit when any command returns a non-zero error code. For our explanations, let's assume this file is called <code>./error-context-setup</code>, and is also available in the <a href="example/">examples</a>.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# example/error-context-setup
+set -e
+
+errorCommand() {
+    false
+    echo &quot;Should never get here with 'set -e' enabled.&quot;
+}"><pre class="notranslate"><code># example/error-context-setup
+set -e
+
+errorCommand() {
+    false
+    echo "Should never get here with 'set -e' enabled."
+}
+</code></pre></div>
+<p dir="auto">We can use the error code to abort the program, like the following. <code>errorCommand</code> will return a non-zero status code because of <code>false</code>, the <code>echo</code> in <code>errorCommand</code> will not be executed, it will come back to this script and also terminate. The script will give an error code of 1.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# example/error-context-simple
+. ./error-context-setup
+errorCommand
+echo &quot;Should not see this&quot;"><pre class="notranslate"><code># example/error-context-simple
+. ./error-context-setup
+errorCommand
+echo "Should not see this"
+</code></pre></div>
+<p dir="auto">Strange things happen when you start to use any conditional, like this typical example.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# example/error-context-problem
+. ./error-context-setup
+if ! errorCommand; then
+    echo &quot;Error command failed, as expected.&quot;
+else
+    echo &quot;Weird, this should not happen.&quot;
+fi"><pre class="notranslate"><code># example/error-context-problem
+. ./error-context-setup
+if ! errorCommand; then
+    echo "Error command failed, as expected."
+else
+    echo "Weird, this should not happen."
+fi
+</code></pre></div>
+<p dir="auto">We previously established that <code>errorCommand</code> will terminate and return a non-zero status. However, when the above script is executed, we get the following and the script terminates successfully.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="Should never get here with 'set -e' enabled.
+Weird, this should not happen."><pre class="notranslate"><code>Should never get here with 'set -e' enabled.
+Weird, this should not happen.
+</code></pre></div>
+<p dir="auto">Without <code>set -e</code>, the function <code>errorCommand</code> would keep running even though the <code>false</code> exited with a non-zero value. Also, <code>errorCommand</code> would exit with 0 because <code>echo</code> completed successfully. This is expected behavior without <code>set -e</code>.</p>
+<p dir="auto">Technically <code>set -e</code> is still there, but the context changes when you put the function call inside of any conditional. It will no longer abort the code nor trigger errors. There's no way to enable the abort behavior once inside of this context. This would apply even if you are running a subshell instead of a function.</p>
+<p dir="auto">This can happen in many contexts.  The description from <a href="https://austingroupbugs.net/view.php?id=52" rel="nofollow">a bug logged</a> to fix the documentation says it can happen for any context including <code>||</code>, <code>&amp;&amp;</code>, <code>while</code>, <code>until</code>, <code>if</code>, <code>elif</code> or <code>!</code>.  Many examples are in <a href="example/error-context-test"><code>error-context-test</code></a>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">How to Fix</h2><a id="user-content-how-to-fix" class="anchor" aria-label="Permalink: How to Fix" href="#how-to-fix"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The best option is to ensure all Bash functions are written to operate in this special mode. You do that by capturing every possible command that could have stopped execution and force an end of the function.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Old code
+result=$(ls some-file)
+list=( &quot;some&quot; &quot;words&quot; $(runSomething) )
+grep -q &quot;words&quot; in-this-file
+wickGetIfaceIp ipAddress tun0
+
+# New code
+result=$(ls some-file) || return $?
+list=( &quot;some&quot; &quot;words&quot; $(runSomething) ) || return $?
+grep -q &quot;words&quot; in-this-file || return $?
+wickGetIfaceIp ipAddress tun0 || return $?"><pre class="notranslate"><code># Old code
+result=$(ls some-file)
+list=( "some" "words" $(runSomething) )
+grep -q "words" in-this-file
+wickGetIfaceIp ipAddress tun0
+
+# New code
+result=$(ls some-file) || return $?
+list=( "some" "words" $(runSomething) ) || return $?
+grep -q "words" in-this-file || return $?
+wickGetIfaceIp ipAddress tun0 || return $?
+</code></pre></div>
+<p dir="auto">When you ensure that all functions are written this way, then they will always exit early regardless of strict mode and regardless of this error exit context. Consistent, predictable results from your code makes it far more reliable.</p>
+<p dir="auto">The functions below run commands or turn off strict mode.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>strict::mode()</code></h2><a id="user-content-strictmode" class="anchor" aria-label="Permalink: strict::mode()" href="#strictmode"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Enables "strict mode" for Bash, based off <a href="http://redsymbol.net/articles/unofficial-bash-strict-mode/" rel="nofollow">unofficial bash strict mode</a>. Errors will kill the program.  Accessing undefined variables will cause errors (and exit the program).  Commands in pipelines that return a non-zero status code will also cause errors and kill the program.  An ERR trap is also enabled that will produce a stack trace when errors happen.</p>
+<p dir="auto">Not all errors are caught. There's an error context in Bash that ignores errors, so be careful when you intend to rely on this behavior. It is only here as a safety net to catch you in case of problems, not a babysitter to prevent you from starting the house on fire.</p>
+<p dir="auto">This is intended to be used at the beginning of your shell scripts in order to ensure correctness in your programming.</p>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include strict
+strict::mode"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include strict
+strict::mode
+</code></pre></div>
+<p dir="auto">Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>strict::disable()</code></h2><a id="user-content-strictdisable" class="anchor" aria-label="Permalink: strict::disable()" href="#strictdisable"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Turns off strict mode.</p>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Turn on strict mode
+strict::mode
+
+# Turn off strict mode
+strict::disable"><pre class="notranslate"><code># Turn on strict mode
+strict::mode
+
+# Turn off strict mode
+strict::disable
+</code></pre></div>
+<p dir="auto">Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>strict::failure()</code></h2><a id="user-content-strictfailure" class="anchor" aria-label="Permalink: strict::failure()" href="#strictfailure"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The ERR trap calls this function to report on the error location right before dying.  See <code>strict::mode</code> for further details.</p>
+<ul dir="auto">
+<li>$1 - Status from failed command.</li>
+</ul>
+<p dir="auto">Example</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# This sets the error trap.
+strict::mode
+
+# Cause an error
+ls some-file-that-is-not-there
+# This calls the ERR trap, passing 2 as the status code."><pre class="notranslate"><code># This sets the error trap.
+strict::mode
+
+# Cause an error
+ls some-file-that-is-not-there
+# This calls the ERR trap, passing 2 as the status code.
+</code></pre></div>
+<p dir="auto">Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>strict::run()</code></h2><a id="user-content-strictrun" class="anchor" aria-label="Permalink: strict::run()" href="#strictrun"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Runs a command and captures its return code, even when strict mode is enabled.  The variable name you specify is set to the return code of the command.</p>
+<ul dir="auto">
+<li>$1   - Name of variable that should get the return value / status code.</li>
+<li>$2-@ - Command and arguments to run.</li>
+</ul>
+<p dir="auto">This is intended to be used along with <code>strict::mode</code>.  It helps counter the newer Bash behavior where the error exit flag is suppressed in specific contexts.</p>
+<p dir="auto">Execution of a command happens in a subshell.  If you are running a function with <code>strict::run</code>, please keep in mind that it can not export values to the parent context for use by the caller. The command runs as a background job, so in scripts its standard input is <code>/dev/null</code>.</p>
+<p dir="auto">When the caller is already in a context where Bash ignores errors (see <code>strict::checkErrorsHonored</code>), errors are also ignored inside the command.</p>
+<p dir="auto">Example:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include strict
+strict::mode
+
+strict::run result grep &quot;some-string&quot; /etc/some-file.cfg &gt; /dev/null 2&gt;&amp;1
+
+if [[ &quot;$result&quot; -eq 0 ]]; then
+    echo &quot;some-string was found&quot;
+else
+    echo &quot;some-string was not found&quot;
+fi"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include strict
+strict::mode
+
+strict::run result grep "some-string" /etc/some-file.cfg &gt; /dev/null 2&gt;&amp;1
+
+if [[ "$result" -eq 0 ]]; then
+    echo "some-string was found"
+else
+    echo "some-string was not found"
+fi
+</code></pre></div>
+<p dir="auto">Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>strict::checkErrorsHonored()</code></h2><a id="user-content-strictcheckerrorshonored" class="anchor" aria-label="Permalink: strict::checkErrorsHonored()" href="#strictcheckerrorshonored"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Check if errors are ignored. Be careful, calling this function inside of a conditional will completely change the answer.</p>
+<ul dir="auto">
+<li>$1 - Result should be placed in this variable.</li>
+</ul>
+<p dir="auto">The value that's stored in the variable named by <code>$1</code> will be one of these values:</p>
+<ul dir="auto">
+<li><code>true</code> - Errors are honored.</li>
+<li><code>false</code> - Errors are not honored.</li>
+</ul>
+<p dir="auto">By "honored", it means that the program should terminate when <code>set -eE</code> is enabled. Bash 3.2 always reports <code>true</code>.</p>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="strict::checkErrorsHonored honored
+echo &quot;$honored&quot;  # true, unless this code is inside a conditional
+
+# Using ||, &amp;&amp;, or any other conditional changes the context.
+strict::checkErrorsHonored honored || :
+echo &quot;$honored&quot;  # false"><pre class="notranslate"><code>strict::checkErrorsHonored honored
+echo "$honored"  # true, unless this code is inside a conditional
+
+# Using ||, &amp;&amp;, or any other conditional changes the context.
+strict::checkErrorsHonored honored || :
+echo "$honored"  # false
+</code></pre></div>
+<p dir="auto">Returns nothing.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The functions are the same as in 1.0.2. Version 2.0.0 is packaged for bpm 2:</p>
+<ul dir="auto">
+<li>It needs bpm 2.0.0 or newer (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code>). Install bpm 2 and depend on <code>strict=^2.0.0</code>.</li>
+<li><code>libstrict</code> no longer runs <code>. bpm</code> and <code>bpm::include assign</code> when it is loaded. <code>bpm::include strict</code> loads <code>assign</code> (and <code>is</code>) from <code>bpm.ini</code>. If you source <code>libstrict</code> yourself, source <code>libis</code> and <code>libassign</code> first.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>
+</article></div>

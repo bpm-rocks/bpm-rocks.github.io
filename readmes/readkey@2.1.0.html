@@ -1,0 +1,252 @@
+<!-- bpm-readme url=https://github.com/bpm-rocks/readkey/archive/refs/tags/2.1.0.tar.gz status=ok -->
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">BPM Library: ReadKey</h1><a id="user-content-bpm-library-readkey" class="anchor" aria-label="Permalink: BPM Library: ReadKey" href="#bpm-library-readkey"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Read single keys and escape sequences from the keyboard, and turn arrow keys, function keys and other special keys into tokens such as <code>ARROW_UP</code> or <code>F1</code>. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it has no dependencies.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include readkey
+
+echo &quot;Press keys, q to quit.&quot;
+
+while readkey::code key; do
+    case &quot;$key&quot; in
+        q) break ;;
+        ARROW_UP) echo &quot;Up&quot; ;;
+        *) echo &quot;You pressed $key&quot; ;;
+    esac
+done"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include readkey
+
+echo "Press keys, q to quit."
+
+while readkey::code key; do
+    case "$key" in
+        q) break ;;
+        ARROW_UP) echo "Up" ;;
+        *) echo "You pressed $key" ;;
+    esac
+done
+</code></pre></div>
+<p dir="auto">See <a href="example/read-loop"><code>example/read-loop</code></a> for a script that shows the code for each key you press.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Add to your <code>bpm.ini</code> file the following dependency.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[dependencies]
+readkey=^2.1.0"><pre class="notranslate"><code>[dependencies]
+readkey=^2.1.0
+</code></pre></div>
+<p dir="auto">Run <code>bpm install</code> to add the library. Finally, use it in your scripts.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
+. bpm
+bpm::include readkey"><pre class="notranslate"><code>#!/usr/bin/env bash
+. bpm
+bpm::include readkey
+</code></pre></div>
+<p dir="auto">Programs that use it can be built into one file with <code>bpm bundle</code>. Without bpm, copy <code>libreadkey</code> next to your script and source it. With <a href="https://github.com/bpkg/bpkg">bpkg</a>, <code>bpkg install bpm-rocks/readkey</code>.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>Bash 3.2 or newer. Bash 3 and 4.0 have no <code>read -N</code>, so they use <code>read -n</code>; see the notes below.</li>
+<li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x installs readkey 1.x.</li>
+<li>No dependencies and no external commands. Loading the library only picks the functions that suit the running Bash.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Notes</h1><a id="user-content-notes" class="anchor" aria-label="Permalink: Notes" href="#notes"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">This library does not use the <a href="https://github.com/bpm-rocks/assign">assign</a> library. Because of this design choice, do not mix this code and variables that start with <code>__readkey__*</code>. This choice was made specifically to boost the speed. It is beneficial to have really fast response times when reading characters from the terminal. This is not a preferred practice; using assign is far safer.</p>
+<p dir="auto">The destination for every function must be a plain variable name, such as <code>key</code>. Array elements like <code>keys[0]</code> are refused (the function returns failure without reading anything) because the subscript would be evaluated when the value is assigned.</p>
+<p dir="auto">Input is read from stdin, so you can also pipe or redirect data into these functions. The library does not change terminal settings; <code>read -s</code> hides each character while it is read. If your script changes settings with <code>stty</code>, restore them in a trap, as <a href="example/read-loop"><code>example/read-loop</code></a> does.</p>
+<p dir="auto">Bash 3 has no decimal timeouts, so <code>readkey::fast()</code> waits up to one second there. Pressing Escape by itself is reported about a second later. Bash 3 also reads bytes instead of characters, so a multibyte character, such as <code>é</code> in UTF-8, is returned one byte per call. Bash 4 and newer read whole characters according to the current locale.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>readkey::char()</code></h2><a id="user-content-readkeychar" class="anchor" aria-label="Permalink: readkey::char()" href="#readkeychar"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Reads a single character from the keyboard.</p>
+<ul dir="auto">
+<li>$1 - Variable name that will be assigned a value when a character is read.</li>
+</ul>
+<p dir="auto">Returns success if a character was read.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>readkey::fast()</code></h2><a id="user-content-readkeyfast" class="anchor" aria-label="Permalink: readkey::fast()" href="#readkeyfast"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Reads a single character from the keyboard, but with a short timeout. Used to get subsequent characters in an escape sequence.</p>
+<ul dir="auto">
+<li>$1 - Variable name that will be assigned a value when a character is read.</li>
+</ul>
+<p dir="auto">Returns success if a character was read.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>readkey::sequence()</code></h2><a id="user-content-readkeysequence" class="anchor" aria-label="Permalink: readkey::sequence()" href="#readkeysequence"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Reads a single character sequence from the keyboard. When an escape sequence is encountered, the follow-up characters are also read.</p>
+<ul dir="auto">
+<li>$1 - Variable name that will be assigned the sequence.</li>
+</ul>
+<p dir="auto">Returns success if a character was read. At the end of the input, the variable is set to an empty string and failure is returned.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>readkey::code()</code></h2><a id="user-content-readkeycode" class="anchor" aria-label="Permalink: readkey::code()" href="#readkeycode"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Reads a single character sequence from the keyboard. When a known sequence is encountered, a token is returned instead. Tokens are returned for simple things like <code>ENTER</code>, <code>TAB</code>, and <code>ESCAPE</code>. When arrow keys, function keys, and other special keys are used, they send escape sequences and those are also returned using tokens like <code>ARROW_LEFT</code>, <code>KEYPAD_F1</code> and <code>PAGE_UP</code>. Sometimes modifiers can also be detected, as is the case with <code>F14+CONTROL</code> and <code>BACKSPACE+SHIFT</code>.</p>
+<ul dir="auto">
+<li>$1 - Variable name that will be assigned a single character or a token.</li>
+<li>$2 - If set to a non-empty value, the complex codes will be returned. Otherwise, the codes are simplified.</li>
+</ul>
+<p dir="auto">Returns success if a character was read. At the end of the input, the variable is set to an empty string and failure is returned.</p>
+<p dir="auto">Escape sequences that are not recognized are returned as <code>UNKNOWN-ESCAPE-SEQUENCE:</code> followed by the raw sequence exactly as it was read, including the leading escape character, in both simple and complex modes. For instance, <code>$'\x1b[99~'</code> is returned as <code>$'UNKNOWN-ESCAPE-SEQUENCE:\x1b[99~'</code> and Alt+x (<code>$'\x1bx'</code>) as <code>$'UNKNOWN-ESCAPE-SEQUENCE:\x1bx'</code>. Single characters and known sequences are never given this prefix.</p>
+<p dir="auto"><strong>Changed in 1.1.0:</strong> earlier versions returned unknown escape sequences unchanged (for example, <code>$'\x1b[99~'</code> itself) because of a bug in the pattern that was meant to match them. If your script looks for raw escape sequences from <code>readkey::code</code>, check for the <code>UNKNOWN-ESCAPE-SEQUENCE:</code> prefix instead, or use <code>readkey::sequence()</code> to get the raw sequence.</p>
+<p dir="auto">A simpler version will remove the modifier keys from the right, any <code>KEYPAD_</code> notation from the left and even map some codes to typical characters.</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Complex Code</th>
+<th>Simple Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ARROW_UP+SHIFT</td>
+<td>ARROW_UP</td>
+</tr>
+<tr>
+<td>F1+APPLICATION</td>
+<td>F1</td>
+</tr>
+<tr>
+<td>KEYPAD_ENTER</td>
+<td>ENTER</td>
+</tr>
+<tr>
+<td>KEYPAD_ADD+APPLICATION</td>
+<td>+</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Examples</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Read a single character
+if readkey::code typed; then
+    # Something was typed.
+    # $typed can be a token or a single letter.
+    echo &quot;You typed: $typed&quot;
+fi
+
+# Read a complex code
+if readkey::code typed x; then
+    echo &quot;You typed: $typed&quot;
+fi"><pre class="notranslate"><code># Read a single character
+if readkey::code typed; then
+    # Something was typed.
+    # $typed can be a token or a single letter.
+    echo "You typed: $typed"
+fi
+
+# Read a complex code
+if readkey::code typed x; then
+    echo "You typed: $typed"
+fi
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Recognised keys</h1><a id="user-content-recognised-keys" class="anchor" aria-label="Permalink: Recognised keys" href="#recognised-keys"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Sequences are shown with <code>CSI</code> for <code>ESC [</code> and <code>SS3</code> for <code>ESC O</code>. The simple code is the complex code without the <code>KEYPAD_</code> prefix and without modifiers, unless another character is shown.</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Complex code</th>
+<th>Simple code</th>
+<th>Sequences</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ARROW_UP</code>, <code>ARROW_DOWN</code>, <code>ARROW_RIGHT</code>, <code>ARROW_LEFT</code></td>
+<td></td>
+<td><code>CSI A</code> to <code>CSI D</code>; <code>SS3 A</code> to <code>SS3 D</code> add <code>+APPLICATION</code></td>
+</tr>
+<tr>
+<td><code>HOME</code></td>
+<td></td>
+<td><code>CSI H</code>, <code>CSI 1 ~</code> (VT220 Find); <code>SS3 H</code> adds <code>+APPLICATION</code></td>
+</tr>
+<tr>
+<td><code>END</code></td>
+<td></td>
+<td><code>CSI F</code>, <code>CSI U</code>, <code>CSI 4 ~</code> (VT220 Select); <code>SS3 F</code> adds <code>+APPLICATION</code></td>
+</tr>
+<tr>
+<td><code>INSERT</code>, <code>DELETE</code></td>
+<td></td>
+<td><code>CSI 2 ~</code> (VT220 Insert Here), <code>CSI 3 ~</code> (VT220 Remove)</td>
+</tr>
+<tr>
+<td><code>PAGE_UP</code>, <code>PAGE_DOWN</code></td>
+<td></td>
+<td><code>CSI 5 ~</code> (VT220 Prev Screen), <code>CSI S</code>; <code>CSI 6 ~</code> (Next Screen), <code>CSI T</code></td>
+</tr>
+<tr>
+<td><code>TAB+SHIFT</code></td>
+<td><code>TAB</code></td>
+<td><code>CSI Z</code></td>
+</tr>
+<tr>
+<td><code>F1</code> to <code>F5</code></td>
+<td></td>
+<td><code>CSI 11 ~</code> to <code>CSI 15 ~</code></td>
+</tr>
+<tr>
+<td><code>F6</code> to <code>F20</code></td>
+<td></td>
+<td><code>CSI 17 ~</code> to <code>CSI 34 ~</code> (VT220; <code>F15</code> is Help, <code>CSI 28 ~</code>, and <code>F16</code> is Do, <code>CSI 29 ~</code>)</td>
+</tr>
+<tr>
+<td><code>KEYPAD_F1</code> to <code>KEYPAD_F4</code></td>
+<td><code>F1</code> to <code>F4</code></td>
+<td><code>SS3 P</code> to <code>SS3 S</code> (PF1 to PF4)</td>
+</tr>
+<tr>
+<td><code>KEYPAD_0+APPLICATION</code> to <code>KEYPAD_9+APPLICATION</code></td>
+<td><code>0</code> to <code>9</code></td>
+<td><code>SS3 p</code> to <code>SS3 y</code></td>
+</tr>
+<tr>
+<td><code>KEYPAD_MULTIPLY</code>, <code>KEYPAD_ADD</code>, <code>KEYPAD_COMMA</code>, <code>KEYPAD_SUBTRACT</code>, <code>KEYPAD_DECIMAL</code>, <code>KEYPAD_DIVIDE</code>, <code>KEYPAD_EQUAL</code>, each <code>+APPLICATION</code></td>
+<td><code>*</code> <code>+</code> <code>,</code> <code>-</code> <code>.</code> <code>/</code> <code>=</code></td>
+<td><code>SS3 j</code>, <code>k</code>, <code>l</code>, <code>m</code>, <code>n</code>, <code>o</code>, <code>X</code></td>
+</tr>
+<tr>
+<td><code>KEYPAD_ENTER+APPLICATION</code>, <code>KEYPAD_TAB+APPLICATION</code></td>
+<td><code>ENTER</code>, <code>TAB</code></td>
+<td><code>SS3 M</code>, <code>SS3 I</code></td>
+</tr>
+<tr>
+<td><code>KEYPAD_SPACE+APPLICATION</code></td>
+<td>a space</td>
+<td><code>SS3</code> followed by a space</td>
+</tr>
+<tr>
+<td><code>KEYPAD_BEGIN</code> (keypad 5 with Num Lock off)</td>
+<td><code>BEGIN</code></td>
+<td><code>CSI E</code>, <code>CSI G</code>; <code>SS3 E</code> adds <code>+APPLICATION</code></td>
+</tr>
+<tr>
+<td><code>KEYPAD_HOME</code>, <code>KEYPAD_END</code></td>
+<td><code>HOME</code>, <code>END</code></td>
+<td><code>CSI 7 ~</code>, <code>CSI 8 ~</code></td>
+</tr>
+<tr>
+<td><code>ESCAPE</code>, <code>ENTER</code>, <code>TAB</code>, <code>BACKSPACE</code>, <code>BACKSPACE+SHIFT</code></td>
+<td></td>
+<td>Escape alone, <code>\n</code> or <code>\r</code>, <code>\t</code>, <code>\x08</code>, <code>\x7f</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Modifiers are added in alphabetical order: <code>+ALT</code>, <code>+APPLICATION</code>, <code>+CONTROL</code>, <code>+SHIFT</code>, as in <code>ARROW_UP+CONTROL+SHIFT</code>. They come from:</p>
+<ul dir="auto">
+<li>xterm parameters, for every key above that has a <code>CSI 1 ~</code> to <code>CSI 34 ~</code>, <code>CSI A</code> to <code>CSI H</code> or <code>SS3 P</code> to <code>SS3 S</code> form: <code>CSI n ; m ~</code>, <code>CSI 1 ; m X</code> and the older <code>SS3 m P</code> to <code>SS3 m S</code>. <code>m</code> is 2 <code>SHIFT</code>, 3 <code>ALT</code>, 4 <code>ALT+SHIFT</code>, 5 <code>CONTROL</code>, 6 <code>CONTROL+SHIFT</code>, 7 <code>ALT+CONTROL</code> or 8 <code>ALT+CONTROL+SHIFT</code>. For example, Ctrl+Delete is <code>CSI 3 ; 5 ~</code>, <code>DELETE+CONTROL</code>. Meta (9 and up) is not decoded; <code>CSI 1 ; 9 H</code> and <code>CSI 1 ; 9 F</code> are <code>HOME+ALT</code> and <code>END+ALT</code> as in 1.x.</li>
+<li>rxvt: <code>$</code> (<code>SHIFT</code>), <code>^</code> (<code>CONTROL</code>) or <code>@</code> (<code>CONTROL+SHIFT</code>) in place of <code>~</code> (only <code>^</code> for F1 to F10), <code>CSI a</code> to <code>CSI d</code> (<code>+SHIFT</code>), <code>SS3 a</code> to <code>SS3 d</code> (<code>+CONTROL</code>), and an extra escape before the arrow keys and <code>CSI 1 ~</code> to <code>CSI 6 ~</code> (<code>+ALT</code>).</li>
+<li><code>+APPLICATION</code> marks a key sent in application mode.</li>
+</ul>
+<p dir="auto">Which terminals send what: VT100 and VT220 send <code>SS3 P</code> to <code>SS3 S</code> for PF1 to PF4, and xterm and most terminals send them for F1 to F4. The <code>CSI n ~</code> codes for the editing keys and F6 to F20 come from the VT220 and nearly every terminal; <code>CSI 11 ~</code> to <code>CSI 15 ~</code> (F1 to F5) come from rxvt, PuTTY and old xterm. <code>CSI G</code> is keypad 5 on the Linux console. Modifier parameters come from xterm and terminals that copy it (VTE, Konsole, iTerm2, kitty, Windows Terminal and others).</p>
+<p dir="auto">Only 7-bit sequences are recognised. A VT220 set to send 8-bit controls uses the single bytes <code>0x9b</code> for <code>CSI</code> and <code>0x8f</code> for <code>SS3</code>; these are returned as they are, because the same bytes occur inside UTF-8 characters when Bash 3 or the C locale reads bytes (<code>ě</code> is <code>0xc4 0x9b</code>).</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Application keypad mode</h2><a id="user-content-application-keypad-mode" class="anchor" aria-label="Permalink: Application keypad mode" href="#application-keypad-mode"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The numeric keypad sends digits and symbols until a program turns on application keypad mode (DECKPAM). Then VT100 and VT220 terminals, and others that emulate them, send <code>SS3</code> codes such as <code>KEYPAD_7+APPLICATION</code>. Many PC terminals still send digits while Num Lock is on. Turn the mode off (DECKPNM) before exiting.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="printf '\033='    # Application keypad mode on
+printf '\033&gt;'    # Back to numeric keypad mode"><pre class="notranslate"><code>printf '\033='    # Application keypad mode on
+printf '\033&gt;'    # Back to numeric keypad mode
+</code></pre></div>
+<p dir="auto">Application cursor key mode (<code>printf '\033[?1h'</code>, off with <code>printf '\033[?1l'</code>) makes the arrow keys, Home and End send <code>SS3</code> codes, which add <code>+APPLICATION</code>. <code>tput smkx</code> and <code>tput rmkx</code> usually turn both modes on and off.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">The functions and their results are the same as in 1.1.0 (unknown escape sequences are returned as <code>UNKNOWN-ESCAPE-SEQUENCE:</code> tokens). Version 2.0.0 is packaged for bpm 2:</p>
+<ul dir="auto">
+<li>It needs bpm 2.0.0 or newer (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code>). Install bpm 2 and depend on <code>readkey=^2.0.0</code>.</li>
+<li>Sourcing <code>libreadkey</code> directly works as before; it never loaded bpm.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Changes in 2.1.0</h1><a id="user-content-changes-in-210" class="anchor" aria-label="Permalink: Changes in 2.1.0" href="#changes-in-210"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">More keys are recognised; see <a href="#recognised-keys">Recognised keys</a>. Keys with xterm modifier parameters, such as <code>CSI 3 ; 5 ~</code>, <code>CSI 1 ; 3 A</code> and <code>CSI 15 ; 5 ~</code>, the application-mode <code>SS3 H</code>, <code>SS3 F</code>, <code>SS3 X</code>, <code>SS3 I</code>, <code>SS3 E</code> and <code>SS3</code> space, and <code>CSI E</code> and <code>CSI G</code> now return tokens instead of <code>UNKNOWN-ESCAPE-SEQUENCE:</code> tokens. Every code returned by 2.0.0 is unchanged.</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>
+</article></div>
