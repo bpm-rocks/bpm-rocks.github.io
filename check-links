@@ -1,0 +1,127 @@
+#!/usr/bin/env bash
+# Checks that every internal link in the built site resolves.
+#
+# Usage: ./check-links [OUTPUT_DIR]
+#
+# Looks at every href and src attribute in every HTML file. Links to other
+# sites are skipped. Relative and root-relative links must point to a file,
+# or to a folder with an index.html, and a #fragment must match an id in the
+# target page.
+#
+# Exits with 1 when a link is broken.
+
+set -eEu -o pipefail
+shopt -s globstar nullglob
+
+siteDir=${1:-_site}
+siteDir=$(cd "$siteDir" && pwd)
+broken=0
+checked=0
+
+
+# Resolves "a/b/../c" and "./" segments.
+#
+# $1 - Target variable.
+# $2 - Path that starts with "/".
+normalizePath() {
+    local part
+    local -a parts=() result=()
+
+    IFS=/ read -r -a parts <<< "$2"
+
+    for part in "${parts[@]}"; do
+        case "$part" in
+            "" | .)
+                ;;
+
+            ..)
+                [[ "${#result[@]}" -gt 0 ]] && unset 'result[${#result[@]}-1]'
+                ;;
+
+            *)
+                result+=("$part")
+                ;;
+        esac
+    done
+
+    local IFS=/
+    printf -v "$1" '/%s' "${result[*]}"
+}
+
+
+# Checks one link found in a page.
+#
+# $1 - Page that has the link, as an absolute path.
+# $2 - The link.
+checkLink() {
+    local fragment="" page=$1 path target url=$2
+
+    case "$url" in
+        http://* | https://* | mailto:* | data:* | //*)
+            return 0
+            ;;
+    esac
+
+    checked=$((checked + 1))
+
+    if [[ "$url" == *"#"* ]]; then
+        fragment=${url#*#}
+        url=${url%%#*}
+    fi
+
+    url=${url%%\?*}
+
+    if [[ -z "$url" ]]; then
+        target=$page
+    else
+        if [[ "$url" == /* ]]; then
+            path=$url
+        else
+            path=${page#"$siteDir"}
+            path=${path%/*}/$url
+        fi
+
+        normalizePath target "$path"
+        target=$siteDir${target%/}
+
+        if [[ -d "$target" ]]; then
+            target=$target/index.html
+        fi
+    fi
+
+    if [[ ! -f "$target" ]]; then
+        echo "${page#"$siteDir"/}: broken link: $2" >&2
+        broken=$((broken + 1))
+
+        return 0
+    fi
+
+    if [[ -n "$fragment" ]] && ! grep -q -F "id=\"$fragment\"" "$target"; then
+        echo "${page#"$siteDir"/}: missing anchor: $2" >&2
+        broken=$((broken + 1))
+    fi
+}
+
+
+pages=("$siteDir"/**/*.html)
+
+if [[ "${#pages[@]}" -eq 0 ]]; then
+    echo "No HTML files in $siteDir" >&2
+    exit 1
+fi
+
+for page in "${pages[@]}"; do
+    html=$(< "$page")
+
+    while [[ "$html" =~ (href|src)=\"([^\"]*)\" ]]; do
+        checkLink "$page" "${BASH_REMATCH[2]}"
+        html=${html#*"${BASH_REMATCH[0]}"}
+    done
+done
+
+echo "Checked $checked internal links in ${#pages[@]} pages"
+
+if [[ "$broken" -gt 0 ]]; then
+    echo "$broken broken" >&2
+    exit 1
+fi

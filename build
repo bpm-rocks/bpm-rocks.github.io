@@ -1,0 +1,282 @@
+#!/usr/bin/env bash
+# Builds the bpm website with Bash, bpm and mo.
+#
+# Usage: ./build [OUTPUT_DIR]
+#
+# OUTPUT_DIR defaults to "_site". The package list comes from the bpm
+# registry. Set REGISTRY_DIR to a checkout of
+# https://github.com/bpm-rocks/registry to use it instead of cloning a fresh
+# copy, for instance when working offline.
+#
+# Needs Bash 4 or newer, git (unless REGISTRY_DIR is set) and the packages
+# from bpm.ini, installed with "bpm install".
+
+# Many variables are only read by the templates, through mo.
+# shellcheck disable=SC2034
+
+set -eEu -o pipefail
+shopt -s nullglob
+
+siteDir=$(cd "${BASH_SOURCE[0]%/*}" && pwd)
+cd "$siteDir"
+
+# bpm is found on PATH. "bpm::include" finds the libraries in bpm-modules/.
+# shellcheck disable=SC1091
+. bpm
+bpm::include ini
+
+# mo has no bpm.ini, so bpm installs it but does not make an include file
+# for it. Load it directly.
+# shellcheck disable=SC1091
+. bpm-modules/mo/mo
+
+outputDir=${1:-_site}
+registryUrl=https://github.com/bpm-rocks/registry
+templateDir=templates
+
+
+# Prints an error and exits.
+#
+# $1 - Message.
+die() {
+    echo "build: $1" >&2
+    exit 1
+}
+
+
+# Escapes text for HTML. The replacements are quoted because Bash 5.2 and
+# newer treat an unquoted "&" in a replacement as the matched text.
+#
+# $1 - Target variable.
+# $2 - Text to escape.
+htmlEscape() {
+    local htmlEscaped=$2
+
+    htmlEscaped=${htmlEscaped//'&'/'&amp;'}
+    htmlEscaped=${htmlEscaped//'<'/'&lt;'}
+    htmlEscaped=${htmlEscaped//'>'/'&gt;'}
+    htmlEscaped=${htmlEscaped//'"'/'&quot;'}
+    htmlEscaped=${htmlEscaped//"'"/'&#39;'}
+    printf -v "$1" '%s' "$htmlEscaped"
+}
+
+
+# Escapes text for HTML and turns `backticks` into <code> elements. That is
+# the only Markdown the registry descriptions use.
+#
+# $1 - Target variable.
+# $2 - Text.
+inlineHtml() {
+    local inlineRest inlineResult=""
+
+    htmlEscape inlineRest "$2"
+
+    while [[ "$inlineRest" =~ ^([^\`]*)\`([^\`]+)\`(.*)$ ]]; do
+        inlineResult+="${BASH_REMATCH[1]}<code>${BASH_REMATCH[2]}</code>"
+        inlineRest=${BASH_REMATCH[3]}
+    done
+
+    printf -v "$1" '%s' "$inlineResult$inlineRest"
+}
+
+
+# Accepts only http and https URLs without characters that need quoting.
+#
+# $1 - URL.
+#
+# Returns true when the URL is safe to put in an attribute.
+isWebUrl() {
+    [[ "$1" =~ ^https?://[^[:space:]\"\'\<\>\`]+$ ]]
+}
+
+
+# Renders a template from the templates folder into the output folder.
+#
+# Partials are found relative to the templates folder.
+#
+# $1 - Template name, relative to the templates folder.
+# $2 - Output file, relative to the output folder.
+render() {
+    local dest=$outputDir/$2 html
+
+    # Mustache has no comparisons, so mark the current page here.
+    NAV_DOCS_CURRENT=""
+    NAV_PACKAGES_CURRENT=""
+    [[ "$NAV" == docs ]] && NAV_DOCS_CURRENT=' aria-current="page"'
+    [[ "$NAV" == packages ]] && NAV_PACKAGES_CURRENT=' aria-current="page"'
+    HOME_URL=${ROOT:-./}
+
+    mkdir -p "${dest%/*}"
+    html=$(cd "$templateDir" && mo -- "$1")
+    printf '%s\n' "$html" > "$dest"
+    echo "  $2"
+}
+
+
+# Gets the registry, as $registryDir, and its commit, as $REGISTRY_COMMIT.
+loadRegistry() {
+    if [[ -n "${REGISTRY_DIR-}" ]]; then
+        registryDir=$REGISTRY_DIR
+    else
+        registryDir=$(mktemp -d)
+        trap 'rm -rf "$registryDir"' EXIT
+        echo "Cloning $registryUrl"
+        git clone --quiet --depth 1 "$registryUrl" "$registryDir"
+    fi
+
+    [[ -d "$registryDir/packages" ]] || die "No packages folder in $registryDir"
+    REGISTRY_COMMIT=$(git -C "$registryDir" rev-parse HEAD 2>/dev/null || echo "")
+    REGISTRY_COMMIT_SHORT=${REGISTRY_COMMIT:0:7}
+}
+
+
+# Reads one registry entry with the bpm "ini" library.
+#
+# The file name is the package name, because that is the file bpm downloads.
+# The section in the file has the same name.
+#
+# $1 - Path to packages/NAME.ini.
+readPackage() {
+    local description downloadUrl file=$1 license name prefix projectUrl s section sections type
+
+    name=${file##*/}
+    name=${name%.ini}
+
+    if [[ ! "$name" =~ ^[a-zA-Z0-9_-][a-zA-Z0-9._-]*$ ]]; then
+        echo "  skipping $file: not a valid package name" >&2
+
+        return 0
+    fi
+
+    ini::prefix prefix
+    ini::parse "$prefix" "$(< "$file")"
+
+    # ini::get lists sections in upper case, so compare in upper case.
+    ini::get sections "$prefix"
+    section=""
+
+    for s in "${sections[@]}"; do
+        [[ "$s" == "${name^^}" ]] && section=$name
+    done
+
+    if [[ -z "$section" ]]; then
+        echo "  skipping $file: no [$name] section" >&2
+        ini::remove "$prefix"
+
+        return 0
+    fi
+
+    ini::get description "$prefix" "$section" description
+    ini::get downloadUrl "$prefix" "$section" downloadUrl
+    ini::get license "$prefix" "$section" license
+    ini::get projectUrl "$prefix" "$section" projectUrl
+    ini::get type "$prefix" "$section" type
+    ini::remove "$prefix"
+
+    isWebUrl "$projectUrl" || projectUrl=""
+    isWebUrl "$downloadUrl" || downloadUrl=""
+    type=${type//,/ }
+    type=${type//  / }
+
+    PACKAGES+=("$name")
+    inlineHtml "PKG_DESCRIPTION[$name]" "${description:-No description.}"
+    htmlEscape "PKG_PLAIN[$name]" "${description//\`/}"
+    htmlEscape "PKG_LICENSE[$name]" "${license:-Unknown}"
+    htmlEscape "PKG_TYPE[$name]" "${type:-package}"
+    htmlEscape "PKG_PROJECT_URL[$name]" "$projectUrl"
+    htmlEscape "PKG_DOWNLOAD_URL[$name]" "$downloadUrl"
+
+    # The card's second link. mo 3.1.0 can not use a section with a
+    # computed name, such as {{#('PKG_PROJECT_URL.' .)}}, inside a loop, so
+    # pick the link here instead of in the template.
+    if [[ -n "$projectUrl" ]]; then
+        htmlEscape "PKG_LINK_URL[$name]" "$projectUrl"
+        PKG_LINK_LABEL[$name]="Project"
+    else
+        PKG_LINK_URL[$name]="$registryUrl/blob/master/packages/$name.ini"
+        PKG_LINK_LABEL[$name]="Registry entry"
+    fi
+
+    # Used by the filter box. Lower case so the search ignores case.
+    htmlEscape "PKG_SEARCH[$name]" "${name,,} ${description,,} ${type,,}"
+}
+
+
+# Sets the variables one package page uses.
+#
+# $1 - Package name.
+setPackageVariables() {
+    local name=$1 types
+
+    PKG_NAME=$name
+    PAGE_TITLE="$name - bpm package"
+    PAGE_DESCRIPTION=${PKG_PLAIN[$name]}
+    PKG_DESC=${PKG_DESCRIPTION[$name]}
+    PKG_LIC=${PKG_LICENSE[$name]}
+    PKG_TYPES=()
+    read -r -a types <<< "${PKG_TYPE[$name]}"
+    PKG_TYPES=("${types[@]}")
+    PKG_IS_LIBRARY=""
+    PKG_IS_COMMAND=""
+    [[ " ${PKG_TYPE[$name]} " == *" library "* ]] && PKG_IS_LIBRARY=1
+    [[ " ${PKG_TYPE[$name]} " == *" command "* ]] && PKG_IS_COMMAND=1
+    PKG_PROJECT=${PKG_PROJECT_URL[$name]}
+    PKG_DOWNLOAD=${PKG_DOWNLOAD_URL[$name]}
+    PKG_README=""
+
+    if [[ "$PKG_PROJECT" == https://github.com/* ]]; then
+        PKG_README="$PKG_PROJECT#readme"
+    fi
+}
+
+
+declare -A PKG_DESCRIPTION=() PKG_DOWNLOAD_URL=() PKG_LICENSE=() PKG_LINK_LABEL=() PKG_LINK_URL=() PKG_PLAIN=() PKG_PROJECT_URL=() PKG_SEARCH=() PKG_TYPE=()
+PACKAGES=()
+
+loadRegistry
+echo "Reading packages from the registry"
+
+for file in "$registryDir"/packages/*.ini; do
+    readPackage "$file"
+done
+
+[[ "${#PACKAGES[@]}" -gt 0 ]] || die "No packages found in the registry"
+PACKAGE_COUNT=${#PACKAGES[@]}
+echo "  ${PACKAGE_COUNT} packages"
+
+# Values every page can use.
+BPM_VERSION=1.2.0
+REGISTRY_URL=$registryUrl
+
+echo "Writing $outputDir"
+rm -rf "$outputDir"
+mkdir -p "$outputDir"
+cp -R static/. "$outputDir/"
+
+# Pages at the top of the site.
+ROOT=""
+NAV=home PAGE_TITLE="bpm - the Bash Package Manager" \
+    PAGE_DESCRIPTION="bpm installs Bash libraries and programs and loads them with one line." \
+    render index.mo index.html
+NAV="" PAGE_TITLE="Page not found - bpm" PAGE_DESCRIPTION="This page does not exist." \
+    ROOT="/" render 404.mo 404.html
+
+# One folder down.
+ROOT="../"
+NAV=docs PAGE_TITLE="Getting started - bpm" \
+    PAGE_DESCRIPTION="Install bpm, use libraries, write bpm.ini and publish packages." \
+    render docs.mo docs/index.html
+NAV=packages PAGE_TITLE="Packages - bpm" \
+    PAGE_DESCRIPTION="Every package in the bpm registry." \
+    render packages.mo packages/index.html
+
+# A page for each package, two folders down.
+ROOT="../../"
+NAV=packages
+
+for name in "${PACKAGES[@]}"; do
+    setPackageVariables "$name"
+    render package.mo "packages/$name/index.html"
+done
+
+echo "Done"
