@@ -1,4 +1,4 @@
-<!-- bpm-readme readme=https://raw.githubusercontent.com/tests-always-included/mo/4.1.0/README.md status=ok -->
+<!-- bpm-readme readme=https://raw.githubusercontent.com/tests-always-included/mo/4.1.1/README.md status=ok -->
 <div class="markdown-heading"><h1 class="heading-element">Mo - Mustache Templates in Bash</h1><a id="user-content-mo---mustache-templates-in-bash" class="anchor" aria-label="Permalink: Mo - Mustache Templates in Bash" href="#mo---mustache-templates-in-bash"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><code>mo</code> fills in <a href="https://mustache.github.io/" rel="nofollow">Mustache</a> templates with data from the Bash environment. It is written in pure Bash, runs on Bash 3.2 and newer, and is a single file that you can run as a command or load into your own scripts.</p>
 <pre><code>$ cat demo/fun-trip.mo
@@ -20,7 +20,7 @@ chmod +x mo
 mv mo ~/.local/bin/
 echo "works" | mo
 </code></pre>
-<p>To pin a release, use the tag instead of <code>master</code>, such as <code>.../mo/4.1.0/mo</code>. The same file can be copied into a project and sourced; see <a href="#using-mo-in-a-script">Using mo in a script</a>.</p>
+<p>To pin a release, use the tag instead of <code>master</code>, such as <code>.../mo/4.1.1/mo</code>. The same file can be copied into a project and sourced; see <a href="#using-mo-in-a-script">Using mo in a script</a>.</p>
 <div class="markdown-heading"><h3 class="heading-element">bpm</h3><a id="user-content-bpm" class="anchor" aria-label="Permalink: bpm" href="#bpm"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><a href="https://github.com/bpm-rocks/bpm">bpm</a> 2.x installs the <code>mo</code> command into <code>bpm-modules/.bin/</code> and lets scripts load the <code>mo</code> function.</p>
 <pre><code>bpm install mo
@@ -38,8 +38,8 @@ bpkg install -g tests-always-included/mo
 </code></pre>
 <div class="markdown-heading"><h3 class="heading-element">Docker</h3><a id="user-content-docker" class="anchor" aria-label="Permalink: Docker" href="#docker"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Images are published to the GitHub Container Registry for each release. Templates come from stdin or from files you mount; variables come from <code>-e</code>.</p>
-<pre><code>echo 'Hi {{NAME}}' | docker run --rm -i -e NAME=you ghcr.io/tests-always-included/mo:4.1.0
-docker run --rm -v "$PWD:/data" -e NAME=you ghcr.io/tests-always-included/mo:4.1.0 /data/template
+<pre><code>echo 'Hi {{NAME}}' | docker run --rm -i -e NAME=you ghcr.io/tests-always-included/mo:4.1.1
+docker run --rm -v "$PWD:/data" -e NAME=you ghcr.io/tests-always-included/mo:4.1.1 /data/template
 </code></pre>
 <div class="markdown-heading"><h2 class="heading-element">Command line</h2><a id="user-content-command-line" class="anchor" aria-label="Permalink: Command line" href="#command-line"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <pre><code>mo [OPTIONS] [FILE ...]
@@ -59,55 +59,55 @@ docker run --rm -v "$PWD:/data" -e NAME=you ghcr.io/tests-always-included/mo:4.1
 </tr>
 <tr>
 <td>
-<code>-d</code>, <code>--debug</code>
+<code>-d</code><br><code>--debug</code>
 </td>
 <td>Write debug information to stderr. Same as <code>MO_DEBUG</code>.</td>
 </tr>
 <tr>
 <td>
-<code>-u</code>, <code>--fail-not-set</code>
+<code>-u</code><br><code>--fail-not-set</code>
 </td>
 <td>Fail when a variable is not set, instead of using an empty string. Same as <code>MO_FAIL_ON_UNSET</code>.</td>
 </tr>
 <tr>
 <td>
-<code>-x</code>, <code>--fail-on-function</code>
+<code>-x</code><br><code>--fail-on-function</code>
 </td>
 <td>Fail when a function returns a non-zero status. Same as <code>MO_FAIL_ON_FUNCTION</code>.</td>
 </tr>
 <tr>
 <td>
-<code>-f</code>, <code>-p</code>, <code>--fail-on-file</code>
+<code>-f</code><br><code>-p</code><br><code>--fail-on-file</code>
 </td>
 <td>Fail when a file or partial does not exist. Same as <code>MO_FAIL_ON_FILE</code>.</td>
 </tr>
 <tr>
 <td>
-<code>-e</code>, <code>--false</code>
+<code>-e</code><br><code>--false</code>
 </td>
 <td>Treat the string "false" as empty in sections. Same as <code>MO_FALSE_IS_EMPTY</code>.</td>
 </tr>
 <tr>
 <td>
-<code>-s=FILE</code>, <code>--source=FILE</code>
+<code>-s=FILE</code><br><code>--source=FILE</code>
 </td>
 <td>Source FILE (a Bash script with variable assignments) before rendering. Can be used more than once. Fails when FILE does not exist.</td>
 </tr>
 <tr>
 <td>
-<code>-o=DELIM</code>, <code>--open=DELIM</code>
+<code>-o=DELIM</code><br><code>--open=DELIM</code>
 </td>
 <td>Set the opening delimiter. Default <code>{{</code>.</td>
 </tr>
 <tr>
 <td>
-<code>-c=DELIM</code>, <code>--close=DELIM</code>
+<code>-c=DELIM</code><br><code>--close=DELIM</code>
 </td>
 <td>Set the closing delimiter. Default <code>}}</code>.</td>
 </tr>
 <tr>
 <td>
-<code>-h</code>, <code>--help</code>
+<code>-h</code><br><code>--help</code>
 </td>
 <td>Show the help and <code>MO_VERSION</code>.</td>
 </tr>
@@ -341,6 +341,12 @@ templates/parts/header  contains {{&gt; logo}}, which loads templates/parts/logo
 <p><code>run-spec</code> runs the official <a href="https://github.com/mustache/spec">Mustache spec</a>; <code>run-spec.js</code> lists the spec tests that are skipped or changed for these reasons.</p>
 <div class="markdown-heading"><h2 class="heading-element">Security</h2><a id="user-content-security" class="anchor" aria-label="Permalink: Security" href="#security"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Versions before 4.0.0 could run array indexes from a template as code; see the <a href="https://github.com/tests-always-included/mo/security/advisories/GHSA-9jcx-x4jr-8vhc">security advisory</a>. Render templates that you trust. Template text is not run as code, but a template can read any variable in the environment, call any shell function that is defined (with <code>--allow-function-arguments</code>, with arguments it chooses), and include any file the user can read as a partial, such as <code>{{&gt; /etc/passwd}}</code>. <code>--source=FILE</code> runs FILE as Bash. Run <code>mo</code> in a clean environment (<code>env -i</code>) when the data should be limited.</p>
+<div class="markdown-heading"><h2 class="heading-element">Changes in 4.1.1</h2><a id="user-content-changes-in-411" class="anchor" aria-label="Permalink: Changes in 4.1.1" href="#changes-in-411"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<code>mo</code> is now under the standard <a href="LICENSE.md">MIT License</a>, without the non-advertising and acknowledgment clauses.</li>
+<li>The options table lists one option per line.</li>
+</ul>
 <div class="markdown-heading"><h2 class="heading-element">Changes in 4.1.0</h2><a id="user-content-changes-in-410" class="anchor" aria-label="Permalink: Changes in 4.1.0" href="#changes-in-410"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>A section that is not closed, such as <code>{{#name}}</code> with no <code>{{/name}}</code>, is an error. This was never valid Mustache; before, the template was rendered as if the section ended at the end of the template.</li>
@@ -370,4 +376,4 @@ bpm run build     # Builds mo from src/mo and libmo
 </code></pre>
 <p>Please add a test that shows a bug before fixing it, keep the code working on Bash 3.2, and check it with <a href="https://github.com/koalaman/shellcheck">ShellCheck</a>. Set <code>MO_DEBUG=1</code> to see what the parser does. CI runs the tests on Bash 5 and on Bash 3.2 in Docker.</p>
 <div class="markdown-heading"><h2 class="heading-element">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><code>mo</code> is licensed under the MIT license with additional non-advertising and acknowledgment clauses: the copyright holders' names may not be used to promote products without permission, and documentation for redistributions must include the acknowledgment given in the license. See <a href="LICENSE.md">LICENSE.md</a> for the full text.</p>
+<p><code>mo</code> is licensed under the <a href="LICENSE.md">MIT License</a>.</p>
