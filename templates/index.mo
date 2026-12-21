@@ -25,8 +25,8 @@
 <h2 id="features-title" class="visually-hidden">Features</h2>
 <ul class="feature-grid">
 <li class="feature">
-<h3><span class="glyph" aria-hidden="true">^2</span> Version ranges</h3>
-<p>Ask for <code>string=^2.0.0</code> in <code>bpm.ini</code> and get the highest 2.x from the registry, npm style.</p>
+<h3><span class="glyph" aria-hidden="true">^3</span> Version ranges</h3>
+<p>Ask for <code>string=^3.0.0</code> in <code>bpm.ini</code> and get the highest 3.x from the registry, npm style.</p>
 </li>
 <li class="feature">
 <h3><span class="glyph" aria-hidden="true">. </span> One-line loading</h3>
@@ -50,7 +50,7 @@
 <p class="step"><span class="step-num">1</span> List what you need in <code>bpm.ini</code></p>
 <pre class="term"><code><span class="c"># bpm.ini</span>
 [dependencies]
-string=^2.0.0</code></pre>
+string=^3.0.0</code></pre>
 </div>
 <div class="example-step">
 <p class="step"><span class="step-num">2</span> Install it</p>
