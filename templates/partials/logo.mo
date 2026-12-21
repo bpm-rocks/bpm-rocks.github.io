@@ -1,0 +1,1 @@
+<svg class="logo" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="37" height="37" rx="9" fill="var(--logo-bg)"/><path d="M6 22h6l3-9 5 16 4-12 2 5h8" fill="none" stroke="var(--logo-fg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
