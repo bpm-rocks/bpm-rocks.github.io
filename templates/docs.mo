@@ -203,14 +203,13 @@ type=library
 description=A sample library.
 license=MIT
 projectUrl=https://github.com/you/sample
-downloadUrl=https://github.com/you/sample/archive/refs/tags/1.1.0.tar.gz
 readmeUrl=https://raw.githubusercontent.com/you/sample/{version}/README.md
 
 [versions]
 1.0.0=https://github.com/you/sample/archive/refs/tags/1.0.0.tar.gz
 1.1.0=https://github.com/you/sample/archive/refs/tags/1.1.0.tar.gz
 2.0.0=https://github.com/you/sample/archive/refs/tags/2.0.0.tar.gz</code></pre>
-<p><code>type</code> is <code>library</code>, <code>command</code> or <code>library,command</code>. <code>[versions]</code> lists every release in ascending order; bpm 2 picks from it. bpm 1.x only reads <code>downloadUrl</code>, so keep that on the newest release that still works with bpm 1.x. A package that never needed bpm 2 can point it at its newest release. <code>readmeUrl</code> is the Markdown source of the README shown on the package's page here, on any https host; <code>{version}</code> stands for the version. See the <a href="{{REGISTRY_URL}}#readme">registry README</a> for the checks a pull request must pass.</p>
+<p><code>type</code> is <code>library</code>, <code>command</code> or <code>library,command</code>. <code>[versions]</code> lists every release in ascending order; bpm picks from it. Leave out <code>downloadUrl</code>: it is optional, and bpm only installs it for a package with no <code>[versions]</code>. <code>readmeUrl</code> is the Markdown source of the README shown on the package's page here, on any https host; <code>{version}</code> stands for the version. See the <a href="{{REGISTRY_URL}}#readme">registry README</a> for the checks a pull request must pass.</p>
 </section>
 
 <section id="upgrading" aria-labelledby="upgrading-h">
@@ -221,9 +220,9 @@ readmeUrl=https://raw.githubusercontent.com/you/sample/{version}/README.md
 <li>Move commands out of library files into programs in <code>[install]</code>, and bundle programs that need libraries.</li>
 <li>Replace <code>bpm::isSourced</code>, which was removed, with <code>sourced::isSourced</code> and add <code>sourced</code> to <code>[dependencies]</code>.</li>
 <li>Use ranges such as <code>assign=^2.0.0</code> in <code>[dependencies]</code>, and optionally add <code>bpm=&gt;=2.0.0 &lt;3.0.0</code> to <code>[package]</code>.</li>
-<li>Publish the result as a new major version, and leave the registry's <code>downloadUrl</code> on the last release that works with bpm 1.x.</li>
+<li>Publish the result as a new major version, and add it to the package's <code>[versions]</code> in the registry.</li>
 </ul>
-<p>The bpm-rocks libraries did this in their 2.0.0 releases, so bpm 1.x users keep getting 1.x from <code>downloadUrl</code>. <a href="https://github.com/bpm-rocks/bpm#upgrading-from-1x">Upgrading from 1.x in the README</a></p>
+<p>The bpm-rocks libraries did this in their 2.0.0 releases. <a href="https://github.com/bpm-rocks/bpm#upgrading-from-1x">Upgrading from 1.x in the README</a></p>
 </section>
 </article>
 </div>
