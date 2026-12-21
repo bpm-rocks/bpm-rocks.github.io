@@ -1,0 +1,143 @@
+<!-- bpm-readme readme=https://raw.githubusercontent.com/fidian/consul-locker/1.0.1/README.md status=ok -->
+<div class="markdown-heading"><h1 class="heading-element">Consul-Locker</h1><a id="user-content-consul-locker" class="anchor" aria-label="Permalink: Consul-Locker" href="#consul-locker"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><a href="https://github.com/fidian/consul-locker/actions/workflows/ci.yml"><img src="https://github.com/fidian/consul-locker/actions/workflows/ci.yml/badge.svg" alt="CI" style="max-width: 100%;"></a></p>
+<p>This is a Bash shell script that will leverage <a href="https://developer.hashicorp.com/consul" rel="nofollow">Consul</a>'s sessions and key-value store to ensure only one process will run in your data center at a time.</p>
+<p>The library can also be sourced into a Bash environment.  When used this way, it creates a <code>consulLocker</code> function.</p>
+<div class="markdown-heading"><h2 class="heading-element">Requirements</h2><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>You must have this program somewhere on your system.  It makes the most sense in <code>/usr/local/bin</code> or in a folder listed in your <code>PATH</code>.  It can be called directly or sourced.</li>
+<li>A <a href="https://developer.hashicorp.com/consul" rel="nofollow">Consul</a> agent is reachable.  By default this utility uses <code>127.0.0.1:8500</code>; set <code>CONSUL_HTTP_ADDR</code> to use another address, as with the <code>consul</code> command.</li>
+<li>Bash 3.2 or better.</li>
+<li>Curl is installed and in the <code>PATH</code>.</li>
+</ol>
+<div class="markdown-heading"><h2 class="heading-element">Installation</h2><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Consul-Locker is a single file.  Install it with a package manager or download it.</p>
+<p>With <a href="https://github.com/bpm-rocks/bpm">bpm</a>, the Bash package manager:</p>
+<pre><code>bpm install consul-locker
+</code></pre>
+<p>This installs <code>consul-locker</code> into <code>~/.bpm/.bin/</code> (outside a bpm project), so add that folder to your <code>PATH</code>.  Use <code>bpm install -g consul-locker</code> to install it for every user.  In a bpm project, <code>bpm install consul-locker</code> puts it in <code>bpm-modules/.bin/</code>.</p>
+<p>With <a href="https://github.com/bpkg/bpkg">bpkg</a>:</p>
+<pre><code>bpkg install -g fidian/consul-locker
+</code></pre>
+<p>This installs <code>consul-locker</code> into <code>~/.local/bin/</code> (or <code>/usr/local/bin/</code> as root); set <code>PREFIX</code> to install somewhere else.  Without <code>-g</code>, <code>bpkg install fidian/consul-locker</code> installs it into <code>deps/bin/</code> of the current folder.</p>
+<p>Or download the latest release with curl:</p>
+<pre><code>curl -fsSL -o /usr/local/bin/consul-locker https://github.com/fidian/consul-locker/releases/latest/download/consul-locker
+chmod +x /usr/local/bin/consul-locker
+</code></pre>
+<p>The installed command can also be sourced (<code>. consul-locker</code>) to get the <code>consulLocker</code> function.</p>
+<div class="markdown-heading"><h2 class="heading-element">ACL token</h2><a id="user-content-acl-token" class="anchor" aria-label="Permalink: ACL token" href="#acl-token"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>If your cluster uses ACLs, set <code>CONSUL_HTTP_TOKEN</code> to a token that can create sessions and write the lock keys, such as one with this policy:</p>
+<pre><code>session_prefix "" {
+  policy = "write"
+}
+key_prefix "consul-locker-" {
+  policy = "write"
+}
+</code></pre>
+<div class="markdown-heading"><h2 class="heading-element">How to Run</h2><a id="user-content-how-to-run" class="anchor" aria-label="Permalink: How to Run" href="#how-to-run"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Consul-Locker takes at least two parameters.</p>
+<pre><code>consul-locker [options] serviceName commandToRun [commandArguments]
+</code></pre>
+<ul>
+<li>
+<code>--help</code> or <code>-h</code> - Show the help message.</li>
+<li>
+<code>--no-wait</code> - Do not wait for a lock, exit immediately (with status 1) if it is not obtained.</li>
+<li>
+<code>--</code> - Stop looking for options; the next argument is the service name.</li>
+<li>
+<code>serviceName</code> - Name of service to lock in <a href="https://developer.hashicorp.com/consul" rel="nofollow">Consul</a>.  Letters, digits and <code>. _ - / : @ + ~ %</code> are allowed.  It's used in a URL, so URL-encode anything else.</li>
+<li>
+<code>commandToRun</code> - The executable you want to run.  It gets consul-locker's standard input, output and error.</li>
+<li>
+<code>commandArguments</code> - Any extra arguments or options to pass to the command.</li>
+</ul>
+<p>Environment variables:</p>
+<ul>
+<li>
+<code>CONSUL_HTTP_ADDR</code> - Address of the Consul agent, such as <code>127.0.0.1:8500</code> (the default) or <code>https://consul.example.com:8501</code>.</li>
+<li>
+<code>CONSUL_HTTP_SSL</code> - Set to <code>true</code> to use HTTPS when <code>CONSUL_HTTP_ADDR</code> has no scheme.</li>
+<li>
+<code>CONSUL_HTTP_TOKEN</code> - ACL token.  It is passed to curl in a config file descriptor, so it does not appear in the process list.</li>
+<li>
+<code>DEBUG</code> - Set to any value to see debug output on stderr.</li>
+</ul>
+<p>The exit code is the command's exit code, or one of these if consul-locker itself fails: 1 (curl not installed, or the lock is held and <code>--no-wait</code> was used), 2 (invalid options), 3 (unable to communicate with Consul), 4 (unexpected response from Consul), 5 (invalid configuration).</p>
+<p>Examples:</p>
+<pre><code># This runs our 10 second wait program
+./consul-locker test examples/10-second-wait
+
+# Configure Mongo to either be a standalone master or join a cluster.
+./consul-locker mongodb examples/mongodb-replicaset bootstrap
+
+# Run our 10 second wait program
+./consul-locker test examples/10-second-wait
+
+# And in a second shell, this will exit 1 immediately
+./consul-locker --no-wait test examples/10-second-wait
+
+# Let's use a sourced version so we can call another function.
+. ./consul-locker
+waitTenSeconds() {
+    echo "Waiting 10 seconds"
+    sleep 10
+    echo "Done"
+}
+consulLocker test waitTenSeconds
+</code></pre>
+<p>When sourced, <code>consulLocker</code> runs in a subshell, so your shell's options and variables are not changed.  The function you pass runs with Bash's "strict mode" (<code>set -eEu -o pipefail</code>, and <code>IFS</code> set to newline and tab).</p>
+<p>Don't forget to check out the scripts in the <a href="examples/">examples folder</a>.</p>
+<p>Consul also has a built-in <a href="https://developer.hashicorp.com/consul/commands/lock" rel="nofollow"><code>consul lock</code></a> command that does much the same thing.  Consul-Locker needs only Bash and curl on the machine, not the <code>consul</code> binary, and can call a Bash function when sourced.</p>
+<div class="markdown-heading"><h2 class="heading-element">Why This Is Good</h2><a id="user-content-why-this-is-good" class="anchor" aria-label="Permalink: Why This Is Good" href="#why-this-is-good"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element">Scenario 1 - MongoDB</h3><a id="user-content-scenario-1---mongodb" class="anchor" aria-label="Permalink: Scenario 1 - MongoDB" href="#scenario-1---mongodb"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Let's say you are totally on board with this cloud-centric datacenter idea.  You've gone and converted your old software to use MongoDB and you ensure that at least three of these are running at any time in order to keep your cluster alive.  In fact, you use Amazon's AWS and CloudFormation to create your Auto-Scaling Groups.  Your boss thinks you did a great job and this should be deployed to the rest of the company.  People want the environments created for them frequently.  You want this whole bit automated.  Then you hit a problem.</p>
+<p>Your scripts to automatically cluster MongoDB don't work when three of the machines spin up simultaneously.  They all detect that there is no master and will bootstrap themselves to be masters.  They never reset the clustering once they know about each other.  Bootstrapping now becomes a manual process again.</p>
+<p>The solution is to alter the <code>init.d</code> scripts or have another service on boot that will run Consul-Locker and possibly the included bootstrap script for MongoDB.  That ensures only one tries to become master at a time and the others don't try to cluster with a node that isn't fully ready.  Errors disappear.</p>
+<div class="markdown-heading"><h3 class="heading-element">Scenario 2 - Report Processing</h3><a id="user-content-scenario-2---report-processing" class="anchor" aria-label="Permalink: Scenario 2 - Report Processing" href="#scenario-2---report-processing"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>There are several servers that collect data and send it to a central data store.  Every hour you need to aggregate the results and pass them to another location for reports.  This aggregation process only needs to run on one machine and it doesn't matter if multiple jobs run sequentially.  The only bad time is when two run simultaneously.  When you are launching identical copies of machines into the cloud, they all think they're the one to do the report aggregation and their clocks are synchronized so they'll all kick off the job at 3:00 AM sharp.</p>
+<p>There's several techniques you can employ to help limit the problem.  You could check for CPU usage and not run reports on loaded machines.  The report jobs could wait a random amount of time between runs in order to stagger the processing.  You could try to configure machines independently so they take turns or report processing is enabled/disabled by some configuration.</p>
+<p>A cleaner solution is to have all of them run the reports.  Again, this relies on the fact that we can safely run the aggregation job over and over, just not at the same time.  Have Consul-Locker call your reporting script and it will make sure only one copy is running at a time.</p>
+<div class="markdown-heading"><h2 class="heading-element">How Consul-Locker Works</h2><a id="user-content-how-consul-locker-works" class="anchor" aria-label="Permalink: How Consul-Locker Works" href="#how-consul-locker-works"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Here's a step-by-step breakdown of the tasks it performs:</p>
+<ul>
+<li>
+<p>Double check the commands are present and settings are appropriate.</p>
+</li>
+<li>
+<p>Open a session by using the <a href="https://developer.hashicorp.com/consul/api-docs" rel="nofollow">Consul Agent HTTP API</a>.  This session will time out after 15 seconds.</p>
+</li>
+<li>
+<p>Obtain a lock on a key named <code>consul-locker-$serviceName</code> where <code>$serviceName</code> is passed in from the command line.  The key's value is the machine's hostname.  This will loop and try every 2 seconds forever (or give up right away with <code>--no-wait</code>) and also continually renew the session every 10 seconds.</p>
+</li>
+<li>
+<p>Once a lock is obtained, this runs your command that was provided on the command line.  Your script can execute for as long as needed and the session will still automatically renew every 10 seconds.  When your program is done, the return code is preserved.</p>
+</li>
+<li>
+<p>Release the lock and destroy the session.  Consul would release them when the session expires anyway, but this is much more polite.  The lock is released with <code>?release=</code>, which only releases it if this session holds it, so a machine that was still waiting never disturbs another machine's lock.</p>
+</li>
+<li>
+<p>Return the status code from your program.</p>
+</li>
+</ul>
+<p>Care was taken to make this tool as generic as possible while trying to prevent any constraints on the thing being executed.  If things crash or the machine becomes unresponsive, the lock will be released in 15 seconds and the other machines in the data center will continue to work.</p>
+<div class="markdown-heading"><h2 class="heading-element">Possible Problems</h2><a id="user-content-possible-problems" class="anchor" aria-label="Permalink: Possible Problems" href="#possible-problems"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<p>Your program may enter an infinite loop when you prefer it to terminate.  A timer could be implemented in this tool, but perhaps a better watchdog process could be leveraged.</p>
+</li>
+<li>
+<p>The machine becomes so overloaded that it can not renew the session fast enough, or loses contact with Consul.  This could cause spurious results or unintended consequences.  Hitting the local <a href="https://developer.hashicorp.com/consul/api-docs" rel="nofollow">Consul Agent HTTP API</a> is pretty lightweight and there isn't much this tool can do to mitigate this problem besides increasing the session TTL.  When a renewal fails, consul-locker writes a warning to stderr; your command keeps running.</p>
+</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Development and Testing</h2><a id="user-content-development-and-testing" class="anchor" aria-label="Permalink: Development and Testing" href="#development-and-testing"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Consul-Locker is designed to be easy to debug.  You set the <code>DEBUG</code> environment variable and you'll get diagnostic information to <code>stderr</code>.  Every request and its response is logged.</p>
+<pre><code># Sample command that illustrates debug output
+DEBUG=true ./consul-locker --help
+
+# Or you can get a LOT of output when you run a real service
+DEBUG=true ./consul-locker test-service examples/10-second-wait
+</code></pre>
+<p>Run the tests with <code>test/run-tests</code>.  They use a fake <code>curl</code> that acts like Consul, so no cluster is needed, and run in CI on Bash 3.2 and the current Bash.  The scripts are checked with <a href="https://www.shellcheck.net/" rel="nofollow">ShellCheck</a>.</p>
+<p>I encourage issues and pull requests, plus any additional scripts we can add to the <a href="examples/">examples folder</a>.</p>
+<p>This code is licensed under the <a href="LICENSE.md">MIT License</a>.</p>

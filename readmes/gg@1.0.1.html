@@ -1,0 +1,137 @@
+<!-- bpm-readme readme=https://raw.githubusercontent.com/fidian/gg/1.0.1/README.md status=ok -->
+<div class="markdown-heading"><h1 class="heading-element">GG - Git Groups</h1><a id="user-content-gg---git-groups" class="anchor" aria-label="Permalink: GG - Git Groups" href="#gg---git-groups"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Manage multiple git repositories quicker and easier.  Extremely similar to <a href="https://source.android.com/source/using-repo.html" rel="nofollow">repo</a> that is used to manage the Android open source project.  The main difference is that this one is not specially geared to work with Gerrit, it's a lighter download, and it only requires Bash, which basically comes with any installation of git.</p>
+<p>This is essentially a bootstrapper for <a href="https://github.com/fidian/gg-core">gg-core</a>, which is automatically installed within an initialized directory. <code>gg init</code> clones <a href="https://github.com/fidian/gg-core">gg-core</a> and your <a href="https://github.com/fidian/gg-core/blob/master/doc/manifest.md">manifest</a> into a <code>.gg/</code> folder; every other command is provided by <a href="https://github.com/fidian/gg-core">gg-core</a>, which <code>gg sync</code> and <code>gg pull</code> keep up to date.</p>
+<p><a href="https://github.com/fidian/gg/actions/workflows/test.yml"><img src="https://github.com/fidian/gg/actions/workflows/test.yml/badge.svg" alt="Test" style="max-width: 100%;"></a></p>
+<div class="markdown-heading"><h2 class="heading-element">Requirements</h2><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>bash (version 3.2 or newer)</li>
+<li>git</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Installation</h2><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><code>gg</code> is a single file.  Install it with a package manager or download it.</p>
+<p>With <a href="https://github.com/bpm-rocks/bpm">bpm</a>, the Bash package manager:</p>
+<pre><code>bpm install gg
+</code></pre>
+<p>This installs <code>gg</code> into <code>~/.bpm/.bin/</code> (outside a bpm project), so add that folder to your <code>PATH</code>.  Use <code>bpm install -g gg</code> to install it for every user.</p>
+<p>With <a href="https://github.com/bpkg/bpkg">bpkg</a>:</p>
+<pre><code>bpkg install -g fidian/gg
+</code></pre>
+<p>This installs <code>gg</code> into <code>~/.local/bin/</code> (or <code>/usr/local/bin/</code> as root).  Set <code>PREFIX</code> to install somewhere else, such as <code>PREFIX=$HOME bpkg install -g fidian/gg</code> for <code>~/bin/</code>.  Without <code>-g</code>, <code>bpkg install fidian/gg</code> installs <code>gg</code> into <code>deps/bin/</code> of the current folder.</p>
+<p>Or download it with curl:</p>
+<pre><code># Step 1:  Download with curl ...
+curl -fsSL https://raw.githubusercontent.com/fidian/gg/master/gg -o gg
+# or wget.
+wget https://raw.githubusercontent.com/fidian/gg/master/gg
+
+# To get a specific release instead of the latest code, use the tag
+# in place of "master", such as .../fidian/gg/1.0.1/gg
+
+# Step 2:  Make the file executable.
+chmod 755 gg
+
+# Step 3:  Move gg somewhere to be in your path.
+# This is for a system-wide installation:
+sudo mv gg /usr/local/bin
+
+# A bit safer would be to put executables in ~/bin and make sure it
+# is in your path.
+mv gg ~/bin
+</code></pre>
+<p>There is also a <a href="https://github.com/fidian/gg-core/blob/master/doc/getting-started.md">getting started</a> guide available.</p>
+<div class="markdown-heading"><h2 class="heading-element">Command Reference</h2><a id="user-content-command-reference" class="anchor" aria-label="Permalink: Command Reference" href="#command-reference"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The <code>help</code> and <code>init</code> commands can be used anywhere.  All others can be executed from anywhere within an initialized folder, including inside any subdirectory.</p>
+<p>It is important to note that there are environment variables and config files that alter the behavior of these commands. Read more about <a href="https://github.com/fidian/gg-core/blob/master/doc/config.md">configuration</a>.</p>
+<p>Commands that work on every repository (<code>checkout</code>, <code>pull</code>, <code>run</code>, <code>status</code>, <code>sync</code>) run in parallel and exit with the number of repositories that failed (0 when all of them worked, at most 254), so they can be used in scripts.</p>
+<div class="markdown-heading"><h3 class="heading-element"><code>gg checkout [BRANCH]</code></h3><a id="user-content-gg-checkout-branch" class="anchor" aria-label="Permalink: gg checkout [BRANCH]" href="#gg-checkout-branch"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Checks out the given branch in all repositories listed in the <a href="https://github.com/fidian/gg-core/blob/master/doc/manifest.md">manifest</a>. When <code>BRANCH</code> is not specified, the default branch from the <a href="https://github.com/fidian/gg-core/blob/master/doc/manifest.md">manifest</a> is used. The manifest and <a href="https://github.com/fidian/gg-core">gg-core</a> repositories in <code>.gg/</code> are left on their current branches.</p>
+<p>Examples:</p>
+<pre><code># Check out the default branch in each repository
+gg checkout
+
+# Check out the develop-testing branch in repositories that have that branch
+gg checkout develop-testing
+</code></pre>
+<div class="markdown-heading"><h3 class="heading-element"><code>gg help</code></h3><a id="user-content-gg-help" class="anchor" aria-label="Permalink: gg help" href="#gg-help"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Shows a help message.  When used in an initialized directory, the help message will list many more commands.</p>
+<p>Examples:</p>
+<pre><code>gg help
+</code></pre>
+<div class="markdown-heading"><h3 class="heading-element"><code>gg init REMOTE [DEST]</code></h3><a id="user-content-gg-init-remote-dest" class="anchor" aria-label="Permalink: gg init REMOTE [DEST]" href="#gg-init-remote-dest"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Create and initialize a group folder.  <code>REMOTE</code> is the URL to a git repository that has a <a href="https://github.com/fidian/gg-core/blob/master/doc/manifest.md">manifest</a>.  Downloads the <a href="https://github.com/fidian/gg-core/blob/master/doc/manifest.md">manifest</a> and <a href="https://github.com/fidian/gg-core">gg-core</a> into a <code>.gg/</code> folder inside <code>DEST</code>.</p>
+<ul>
+<li>REMOTE - This is the git repository URL.  It's the same as what you'd use for "git clone".</li>
+<li>DEST - Destination for the gg-initialized directory.  It must not exist or be empty.  When omitted, the name is taken from <code>REMOTE</code> the same way <code>git clone</code> does it (<code>https://example.com/team/manifest.git</code> becomes <code>manifest</code>).</li>
+</ul>
+<p>Set the <code>GG_CORE_REPO</code> environment variable to clone <a href="https://github.com/fidian/gg-core">gg-core</a> from somewhere else, such as your own fork or a local copy.</p>
+<p>Once a folder is initialized, additional commands show up in <code>gg help</code>.</p>
+<p>Examples:</p>
+<pre><code># Sets up a gg directory in ./your-manifest
+cd ~
+gg init https://github.com/example/your-manifest.git
+cd your-manifest
+gg sync
+
+# Specify a directory
+cd ~
+gg init https://github.com/example/another.git the-destination
+cd the-destination
+gg sync
+</code></pre>
+<div class="markdown-heading"><h3 class="heading-element"><code>gg pull</code></h3><a id="user-content-gg-pull" class="anchor" aria-label="Permalink: gg pull" href="#gg-pull"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Issues a <code>git pull</code> on the <a href="https://github.com/fidian/gg-core/blob/master/doc/manifest.md">manifest</a>, <a href="https://github.com/fidian/gg-core">gg-core</a>, and every repository listed in the <a href="https://github.com/fidian/gg-core/blob/master/doc/manifest.md">manifest</a>.  Repositories that are not checked out yet are cloned.  The <a href="https://github.com/fidian/gg-core/blob/master/doc/manifest.md">manifest</a> and <a href="https://github.com/fidian/gg-core">gg-core</a> are pulled first and loaded again, so new repositories and changed commands are used right away.</p>
+<p>Examples:</p>
+<pre><code>gg pull
+</code></pre>
+<div class="markdown-heading"><h3 class="heading-element"><code>gg run COMMAND [ARGS]</code></h3><a id="user-content-gg-run-command-args" class="anchor" aria-label="Permalink: gg run COMMAND [ARGS]" href="#gg-run-command-args"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Runs a command in all of the repositories, including <code>.gg/gg-core</code> and <code>.gg/manifest</code>. The command is executed at the root of each of the repositories. Arguments are passed as they are; use <code>sh -c '...'</code> when you need pipes or other shell features.</p>
+<p>Examples:</p>
+<pre><code># Shows the root of each directory
+gg run ls -l
+
+# Shows the last commit of each repository
+gg run git log -1 --oneline
+
+# Use a shell for pipes and variables
+gg run sh -c 'git status --short | wc -l'
+</code></pre>
+<div class="markdown-heading"><h3 class="heading-element"><code>gg status</code></h3><a id="user-content-gg-status" class="anchor" aria-label="Permalink: gg status" href="#gg-status"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Shows the status of your repositories.  If a repository is clean, this only shows a short message.  If it is dirty it shows the entire <code>git status</code> message.</p>
+<p>Examples:</p>
+<pre><code>gg status
+</code></pre>
+<p>Result:</p>
+<pre><code>*** .gg/gg-core: clean
+*** .gg/manifest: clean
+*** projects/starlight-mandible: dirty
+On branch gg
+Your branch is up-to-date with 'origin/gg'.
+Changes not staged for commit:
+  (use "git add &lt;file&gt;..." to update what will be committed)
+  (use "git checkout -- &lt;file&gt;..." to discard changes in working directory)
+
+    modified:   Makefile
+    modified:   client.cpp
+    modified:   app-engine.cpp
+
+no changes added to commit (use "git add" and/or "git commit -a")
+*** protected: clean
+*** tsunami/project: clean
+*** tsunami/configs: clean
+</code></pre>
+<div class="markdown-heading"><h3 class="heading-element"><code>gg sync</code></h3><a id="user-content-gg-sync" class="anchor" aria-label="Permalink: gg sync" href="#gg-sync"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Synchronize the <a href="https://github.com/fidian/gg-core/blob/master/doc/manifest.md">manifest</a>, <a href="https://github.com/fidian/gg-core">gg-core</a>, and every repository listed in the <a href="https://github.com/fidian/gg-core/blob/master/doc/manifest.md">manifest</a>.  Repositories that are not checked out yet are cloned.  First it executes a <code>git fetch</code> to pull in the remote's history.  After that, it attempts a rebase.  When successful, your changes are pushed to the remote. If the rebase fails, it falls back to a standard pull and push, possibly creating merge conflicts. There's detection for the merge conflicts, but they must be resolved by hand.</p>
+<p>The <a href="https://github.com/fidian/gg-core/blob/master/doc/manifest.md">manifest</a> and <a href="https://github.com/fidian/gg-core">gg-core</a> are synchronized first and loaded again, so new repositories in the <a href="https://github.com/fidian/gg-core/blob/master/doc/manifest.md">manifest</a> are cloned by the same <code>gg sync</code>.</p>
+<p>Examples:</p>
+<pre><code>gg sync
+</code></pre>
+<div class="markdown-heading"><h2 class="heading-element">Security</h2><a id="user-content-security" class="anchor" aria-label="Permalink: Security" href="#security"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><code>gg</code> runs the code in <a href="https://github.com/fidian/gg-core">gg-core</a>, so only use a <code>GG_CORE_REPO</code> you trust.  A <a href="https://github.com/fidian/gg-core/blob/master/doc/manifest.md">manifest</a> is treated as data: section names and values are never run as code, and <code>gg</code> refuses manifest paths that leave the group folder (absolute paths, <code>..</code>), paths inside <code>.git</code> or <code>.gg</code> or through symbolic links, and remotes or branches that start with <code>-</code> (git would read them as options).  Git's <code>ext::</code> remote helper, which runs commands, is always turned off for clones from the <a href="https://github.com/fidian/gg-core/blob/master/doc/manifest.md">manifest</a>.  See the <a href="https://github.com/fidian/gg-core/blob/master/doc/manifest.md">manifest</a> documentation for details.</p>
+<div class="markdown-heading"><h2 class="heading-element">Development</h2><a id="user-content-development" class="anchor" aria-label="Permalink: Development" href="#development"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The tests are plain Bash scripts that use throwaway git repositories in a temporary folder (also used as <code>HOME</code>), so they never use the network or touch your settings.  They need a <a href="https://github.com/fidian/gg-core">gg-core</a> checkout next to this one.</p>
+<pre><code>git clone https://github.com/fidian/gg-core.git ../gg-core
+test/run
+</code></pre>
+<p>Set <code>GG_CORE_DIR</code> to use a <a href="https://github.com/fidian/gg-core">gg-core</a> checkout somewhere else.  GitHub Actions runs the tests on Bash 3.2 and the latest Bash, along with <a href="https://www.shellcheck.net/" rel="nofollow">ShellCheck</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>This project is licensed under the <a href="LICENSE.md">MIT License</a>.</p>
