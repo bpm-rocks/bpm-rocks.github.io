@@ -1,6 +1,6 @@
-<!-- bpm-readme readme=https://raw.githubusercontent.com/bpm-rocks/string/2.1.0/README.md status=ok -->
+<!-- bpm-readme readme=https://raw.githubusercontent.com/bpm-rocks/string/3.0.0/README.md status=ok -->
 <div class="markdown-heading"><h1 class="heading-element">BPM Library: String</h1><a id="user-content-bpm-library-string" class="anchor" aria-label="Permalink: BPM Library: String" href="#bpm-library-string"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>String manipulation in Bash: trim, split, search, change case, escape and hex encode. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/assign">assign</a> library.</p>
+<p>String manipulation in Bash: trim, split, search, change the case of ASCII letters, escape and hex encode. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/assign">assign</a> library.</p>
 <pre><code>#!/usr/bin/env bash
 . bpm
 bpm::include string
@@ -15,7 +15,7 @@ echo "$upper / ${parts[1]} / $pos"  # ADA LOVELACE / Lovelace / 4
 <div class="markdown-heading"><h1 class="heading-element">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Add to your <code>bpm.ini</code> file the following dependency.</p>
 <pre><code>[dependencies]
-string=^2.0.0
+string=^3.0.0
 </code></pre>
 <p>Run <code>bpm install</code> to add the library with <code>assign</code> and <code>is</code>. Finally, use it in your scripts.</p>
 <pre><code>#!/usr/bin/env bash
@@ -25,21 +25,15 @@ bpm::include string
 <p><code>bpm::include string</code> loads <code>is</code> and <code>assign</code> first. Programs that use it can be built into one file with <code>bpm bundle</code>. Without bpm, source <code>libis</code>, <code>libassign</code> and then <code>libstring</code>.</p>
 <div class="markdown-heading"><h1 class="heading-element">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
-<li>Bash 3.2 or newer. On Bash before 4.2, <code>string::toLower()</code> and <code>string::toUpper()</code> use the slower fallback functions because Bash has no built-in case conversion (see <a href="#case-conversion-fallback">Case conversion fallback</a>).</li>
+<li>Bash 3.2 or newer.</li>
 <li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x installs string 1.x.</li>
 <li>
 <a href="https://github.com/bpm-rocks/assign">assign</a> <code>^2.0.0</code>, which needs <a href="https://github.com/bpm-rocks/is">is</a>.</li>
 <li>No external commands.</li>
 </ul>
-<p><code>libstring</code> is generated: edit the files in <code>lib/</code> (and <code>fragments/</code> for the case conversion fallbacks), then run <code>make</code> (<code>bpm run build</code>).</p>
-<div class="markdown-heading"><h2 class="heading-element">Case conversion fallback</h2><a id="user-content-case-conversion-fallback" class="anchor" aria-label="Permalink: Case conversion fallback" href="#case-conversion-fallback"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><code>string::toLowerFallback()</code> and <code>string::toUpperFallback()</code> use the simple (one character to one character) mappings from the Unicode 18.0.0 character database, <code>UnicodeData.txt</code>. They do not use special casing (<code>ß</code> stays <code>ß</code> in uppercase) or language rules (Turkish dotted and dotless i).</p>
-<ul>
-<li>Each direction is one table of about 11 KB, set with a single assignment when the library is loaded (<code>STRING_LOWER_MAP</code> and <code>STRING_UPPER_MAP</code>, entries <code>|from&gt;to|</code>). <code>libstring</code> is about 39 KB.</li>
-<li>ASCII letters are changed with 26 replacements. Each different non-ASCII character in the string is then looked up once in the table, so the time depends on the number of different characters more than on the length. Before Bash 4.2, long strings (300 bytes or more) are rebuilt in a loop because Bash's own replacement gets slow there. Compared with 2.0.0 (which ran about 1,300 replacements per call), <code>bench-test/tolower</code> is 1.1 to 9 times faster on Bash 3.2 and 1.7 to 18 times faster on Bash 5.3.</li>
-<li>The string is handled as UTF-8 bytes (the functions set <code>LC_ALL=C</code> locally), so the result is the same in every locale, also beyond the BMP. In a locale that is not UTF-8 (such as <code>C</code>), UTF-8 text is still fully converted and nothing is corrupted. Bytes that are not part of a complete, well-formed UTF-8 sequence (stray continuation bytes, invalid first bytes, sequences cut short) are skipped one at a time and left unchanged; they never change the characters around them. Text in another encoding (Latin-1, Shift JIS, ...) is not supported: its ASCII letter bytes are still changed, as are byte sequences that happen to form a UTF-8 letter.</li>
-</ul>
-<p>To update the table, replace <code>UnicodeData.txt</code> with the latest one from <a href="https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt" rel="nofollow">https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt</a>, change the version in <code>util/build-case-change</code> and here, and run <code>make</code>. The generator works with Bash 3.2 and newer.</p>
+<p><code>libstring</code> is generated: edit the files in <code>lib/</code>, then run <code>make</code> (<code>bpm run build</code>).</p>
+<div class="markdown-heading"><h2 class="heading-element">Case conversion</h2><a id="user-content-case-conversion" class="anchor" aria-label="Permalink: Case conversion" href="#case-conversion"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><code>string::toLower()</code> and <code>string::toUpper()</code> change ASCII letters (<code>A</code> to <code>Z</code>) only, and give the same result in every locale and every version of Bash. For Unicode letters (<code>Ä</code>, <code>Σ</code>, <code>Ж</code>, ...), use the <a href="https://github.com/bpm-rocks/unicase">unicase</a> library, which holds the Unicode tables that were part of this library until 2.1.0.</p>
 <div class="markdown-heading"><h1 class="heading-element">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="markdown-heading"><h2 class="heading-element"><code>string::escape()</code></h2><a id="user-content-stringescape" class="anchor" aria-label="Permalink: string::escape()" href="#stringescape"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Convert a string into a safely quoted string that's safe to pass around as an argument.  It is unlikely that this will be necessary for most scripting that's performed because one would need to use <code>eval</code> to parse this back to the original value.</p>
@@ -112,32 +106,26 @@ set | grep ^DEST=
 </ul>
 <p>Returns nothing.</p>
 <div class="markdown-heading"><h2 class="heading-element"><code>string::toLower()</code></h2><a id="user-content-stringtolower" class="anchor" aria-label="Permalink: string::toLower()" href="#stringtolower"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Converts a string to lowercase. Uses Bash's built-in conversion, which depends on the current locale (LC_CTYPE); use <code>string::toLowerFallback()</code> for Unicode conversion that does not depend on the locale. On Bash before 4.2, this calls <code>string::toLowerFallback()</code>.</p>
+<p>Converts ASCII letters in a string to lowercase. Other bytes, including letters outside ASCII such as "Ä", are left unchanged, so the result is the same in every locale and every version of Bash. For Unicode case conversion, use <code>unicase::toLower</code> from the unicase library.</p>
 <ul>
 <li>$1 - Destination variable name.</li>
 <li>$2 - String to convert.</li>
 </ul>
-<p>Returns nothing.</p>
-<div class="markdown-heading"><h2 class="heading-element"><code>string::toLowerFallback()</code></h2><a id="user-content-stringtolowerfallback" class="anchor" aria-label="Permalink: string::toLowerFallback()" href="#stringtolowerfallback"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Converts a string to lowercase using the simple (one character to one character) Unicode mappings. Does not depend on the locale: the string is handled as UTF-8 and is converted the same way in every locale. Bytes that are not part of a UTF-8 character are left unchanged.</p>
-<ul>
-<li>$1 - Destination variable name.</li>
-<li>$2 - String to convert.</li>
-</ul>
+<p>Examples</p>
+<pre><code>string::toLower result "Hello ÄRGER"
+# result="hello Ärger"
+</code></pre>
 <p>Returns nothing.</p>
 <div class="markdown-heading"><h2 class="heading-element"><code>string::toUpper()</code></h2><a id="user-content-stringtoupper" class="anchor" aria-label="Permalink: string::toUpper()" href="#stringtoupper"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Converts a string to uppercase. Uses Bash's built-in conversion, which depends on the current locale (LC_CTYPE); use <code>string::toUpperFallback()</code> for Unicode conversion that does not depend on the locale. On Bash before 4.2, this calls <code>string::toUpperFallback()</code>.</p>
+<p>Converts ASCII letters in a string to uppercase. Other bytes, including letters outside ASCII such as "Ä", are left unchanged, so the result is the same in every locale and every version of Bash. For Unicode case conversion, use <code>unicase::toUpper</code> from the unicase library.</p>
 <ul>
 <li>$1 - Destination variable name.</li>
 <li>$2 - String to convert.</li>
 </ul>
-<p>Returns nothing.</p>
-<div class="markdown-heading"><h2 class="heading-element"><code>string::toUpperFallback()</code></h2><a id="user-content-stringtoupperfallback" class="anchor" aria-label="Permalink: string::toUpperFallback()" href="#stringtoupperfallback"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Converts a string to uppercase using the simple (one character to one character) Unicode mappings. Does not depend on the locale: the string is handled as UTF-8 and is converted the same way in every locale. Bytes that are not part of a UTF-8 character are left unchanged.</p>
-<ul>
-<li>$1 - Destination variable name.</li>
-<li>$2 - String to convert.</li>
-</ul>
+<p>Examples</p>
+<pre><code>string::toUpper result "Hello ärger"
+# result="HELLO äRGER"
+</code></pre>
 <p>Returns nothing.</p>
 <div class="markdown-heading"><h2 class="heading-element"><code>string::trim()</code></h2><a id="user-content-stringtrim" class="anchor" aria-label="Permalink: string::trim()" href="#stringtrim"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Trim leading and trailing whitespace from a string.</p>
@@ -156,6 +144,16 @@ set | grep ^DEST=
 <li>$5-@ - What to trim, each as separate arguments.</li>
 </ul>
 <p>Returns nothing.</p>
+<div class="markdown-heading"><h1 class="heading-element">Upgrading to 3.0.0</h1><a id="user-content-upgrading-to-300" class="anchor" aria-label="Permalink: Upgrading to 3.0.0" href="#upgrading-to-300"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>String 3.0.0 moved the Unicode case conversion to the new <a href="https://github.com/bpm-rocks/unicase">unicase</a> library, so that scripts which only trim, split or search text no longer carry its tables. <code>libstring</code> went from about 39 KB to about 10 KB.</p>
+<ul>
+<li>
+<code>string::toLower()</code> and <code>string::toUpper()</code> now change ASCII letters only, on every Bash version and in every locale. Before, they used Bash's own conversion on Bash 4.2 and newer, which follows the locale (<code>Ä</code> became <code>ä</code> in a UTF-8 locale but not in the <code>C</code> locale), and the Unicode tables on older Bash. For names, keys and identifiers this is usually what you want, and the result no longer depends on where the script runs.</li>
+<li>
+<code>string::toLowerFallback()</code> and <code>string::toUpperFallback()</code> are gone, as are the <code>STRING_LOWER_MAP</code> and <code>STRING_UPPER_MAP</code> variables. Use <code>unicase::toLower()</code> and <code>unicase::toUpper()</code> from <a href="https://github.com/bpm-rocks/unicase">unicase</a>, which give the same results.</li>
+<li>To keep Unicode conversion, add <code>unicase=^1.0.0</code> to <code>[dependencies]</code>, <code>bpm::include unicase</code>, and call <code>unicase::toLower</code> / <code>unicase::toUpper</code> instead of <code>string::toLower</code> / <code>string::toUpper</code> (or the fallback functions).</li>
+<li>All other functions are unchanged. A library that only uses them can accept both versions with <code>string=^2.0.0 || ^3.0.0</code>.</li>
+</ul>
 <div class="markdown-heading"><h1 class="heading-element">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>The functions and their results are the same as in 1.2.5. Version 2.0.0 is packaged for bpm 2:</p>
 <ul>

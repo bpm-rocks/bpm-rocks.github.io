@@ -1,0 +1,102 @@
+<!-- bpm-readme readme=https://raw.githubusercontent.com/bpm-rocks/unicase/1.0.0/README.md status=ok -->
+<div class="markdown-heading"><h1 class="heading-element">BPM Library: Unicase</h1><a id="user-content-bpm-library-unicase" class="anchor" aria-label="Permalink: BPM Library: Unicase" href="#bpm-library-unicase"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Unicode upper and lowercase conversion for Bash that gives the same result in every locale and every version of Bash, from 3.2 on. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/assign">assign</a> library.</p>
+<pre><code>#!/usr/bin/env bash
+. bpm
+bpm::include unicase
+
+unicase::toUpper upper "Grüße, Ωmega"
+unicase::toLower lower "ÀÉÎ ΣΑΒ ПРИВЕТ"
+echo "$upper / $lower"  # GRÜßE, ΩMEGA / àéî σαβ привет
+</code></pre>
+<p>Every function stores its result in the variable named by the first argument, so no subshell is needed. (The name is not <code>case</code> because ShellCheck reads <code>case::toLower</code> as the start of a <code>case</code> statement and stops with a parse error.)</p>
+<p>Bash 4's <code>${var,,}</code> and <code>${var^^}</code> depend on the locale: in the <code>C</code> locale (common in containers, cron jobs and CI) they only change ASCII letters, and their results follow the C library's tables. This library carries its own tables from the Unicode character database, so a script gets the same bytes everywhere. If you only need ASCII letters changed, use <code>string::toLower</code> and <code>string::toUpper</code> from the much smaller <a href="https://github.com/bpm-rocks/string">string</a> library instead.</p>
+<div class="markdown-heading"><h1 class="heading-element">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Add to your <code>bpm.ini</code> file the following dependency.</p>
+<pre><code>[dependencies]
+unicase=^1.0.0
+</code></pre>
+<p>Run <code>bpm install</code> to add the library with <code>assign</code> and <code>is</code>. Finally, use it in your scripts.</p>
+<pre><code>#!/usr/bin/env bash
+. bpm
+bpm::include unicase
+</code></pre>
+<p><code>bpm::include unicase</code> loads <code>is</code> and <code>assign</code> first. Programs that use it can be built into one file with <code>bpm bundle</code>. Without bpm, source <code>libis</code>, <code>libassign</code> and then <code>libunicase</code>.</p>
+<div class="markdown-heading"><h1 class="heading-element">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Bash 3.2 or newer. No external commands.</li>
+<li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>).</li>
+<li>
+<a href="https://github.com/bpm-rocks/assign">assign</a> <code>^2.0.0</code>, which needs <a href="https://github.com/bpm-rocks/is">is</a>.</li>
+</ul>
+<div class="markdown-heading"><h1 class="heading-element">How it works</h1><a id="user-content-how-it-works" class="anchor" aria-label="Permalink: How it works" href="#how-it-works"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><code>unicase::toLower()</code> and <code>unicase::toUpper()</code> use the simple (one character to one character) mappings from the Unicode 18.0.0 character database, <code>UnicodeData.txt</code>. They do not use special casing (<code>ß</code> stays <code>ß</code> in uppercase) or language rules (Turkish dotted and dotless i).</p>
+<ul>
+<li>Each direction is one table of about 11 KB, set with a single assignment when the library is loaded (<code>UNICASE_LOWER_MAP</code> and <code>UNICASE_UPPER_MAP</code>, entries <code>|from&gt;to|</code>). <code>libunicase</code> is about 31 KB.</li>
+<li>ASCII letters are changed first: with Bash's own conversion under <code>LC_ALL=C</code> on Bash 4 and newer, which only touches ASCII letters, and with 26 replacements on Bash 3. Each different non-ASCII character in the string is then looked up once in the table, so the time depends on the number of different characters more than on the length. Before Bash 4.2, long strings (300 bytes or more) are rebuilt in a loop because Bash's own replacement gets slow there.</li>
+<li>The string is handled as UTF-8 bytes (the functions set <code>LC_ALL=C</code> locally), so the result is the same in every locale, also beyond the BMP. In a locale that is not UTF-8 (such as <code>C</code>), UTF-8 text is still fully converted and nothing is corrupted. Bytes that are not part of a complete, well-formed UTF-8 sequence (stray continuation bytes, invalid first bytes, sequences cut short) are skipped one at a time and left unchanged; they never change the characters around them. Text in another encoding (Latin-1, Shift JIS, ...) is not supported: its ASCII letter bytes are still changed, as are byte sequences that happen to form a UTF-8 letter.</li>
+</ul>
+<p><code>libunicase</code> is generated: edit the files in <code>lib/</code> and <code>fragments/</code>, then run <code>make</code> (<code>bpm run build</code>). To update the tables, replace <code>UnicodeData.txt</code> with the latest one from <a href="https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt" rel="nofollow">https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt</a>, change the version in <code>util/build-case-change</code> and here, and run <code>make</code>. The generator works with Bash 3.2 and newer. <code>bench-test/unicase</code> measures the speed.</p>
+<div class="markdown-heading"><h1 class="heading-element">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element"><code>unicase::toLower()</code></h2><a id="user-content-unicasetolower" class="anchor" aria-label="Permalink: unicase::toLower()" href="#unicasetolower"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Converts a string to lowercase using the simple (one character to one character) Unicode mappings. Does not depend on the locale or the version of Bash: the string is handled as UTF-8 and is converted the same way everywhere. Bytes that are not part of a UTF-8 character are left unchanged.</p>
+<ul>
+<li>$1 - Destination variable name.</li>
+<li>$2 - String to convert.</li>
+</ul>
+<p>Examples</p>
+<pre><code>unicase::toLower result "ÄRGER Ω"
+# result="ärger ω"
+</code></pre>
+<p>Returns nothing.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>unicase::toUpper()</code></h2><a id="user-content-unicasetoupper" class="anchor" aria-label="Permalink: unicase::toUpper()" href="#unicasetoupper"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Converts a string to uppercase using the simple (one character to one character) Unicode mappings. Does not depend on the locale or the version of Bash: the string is handled as UTF-8 and is converted the same way everywhere. Bytes that are not part of a UTF-8 character are left unchanged.</p>
+<ul>
+<li>$1 - Destination variable name.</li>
+<li>$2 - String to convert.</li>
+</ul>
+<p>Examples</p>
+<pre><code>unicase::toUpper result "ärger ω"
+# result="ÄRGER Ω"
+</code></pre>
+<p>Returns nothing.</p>
+<div class="markdown-heading"><h1 class="heading-element">Moving from string 2.x</h1><a id="user-content-moving-from-string-2x" class="anchor" aria-label="Permalink: Moving from string 2.x" href="#moving-from-string-2x"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Until 2.1.0, the <a href="https://github.com/bpm-rocks/string">string</a> library held these functions and tables. String 3.0.0 moved them here so that libraries which only trim or split text stay small.</p>
+<table>
+<thead>
+<tr>
+<th>string 2.x</th>
+<th>Now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>string::toLowerFallback</code></td>
+<td>
+<code>unicase::toLower</code> (same results)</td>
+</tr>
+<tr>
+<td><code>string::toUpperFallback</code></td>
+<td>
+<code>unicase::toUpper</code> (same results)</td>
+</tr>
+<tr>
+<td>
+<code>string::toLower</code> / <code>string::toUpper</code>
+</td>
+<td>
+<code>unicase::toLower</code> / <code>unicase::toUpper</code> for Unicode; in string 3 they change ASCII letters only</td>
+</tr>
+<tr>
+<td>
+<code>STRING_LOWER_MAP</code> / <code>STRING_UPPER_MAP</code>
+</td>
+<td>
+<code>UNICASE_LOWER_MAP</code> / <code>UNICASE_UPPER_MAP</code>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Add <code>unicase=^1.0.0</code> to <code>[dependencies]</code> and change <code>bpm::include string</code> to <code>bpm::include unicase</code> (or include both).</p>
+<div class="markdown-heading"><h1 class="heading-element">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>
