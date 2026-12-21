@@ -25,13 +25,15 @@ To preview, serve `_site/` with any static file server, then open it in a browse
 | `static/` | CSS, the filter script and the favicon, copied as is. |
 | `build` | Reads the registry and renders the templates. |
 | `check-links` | Fails when a link inside the site points nowhere. |
-| `readme.bash` | Fetches, caches and rewrites the package READMEs. Sourced by `build`. |
+| `readme.bash` | Fetches, renders, caches and rewrites the package READMEs. Sourced by `build`. |
 
 
 Package READMEs
 ---------------
 
-Each package page shows the README of the package's latest version, as rendered by GitHub. `build` asks the GitHub API for it once per version and keeps the HTML in `readme-cache/`, which the workflow stores on the [`readme-cache`](https://github.com/bpm-rocks/bpm-rocks.github.io/tree/readme-cache) branch: one file per package, replaced when a new version comes out. A build fetches at most `README_FETCH_LIMIT` (200) missing READMEs, the ones that waited longest first; the other pages say the README is not available yet and later builds fill them in. A failed request is retried by the next build and never fails this one.
+Each package page shows the README of the package's latest version. The registry entry's `readmeUrl` says where its Markdown is, with `{version}` for the version, on GitHub or any other https host. `build` downloads it, without credentials, and renders it with GitHub's [Markdown API](https://docs.github.com/en/rest/markdown), which removes unsafe HTML; HTML from other hosts is never put on a page as is. Relative links and images point next to the README: for `raw.githubusercontent.com`, at the tagged files on GitHub, as before. An entry without `readmeUrl` falls back to GitHub's README API for a GitHub archive URL, and shows no README for other hosts.
+
+Each README is fetched once per version and `readmeUrl`, and the HTML is kept in `readme-cache/`, which the workflow stores on the [`readme-cache`](https://github.com/bpm-rocks/bpm-rocks.github.io/tree/readme-cache) branch: one file per package, replaced when a new version comes out or `readmeUrl` changes. A build fetches at most `README_FETCH_LIMIT` (200) missing READMEs, the ones that waited longest first; the other pages keep showing the README they had, or say it is not available yet, and later builds fill them in. A failed request is retried by the next build and never fails this one.
 
 Fetching needs `GITHUB_TOKEN`. Without it a build only reads the cache, so a local build works offline. To see READMEs locally, get the cache first:
 

@@ -91,6 +91,19 @@ isWebUrl() {
 }
 
 
+# Accepts a registry readmeUrl: https, no user name or password, no
+# characters that need quoting and no "{" or "}" but in "{version}".
+#
+# $1 - URL template.
+#
+# Returns true when the template can be used.
+isReadmeUrl() {
+    local re='^https://[A-Za-z0-9.-]+(:[0-9]+)?/[^][:space:]"'"'"'<>`\\[]*$'
+
+    [[ "$1" =~ $re && "${1//"{version}"/}" != *[{}]* ]]
+}
+
+
 # Renders a template from the templates folder into the output folder.
 #
 # Partials are found relative to the templates folder.
@@ -190,7 +203,7 @@ typeBadges() {
 #
 # $1 - Path to packages/NAME.ini.
 readPackage() {
-    local description downloadUrl file=$1 license name prefix projectUrl s section sections type version versionUrl
+    local description downloadUrl file=$1 license name prefix projectUrl readmeUrl s section sections type version versionUrl
 
     name=${file##*/}
     name=${name%.ini}
@@ -223,6 +236,7 @@ readPackage() {
     ini::get downloadUrl "$prefix" "$section" downloadUrl
     ini::get license "$prefix" "$section" license
     ini::get projectUrl "$prefix" "$section" projectUrl
+    ini::get readmeUrl "$prefix" "$section" readmeUrl
     ini::get type "$prefix" "$section" type
     latestVersion version versionUrl "$prefix"
     ini::remove "$prefix"
@@ -230,6 +244,11 @@ readPackage() {
     isWebUrl "$projectUrl" || projectUrl=""
     isWebUrl "$downloadUrl" || downloadUrl=""
     isWebUrl "$versionUrl" || versionUrl=""
+
+    if [[ -n "$readmeUrl" ]] && ! isReadmeUrl "$readmeUrl"; then
+        echo "  $name: ignoring readmeUrl, it is not a valid https URL" >&2
+        readmeUrl=""
+    fi
 
     # Without [versions], bpm 2 installs downloadUrl, whatever version that is.
     if [[ -z "$version" ]]; then
@@ -248,6 +267,7 @@ readPackage() {
     htmlEscape "PKG_DOWNLOAD_URL[$name]" "$versionUrl"
     htmlEscape "PKG_VERSION[$name]" "$version"
     PKG_ARCHIVE[$name]=$versionUrl
+    PKG_README_URL[$name]=$readmeUrl
     PKG_VERSION_RAW[$name]=$version
 
     # The card's second link. mo 3.1.0 can not use a section with a
@@ -303,7 +323,7 @@ setPackageVariables() {
 }
 
 
-declare -A PKG_ARCHIVE=() PKG_DESCRIPTION=() PKG_DOWNLOAD_URL=() PKG_LICENSE=() PKG_LINK_LABEL=() PKG_LINK_URL=() PKG_PLAIN=() PKG_PROJECT_URL=() PKG_SEARCH=() PKG_TYPE=() PKG_TYPE_HTML=() PKG_VERSION=() PKG_VERSION_RAW=()
+declare -A PKG_ARCHIVE=() PKG_DESCRIPTION=() PKG_DOWNLOAD_URL=() PKG_LICENSE=() PKG_LINK_LABEL=() PKG_LINK_URL=() PKG_PLAIN=() PKG_PROJECT_URL=() PKG_README_URL=() PKG_SEARCH=() PKG_TYPE=() PKG_TYPE_HTML=() PKG_VERSION=() PKG_VERSION_RAW=()
 PACKAGES=()
 
 loadRegistry

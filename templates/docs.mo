@@ -204,12 +204,13 @@ description=A sample library.
 license=MIT
 projectUrl=https://github.com/you/sample
 downloadUrl=https://github.com/you/sample/archive/refs/tags/1.1.0.tar.gz
+readmeUrl=https://raw.githubusercontent.com/you/sample/{version}/README.md
 
 [versions]
 1.0.0=https://github.com/you/sample/archive/refs/tags/1.0.0.tar.gz
 1.1.0=https://github.com/you/sample/archive/refs/tags/1.1.0.tar.gz
 2.0.0=https://github.com/you/sample/archive/refs/tags/2.0.0.tar.gz</code></pre>
-<p><code>type</code> is <code>library</code>, <code>command</code> or <code>library,command</code>. <code>[versions]</code> lists every release in ascending order; bpm 2 picks from it. bpm 1.x only reads <code>downloadUrl</code>, so keep that on the newest release that still works with bpm 1.x. A package that never needed bpm 2 can point it at its newest release. See the <a href="{{REGISTRY_URL}}#readme">registry README</a> for the checks a pull request must pass.</p>
+<p><code>type</code> is <code>library</code>, <code>command</code> or <code>library,command</code>. <code>[versions]</code> lists every release in ascending order; bpm 2 picks from it. bpm 1.x only reads <code>downloadUrl</code>, so keep that on the newest release that still works with bpm 1.x. A package that never needed bpm 2 can point it at its newest release. <code>readmeUrl</code> is the Markdown source of the README shown on the package's page here, on any https host; <code>{version}</code> stands for the version. See the <a href="{{REGISTRY_URL}}#readme">registry README</a> for the checks a pull request must pass.</p>
 </section>
 
 <section id="upgrading" aria-labelledby="upgrading-h">

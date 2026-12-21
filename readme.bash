@@ -2,7 +2,16 @@
 # Package READMEs for the bpm website. Sourced by "build".
 #
 # Each package page shows the README of the package's latest version. The
-# README is fetched from the GitHub API once per version and kept in a cache
+# README comes from one of two sources:
+#
+# * The registry entry's readmeUrl, with "{version}" replaced by the version.
+#   The Markdown is downloaded from there, from any https host and without
+#   credentials, and rendered to HTML by GitHub's Markdown API, which removes
+#   unsafe HTML. HTML from other hosts is never put on a page as is.
+# * Without readmeUrl, a GitHub archive URL: the GitHub API renders the
+#   README of the archive's repository and tag.
+#
+# Each README is fetched once per version and source and kept in a cache
 # folder, which the workflow keeps on the "readme-cache" branch. The cache
 # holds GitHub's rendered, sanitized HTML; the links in it are rewritten when
 # the pages are built, so changing the rewriting needs no new fetches.
@@ -11,8 +20,11 @@
 #
 #     readmes/NAME@VERSION.html  One file per package, for its latest
 #                                version. The first line is a header with the
-#                                archive URL and "ok" or "none" (no README).
-#                                NAME@.html when the entry has no [versions].
+#                                source, "readme=README_URL" or
+#                                "url=ARCHIVE_URL", and "ok" or "none" (no
+#                                README). NAME@.html when the entry has no
+#                                [versions]. When the source changes, such as
+#                                a new readmeUrl, the README is fetched again.
 #     pending.tsv                Packages still waiting for their README, with
 #                                the time they were first seen waiting, so the
 #                                ones that waited longest are fetched first.
@@ -115,19 +127,61 @@ readmeCacheFile() {
 
 # Reads the header of a cache file.
 #
-# $1 - Target variable for the archive URL.
-# $2 - Target variable for the status, "ok" or "none".
-# $3 - Cache file.
+# $1 - Target variable for the kind of source: "readme" (a readmeUrl) or
+#      "url" (a GitHub archive).
+# $2 - Target variable for the README URL or archive URL.
+# $3 - Target variable for the status, "ok" or "none".
+# $4 - Cache file.
 #
 # Returns false when the file is missing or has no valid header.
 readmeCacheHeader() {
     local header=""
 
-    [[ -f "$3" ]] || return 1
-    IFS= read -r header < "$3" || [[ -n "$header" ]] || return 1
-    [[ "$header" =~ ^\<!--\ bpm-readme\ url=([^[:space:]]+)\ status=(ok|none)\ --\>$ ]] || return 1
+    [[ -f "$4" ]] || return 1
+    IFS= read -r header < "$4" || [[ -n "$header" ]] || return 1
+    [[ "$header" =~ ^\<!--\ bpm-readme\ (readme|url)=([^[:space:]]+)\ status=(ok|none)\ --\>$ ]] || return 1
     printf -v "$1" '%s' "${BASH_REMATCH[1]}"
     printf -v "$2" '%s' "${BASH_REMATCH[2]}"
+    printf -v "$3" '%s' "${BASH_REMATCH[3]}"
+}
+
+
+# Finds where a package's README comes from: its readmeUrl, for the latest
+# version, or else its GitHub archive.
+#
+# $1 - Target variable for the kind, "readme" or "url".
+# $2 - Target variable for the README URL or the archive URL.
+# $3 - Package name.
+#
+# Returns false when the package has neither.
+readmeSource() {
+    local sourceRef sourceRepo template=${PKG_README_URL[$3]-} version=${PKG_VERSION_RAW[$3]-}
+
+    if [[ -n "$template" ]] && [[ -n "$version" || "$template" != *"{version}"* ]]; then
+        printf -v "$1" '%s' readme
+        printf -v "$2" '%s' "${template//"{version}"/$version}"
+    elif githubArchive sourceRepo sourceRef "${PKG_ARCHIVE[$3]}"; then
+        printf -v "$1" '%s' url
+        printf -v "$2" '%s' "${PKG_ARCHIVE[$3]}"
+    else
+        return 1
+    fi
+}
+
+
+# Shortens a URL for messages: no user name, password, query or fragment,
+# which could hold secrets.
+#
+# $1 - Target variable.
+# $2 - URL.
+logUrl() {
+    local logUrlValue=${2%%[?#]*}
+
+    if [[ "$logUrlValue" =~ ^([A-Za-z][A-Za-z0-9+.-]*://)[^/@]*@(.*)$ ]]; then
+        logUrlValue=${BASH_REMATCH[1]}${BASH_REMATCH[2]}
+    fi
+
+    printf -v "$1" '%s' "$logUrlValue"
 }
 
 
@@ -190,11 +244,87 @@ EOF
 }
 
 
+# Downloads a README's Markdown from its readmeUrl and has GitHub's Markdown
+# API render it, the same way as a README in a repository. The download
+# sends no credentials and follows only https redirects; the token only goes
+# to the GitHub API.
+#
+# $1 - README URL.
+# $2 - File for the HTML.
+#
+# Returns 0 when the HTML was saved, 2 when there is no README, 3 when rate
+# limited and 1 on any other error.
+readmeMarkdownRequest() {
+    local code headers=$2.headers logged markdown=$2.md result=1 type=""
+
+    logUrl logged "$1"
+    code=$(curl --silent --location --max-redirs 5 --proto =https --proto-redir =https \
+        --max-time 30 --max-filesize "$readmeMaxBytes" \
+        --user-agent "bpm-rocks.github.io build" \
+        --output "$markdown" --write-out '%{http_code} %{content_type}' \
+        --url "$1") || code=000
+    [[ "$code" == *" "* ]] && type=${code#* }
+    code=${code%% *}
+
+    if [[ "$code" == 404 || "$code" == 410 ]]; then
+        result=2
+    elif [[ "$code" != 200 ]]; then
+        echo "  $logged: HTTP $code" >&2
+    elif [[ "$(wc -c < "$markdown")" -gt "$readmeMaxBytes" ]]; then
+        echo "  $logged: README is too large" >&2
+        result=2
+    elif [[ "${type,,}" == text/html* ]]; then
+        # Such as a login or error page.
+        echo "  $logged: HTML instead of Markdown" >&2
+    else
+        result=0
+    fi
+
+    if [[ "$result" != 0 ]]; then
+        rm -f "$markdown"
+
+        return "$result"
+    fi
+
+    code=$(curl --silent --show-error --max-time 30 \
+        --output "$2" --dump-header "$headers" --write-out '%{http_code}' \
+        --data-binary "@$markdown" \
+        --config - <<EOF
+header = "Authorization: Bearer $GITHUB_TOKEN"
+header = "Accept: text/html"
+header = "Content-Type: text/plain; charset=utf-8"
+header = "X-GitHub-Api-Version: 2022-11-28"
+user-agent = "bpm-rocks.github.io build"
+url = "$readmeApi/markdown/raw"
+EOF
+    ) || code=000
+    rm -f "$markdown"
+
+    case "$code" in
+        200)
+            return 0
+            ;;
+
+        403 | 429)
+            if [[ "$code" == 429 ]] || grep -q -i -E '^(x-ratelimit-remaining: 0|retry-after:)' "$headers"; then
+                echo "  $logged: rate limited" >&2
+
+                return 3
+            fi
+            ;;
+    esac
+
+    echo "  $logged: Markdown API HTTP $code" >&2
+
+    return 1
+}
+
+
 # Fetches the READMEs that are not cached yet, up to README_FETCH_LIMIT, and
 # removes cache files that are no longer needed. Without GITHUB_TOKEN, or
 # with a limit of 0, the cache is only read.
 updateReadmeCache() {
-    local cached=0 failed=0 fetched=0 file limited=false name none=0 notGithub=0 now old ref repo requests=0 result since skipped=0 status tmp url
+    local cached=0 failed=0 fetched=0 file kind limited=false name noSource=0 none=0 now old ref repo requests=0 result since skipped=0 source status tmp url urlKind
     local -a queue=()
     local -A keep=() pending=()
 
@@ -216,14 +346,14 @@ updateReadmeCache() {
     fi
 
     for name in "${PACKAGES[@]}"; do
-        if ! githubArchive repo ref "${PKG_ARCHIVE[$name]}"; then
-            notGithub=$((notGithub + 1))
+        if ! readmeSource kind source "$name"; then
+            noSource=$((noSource + 1))
             continue
         fi
 
         readmeCacheFile file "$name"
 
-        if readmeCacheHeader url status "$file" && [[ "$url" == "${PKG_ARCHIVE[$name]}" ]]; then
+        if readmeCacheHeader urlKind url status "$file" && [[ "$urlKind" == "$kind" && "$url" == "$source" ]]; then
             cached=$((cached + 1))
             keep[$name]=1
             continue
@@ -248,14 +378,20 @@ updateReadmeCache() {
             continue
         fi
 
-        githubArchive repo ref "${PKG_ARCHIVE[$name]}"
+        readmeSource kind source "$name"
         readmeCacheFile file "$name"
         tmp=$file.tmp
 
         [[ "$requests" -gt 0 ]] && sleep "$readmeDelay"
         requests=$((requests + 1))
         result=0
-        readmeRequest "$repo" "$ref" "$tmp" || result=$?
+
+        if [[ "$kind" == readme ]]; then
+            readmeMarkdownRequest "$source" "$tmp" || result=$?
+        else
+            githubArchive repo ref "$source"
+            readmeRequest "$repo" "$ref" "$tmp" || result=$?
+        fi
 
         case "$result" in
             0 | 2)
@@ -268,7 +404,7 @@ updateReadmeCache() {
                 fi
 
                 {
-                    echo "<!-- bpm-readme url=${PKG_ARCHIVE[$name]} status=$status -->"
+                    echo "<!-- bpm-readme $kind=$source status=$status -->"
                     [[ "$status" == ok ]] && cat "$tmp"
                 } > "$file.new"
                 mv "$file.new" "$file"
@@ -295,7 +431,7 @@ updateReadmeCache() {
     done
 
     if $readmeFetching; then
-        # Packages that left the registry, or are no longer on GitHub. A
+        # Packages that left the registry, or have no README source. A
         # package that is still waiting keeps its older README until the
         # new one is fetched.
         for file in "$readmeCacheDir/readmes/"*.html; do
@@ -313,17 +449,17 @@ updateReadmeCache() {
 README cache
 ============
 
-Package READMEs for https://bpm-rocks.github.io/, fetched from GitHub once per package version by the "Site" workflow on the master branch. The workflow replaces the contents of this branch; do not edit it by hand. See readme.bash on master.
+Package READMEs for https://bpm-rocks.github.io/, fetched once per package version and README source, and rendered by GitHub, by the "Site" workflow on the master branch. The workflow replaces the contents of this branch; do not edit it by hand. See readme.bash on master.
 EOF
         fi
     else
         echo "  READMEs: not fetching (needs GITHUB_TOKEN and README_FETCH_LIMIT above 0)"
     fi
 
-    echo "  READMEs: $fetched fetched, $none without a README, $cached cached, $skipped skipped, $failed failed, $notGithub not on GitHub"
+    echo "  READMEs: $fetched fetched, $none without a README, $cached cached, $skipped skipped, $failed failed, $noSource without readmeUrl or GitHub archive"
 
     if [[ -n "${GITHUB_STEP_SUMMARY-}" ]]; then
-        echo "READMEs: $fetched fetched, $none without a README, $cached cached, $skipped skipped, $failed failed, $notGithub not on GitHub" >> "$GITHUB_STEP_SUMMARY"
+        echo "READMEs: $fetched fetched, $none without a README, $cached cached, $skipped skipped, $failed failed, $noSource without readmeUrl or GitHub archive" >> "$GITHUB_STEP_SUMMARY"
     fi
 }
 
@@ -363,16 +499,86 @@ normalizeRepoPath() {
 }
 
 
+# Finds where relative links and images in a README point.
+#
+# For a README on GitHub, an archive or a raw.githubusercontent.com URL, links
+# go to the tagged files on github.com and images to raw.githubusercontent.com,
+# as on GitHub. For any other README URL, both resolve against the URL, so
+# "docs/a.md" is next to the README and "/a.md" at the top of its host.
+#
+# Sets these variables, HTML escaped, for readmeLink. Declare them local.
+#
+#     readmeBlobBase   Prefix of a link to a file.
+#     readmeTreeBase   Prefix of a link to a folder.
+#     readmeRawBase    Prefix of an image.
+#     readmePath       Path of the README after the prefix.
+#     readmeDir        Its folder, with a final "/", or "".
+#     readmeRepo       "OWNER/REPO" on GitHub, or "".
+#     readmeRef        Ref on GitHub, or "".
+#
+# $1 - "readme" or "url", as in the cache header.
+# $2 - README URL or archive URL.
+# $3 - README path, for an archive, from GitHub's HTML.
+#
+# Returns false when the URL can not be used.
+readmeLocation() {
+    local location=${2%%[?#]*} name='[A-Za-z0-9_.-]+' path ref repo
+
+    if [[ "$1" == url ]]; then
+        githubArchive repo ref "$2" || return 1
+        path=$3
+    elif [[ "$location" =~ ^https://raw\.githubusercontent\.com/($name/$name)/(.+)$ ]]; then
+        repo=${BASH_REMATCH[1]}
+        path=${BASH_REMATCH[2]}
+        path=${path#refs/tags/}
+        path=${path#refs/heads/}
+        [[ "$path" == */* ]] || return 1
+        ref=${path%%/*}
+        path=${path#*/}
+    elif [[ "$location" =~ ^(https://[^/@]+)/(.*)$ ]]; then
+        repo=""
+        ref=""
+        htmlEscape readmeBlobBase "${BASH_REMATCH[1]}/"
+        readmeTreeBase=$readmeBlobBase
+        readmeRawBase=$readmeBlobBase
+        path=${BASH_REMATCH[2]}
+    else
+        return 1
+    fi
+
+    if [[ -n "$repo" ]]; then
+        [[ "$repo" != */.* && "$repo" != .* && -n "$ref" ]] || return 1
+        htmlEscape readmeBlobBase "https://github.com/$repo/blob/$ref/"
+        htmlEscape readmeTreeBase "https://github.com/$repo/tree/$ref/"
+        htmlEscape readmeRawBase "https://raw.githubusercontent.com/$repo/$ref/"
+    fi
+
+    htmlEscape readmeRepo "$repo"
+    htmlEscape readmeRef "$ref"
+
+    # GitHub's data-path is HTML escaped already.
+    if [[ "$1" == url ]]; then
+        readmePath=$path
+    else
+        htmlEscape readmePath "$path"
+    fi
+
+    readmeDir=""
+    [[ "$readmePath" == */* ]] && readmeDir=${readmePath%/*}/
+
+    return 0
+}
+
+
 # Rewrites one URL from a README. The URL is HTML escaped, as it is in the
 # attribute, and so is the result.
 #
-# Uses $readmeRepo, $readmeRef, $readmeDir, $readmePath and $readmeBody
-# from renderReadme.
+# Uses the variables of readmeLocation and $readmeBody from renderReadme.
 #
 # $1 - Target variable.
 # $2 - "link" or "image".
 # $3 - URL.
-readmeUrl() {
+readmeLink() {
     local urlFragment="" repoPath urlQuery="" rewritten=$3
 
     case "$rewritten" in
@@ -389,7 +595,7 @@ readmeUrl() {
             elif [[ "$readmeBody" == *" id=\"user-content-${urlFragment,,}\""* ]]; then
                 rewritten="#user-content-${urlFragment,,}"
             elif [[ "$readmeBody" != *" id=\"$urlFragment\""* ]]; then
-                rewritten="https://github.com/$readmeRepo/blob/$readmeRef/$readmePath$rewritten"
+                rewritten="$readmeBlobBase$readmePath$rewritten"
             fi
             ;;
 
@@ -424,11 +630,11 @@ readmeUrl() {
             normalizeRepoPath repoPath "$repoPath"
 
             if [[ "$2" == image ]]; then
-                rewritten="https://raw.githubusercontent.com/$readmeRepo/$readmeRef/$repoPath$urlQuery$urlFragment"
+                rewritten="$readmeRawBase$repoPath$urlQuery$urlFragment"
             elif [[ -z "$repoPath" || "$repoPath" == */ ]]; then
-                rewritten="https://github.com/$readmeRepo/tree/$readmeRef/$repoPath$urlQuery$urlFragment"
+                rewritten="$readmeTreeBase$repoPath$urlQuery$urlFragment"
             else
-                rewritten="https://github.com/$readmeRepo/blob/$readmeRef/$repoPath$urlQuery$urlFragment"
+                rewritten="$readmeBlobBase$repoPath$urlQuery$urlFragment"
             fi
             ;;
     esac
@@ -439,31 +645,32 @@ readmeUrl() {
 
 # Turns GitHub's README HTML into HTML for a package page: takes off
 # GitHub's wrapper, demotes headings so the page keeps its only <h1>, makes
-# relative links and images point at the tagged files on GitHub and makes
-# "#anchor" links work without GitHub's JavaScript.
+# relative links and images point next to the README (see readmeLocation)
+# and makes "#anchor" links work without GitHub's JavaScript.
 #
 # $1 - Target variable.
-# $2 - HTML from the GitHub API.
-# $3 - "OWNER/REPO".
-# $4 - Ref.
+# $2 - HTML from GitHub: the README API's HTML, with a wrapper, for "url",
+#      or the Markdown API's HTML for "readme".
+# $3 - "readme" or "url", as in the cache header.
+# $4 - README URL or archive URL.
 #
 # Returns false when the HTML is not in the expected form.
 renderReadme() {
-    local html=$2 match rendered="" rest tag
-    local readmeBody readmeDir readmePath readmeRef readmeRepo
+    local html=$2 match rendered="" rest tag wrapperPath=""
+    local readmeBlobBase readmeBody readmeDir readmePath readmeRawBase readmeRef readmeRepo readmeTreeBase
     local wrapperRe='^<div id="readme"[^>]* data-path="([^"]*)"[^>]*>[[:space:]]*<article[^>]*>'
     local copyRe=' data-snippet-clipboard-copy-content="[^"]*"'
-    local iconRe='<svg[^>]*octicon-link[^>]*>(<path[^>]*></path>)*</svg>'
+    local iconRe='<svg[^>]*octicon-link[^>]*>(<path[^>]*></path>)*</svg>|<span[^>]*octicon-link[^>]*></span>'
     local tagRe='<[A-Za-z][^<>]*[[:space:]](href|src|srcset)="[^<>]*>'
 
-    [[ "$html" =~ $wrapperRe ]] || return 1
-    readmePath=${BASH_REMATCH[1]}
-    html=${html#"${BASH_REMATCH[0]}"}
-    html=${html%</article>*}
-    readmeDir=""
-    [[ "$readmePath" == */* ]] && readmeDir=${readmePath%/*}/
-    htmlEscape readmeRepo "$3"
-    htmlEscape readmeRef "$4"
+    if [[ "$3" == url ]]; then
+        [[ "$html" =~ $wrapperRe ]] || return 1
+        wrapperPath=${BASH_REMATCH[1]}
+        html=${html#"${BASH_REMATCH[0]}"}
+        html=${html%</article>*}
+    fi
+
+    readmeLocation "$3" "$4" "$wrapperPath" || return 1
 
     # Copies of each code block, for a copy button that needs JavaScript.
     while [[ "$html" =~ $copyRe ]]; do
@@ -509,7 +716,7 @@ renderReadme() {
 
 # Rewrites the URLs in the href, src and srcset attributes of one tag.
 #
-# Uses the variables of renderReadme, through readmeUrl.
+# Uses the variables of renderReadme, through readmeLink.
 #
 # $1 - Target variable.
 # $2 - Tag.
@@ -527,11 +734,11 @@ readmeTag() {
 
         case "$attr" in
             href)
-                readmeUrl url link "$url"
+                readmeLink url link "$url"
                 ;;
 
             src)
-                readmeUrl url image "$url"
+                readmeLink url image "$url"
                 ;;
 
             srcset)
@@ -547,7 +754,7 @@ readmeTag() {
                         kind=" ${item#* }"
                     fi
 
-                    readmeUrl item image "${item%% *}"
+                    readmeLink item image "${item%% *}"
                     newItems+="${newItems:+, }$item$kind"
                 done
 
@@ -566,15 +773,16 @@ readmeTag() {
 #
 # $1 - Package name.
 setReadmeVariables() {
-    local file html="" name=$1 old oldStatus ref repo staleVersion="" status url
+    local current file html="" kind name=$1 old oldKind oldStatus oldUrl source staleVersion="" status="" url="" urlKind=""
+    local readmeBlobBase readmeDir readmePath readmeRawBase readmeRef readmeRepo readmeTreeBase
 
     README_HTML=""
     README_NOTE=""
     README_LINK=""
     README_LINK_LABEL=""
 
-    if ! githubArchive repo ref "${PKG_ARCHIVE[$name]}"; then
-        README_NOTE="This package is not on GitHub, so its README is not shown here."
+    if ! readmeSource kind source "$name"; then
+        README_NOTE="The registry entry has no readmeUrl, so the README is not shown here."
 
         if [[ -n "${PKG_PROJECT_URL[$name]}" ]]; then
             README_LINK=${PKG_PROJECT_URL[$name]}
@@ -586,31 +794,48 @@ setReadmeVariables() {
 
     readmeCacheFile file "$name"
 
-    if ! readmeCacheHeader url status "$file" || [[ "$url" != "${PKG_ARCHIVE[$name]}" ]]; then
-        # Show the README of an older version until the new one is fetched.
+    if ! readmeCacheHeader urlKind url status "$file" || [[ "$urlKind" != "$kind" || "$url" != "$source" ]]; then
+        # Until the README from the current source is fetched, show the one
+        # from an older source or version.
         status=""
+        current=$file
 
-        for old in "$readmeCacheDir/readmes/$name@"*.html; do
-            [[ "$old" != "$file" ]] || continue
-
-            if readmeCacheHeader url oldStatus "$old" && [[ "$oldStatus" == ok ]] && githubArchive repo ref "$url"; then
+        for old in "$file" "$readmeCacheDir/readmes/$name@"*.html; do
+            if readmeCacheHeader oldKind oldUrl oldStatus "$old" && [[ "$oldStatus" == ok ]]; then
                 file=$old
                 status=ok
-                staleVersion=${old##*@}
-                staleVersion=${staleVersion%.html}
+                urlKind=$oldKind
+                url=$oldUrl
+
+                if [[ "$old" != "$current" ]]; then
+                    staleVersion=${old##*@}
+                    staleVersion=${staleVersion%.html}
+                fi
+
                 break
             fi
         done
     fi
 
-    htmlEscape README_LINK "https://github.com/$repo/tree/$ref#readme"
-    README_LINK_LABEL="README on GitHub"
+    # Link to the README of the latest version.
+    if readmeLocation "$kind" "$source" "README.md" && [[ -n "$readmeRepo" ]]; then
+        if [[ "$kind" == url || "$readmeDir" == "" ]]; then
+            README_LINK="https://github.com/$readmeRepo/tree/$readmeRef#readme"
+        else
+            README_LINK=$readmeBlobBase$readmePath
+        fi
+
+        README_LINK_LABEL="README on GitHub"
+    elif [[ "$kind" == readme ]]; then
+        htmlEscape README_LINK "$source"
+        README_LINK_LABEL="README source"
+    fi
 
     case "$status" in
         ok)
             html=$(tail -n +2 "$file")
 
-            if ! renderReadme README_HTML "$html" "$repo" "$ref"; then
+            if ! renderReadme README_HTML "$html" "$urlKind" "$url"; then
                 README_HTML=""
                 README_NOTE="The README could not be shown here."
             elif [[ -n "$staleVersion" ]]; then
@@ -620,9 +845,16 @@ setReadmeVariables() {
 
         none)
             README_NOTE="This version has no README."
-            README_LINK="https://github.com/$repo"
-            README_LINK_LABEL="Repository"
-            htmlEscape README_LINK "$README_LINK"
+            README_LINK=""
+            README_LINK_LABEL=""
+
+            if [[ -n "$readmeRepo" ]]; then
+                README_LINK="https://github.com/$readmeRepo"
+                README_LINK_LABEL="Repository"
+            elif [[ -n "${PKG_PROJECT_URL[$name]}" ]]; then
+                README_LINK=${PKG_PROJECT_URL[$name]}
+                README_LINK_LABEL="Project page"
+            fi
             ;;
 
         *)
