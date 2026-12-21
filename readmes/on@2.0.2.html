@@ -1,4 +1,4 @@
-<!-- bpm-readme readme=https://raw.githubusercontent.com/bpm-rocks/on/2.0.1/README.md status=ok -->
+<!-- bpm-readme readme=https://raw.githubusercontent.com/bpm-rocks/on/2.0.2/README.md status=ok -->
 <div class="markdown-heading"><h1 class="heading-element">BPM Library: On</h1><a id="user-content-bpm-library-on" class="anchor" aria-label="Permalink: BPM Library: On" href="#bpm-library-on"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Run commands when events happen in Bash; today, when the script or subshell exits. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/is">is</a>, <a href="https://github.com/bpm-rocks/log">log</a> and <a href="https://github.com/bpm-rocks/string">string</a> libraries.</p>
 <pre><code>#!/usr/bin/env bash
@@ -36,7 +36,7 @@ bpm::include on
 <li>Bash 3.2 or newer. Bash 3 has no <code>BASHPID</code>, so there <code>on::exit</code> and the exit trap run <code>sh</code> to find the current process ID.</li>
 <li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x installs on 1.x.</li>
 <li>
-<a href="https://github.com/bpm-rocks/is">is</a>, <a href="https://github.com/bpm-rocks/log">log</a> and <a href="https://github.com/bpm-rocks/string">string</a> <code>^2.0.0</code>, which need <a href="https://github.com/bpm-rocks/assign">assign</a>, <a href="https://github.com/bpm-rocks/strict">strict</a> and <a href="https://github.com/bpm-rocks/array">array</a>.</li>
+<a href="https://github.com/bpm-rocks/is">is</a> and <a href="https://github.com/bpm-rocks/log">log</a> <code>^2.0.0</code>, and <a href="https://github.com/bpm-rocks/string">string</a> <code>^2.0.0 || ^3.0.0</code> (on only uses <code>string::escape</code>, which is the same in both), which need <a href="https://github.com/bpm-rocks/assign">assign</a>, <a href="https://github.com/bpm-rocks/strict">strict</a> and <a href="https://github.com/bpm-rocks/array">array</a>.</li>
 </ul>
 <div class="markdown-heading"><h1 class="heading-element">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="markdown-heading"><h2 class="heading-element"><code>on::exit()</code></h2><a id="user-content-onexit" class="anchor" aria-label="Permalink: on::exit()" href="#onexit"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>

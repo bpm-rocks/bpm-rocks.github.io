@@ -1,4 +1,4 @@
-<!-- bpm-readme readme=https://raw.githubusercontent.com/bpm-rocks/log/2.0.0/README.md status=ok -->
+<!-- bpm-readme readme=https://raw.githubusercontent.com/bpm-rocks/log/2.0.1/README.md status=ok -->
 <div class="markdown-heading"><h1 class="heading-element">BPM Library: Log</h1><a id="user-content-bpm-library-log" class="anchor" aria-label="Permalink: BPM Library: Log" href="#bpm-library-log"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Logging for Bash scripts: send messages to <code>stdout</code>, <code>stderr</code>, a log file and <code>syslog</code>, and show debug messages only for chosen functions or hide them with an environment variable. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/array">array</a> and <a href="https://github.com/bpm-rocks/string">string</a> libraries.</p>
 <pre><code>#!/usr/bin/env bash
@@ -27,7 +27,7 @@ bpm::include log
 <li>Bash 3.2 or newer.</li>
 <li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x installs log 1.x.</li>
 <li>
-<a href="https://github.com/bpm-rocks/array">array</a> <code>^2.0.0</code> and <a href="https://github.com/bpm-rocks/string">string</a> <code>^2.0.0</code>, which need <a href="https://github.com/bpm-rocks/is">is</a>, <a href="https://github.com/bpm-rocks/assign">assign</a> and <a href="https://github.com/bpm-rocks/strict">strict</a>.</li>
+<a href="https://github.com/bpm-rocks/array">array</a> <code>^2.0.0</code> and <a href="https://github.com/bpm-rocks/string">string</a> <code>^2.0.0 || ^3.0.0</code> (log only uses <code>string::prefixLines</code>, which is the same in both), which need <a href="https://github.com/bpm-rocks/is">is</a>, <a href="https://github.com/bpm-rocks/assign">assign</a> and <a href="https://github.com/bpm-rocks/strict">strict</a>.</li>
 <li>With <code>LOGFILE</code> set, <code>date</code> is run for the timestamp, or <code>logger</code> for syslog.</li>
 </ul>
 <div class="markdown-heading"><h1 class="heading-element">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
