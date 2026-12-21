@@ -1,15 +1,7 @@
-<!-- bpm-readme url=https://github.com/bpm-rocks/array/archive/refs/tags/2.0.0.tar.gz status=ok -->
-<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">BPM Library: Array</h1><a id="user-content-bpm-library-array" class="anchor" aria-label="Permalink: BPM Library: Array" href="#bpm-library-array"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Array functions for Bash: find a value, filter, and join. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/assign">assign</a> and <a href="https://github.com/bpm-rocks/strict">strict</a> libraries.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
-. bpm
-bpm::include array
-
-list=(apple banana &quot;cherry pie&quot;)
-array::contains banana &quot;${list[@]}&quot; &amp;&amp; echo &quot;has banana&quot;
-array::indexOf index &quot;cherry pie&quot; &quot;${list[@]}&quot; &amp;&amp; echo &quot;cherry pie is at $index&quot;
-array::join joined &quot;, &quot; &quot;${list[@]}&quot;
-echo &quot;$joined&quot;  # apple, banana, cherry pie"><pre class="notranslate"><code>#!/usr/bin/env bash
+<!-- bpm-readme readme=https://raw.githubusercontent.com/bpm-rocks/array/2.0.0/README.md status=ok -->
+<div class="markdown-heading"><h1 class="heading-element">BPM Library: Array</h1><a id="user-content-bpm-library-array" class="anchor" aria-label="Permalink: BPM Library: Array" href="#bpm-library-array"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Array functions for Bash: find a value, filter, and join. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/assign">assign</a> and <a href="https://github.com/bpm-rocks/strict">strict</a> libraries.</p>
+<pre><code>#!/usr/bin/env bash
 . bpm
 bpm::include array
 
@@ -18,50 +10,35 @@ array::contains banana "${list[@]}" &amp;&amp; echo "has banana"
 array::indexOf index "cherry pie" "${list[@]}" &amp;&amp; echo "cherry pie is at $index"
 array::join joined ", " "${list[@]}"
 echo "$joined"  # apple, banana, cherry pie
-</code></pre></div>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Add to your <code>bpm.ini</code> file the following dependency.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[dependencies]
-array=^2.0.0"><pre class="notranslate"><code>[dependencies]
+</code></pre>
+<div class="markdown-heading"><h1 class="heading-element">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Add to your <code>bpm.ini</code> file the following dependency.</p>
+<pre><code>[dependencies]
 array=^2.0.0
-</code></pre></div>
-<p dir="auto">Run <code>bpm install</code> to add the library with <code>assign</code>, <code>strict</code> and <code>is</code>. Finally, use it in your scripts.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
-. bpm
-bpm::include array"><pre class="notranslate"><code>#!/usr/bin/env bash
+</code></pre>
+<p>Run <code>bpm install</code> to add the library with <code>assign</code>, <code>strict</code> and <code>is</code>. Finally, use it in your scripts.</p>
+<pre><code>#!/usr/bin/env bash
 . bpm
 bpm::include array
-</code></pre></div>
-<p dir="auto"><code>bpm::include array</code> loads <code>is</code>, <code>assign</code> and <code>strict</code> first. Programs that use it can be built into one file with <code>bpm bundle</code>. Without bpm, source <code>libis</code>, <code>libassign</code>, <code>libstrict</code> and then <code>libarray</code>.</p>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<ul dir="auto">
+</code></pre>
+<p><code>bpm::include array</code> loads <code>is</code>, <code>assign</code> and <code>strict</code> first. Programs that use it can be built into one file with <code>bpm bundle</code>. Without bpm, source <code>libis</code>, <code>libassign</code>, <code>libstrict</code> and then <code>libarray</code>.</p>
+<div class="markdown-heading"><h1 class="heading-element">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
 <li>Bash 3.2 or newer.</li>
 <li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x installs array 1.x.</li>
-<li><a href="https://github.com/bpm-rocks/assign">assign</a> <code>^2.0.0</code> and <a href="https://github.com/bpm-rocks/strict">strict</a> <code>^2.0.0</code>, which need <a href="https://github.com/bpm-rocks/is">is</a>.</li>
+<li>
+<a href="https://github.com/bpm-rocks/assign">assign</a> <code>^2.0.0</code> and <a href="https://github.com/bpm-rocks/strict">strict</a> <code>^2.0.0</code>, which need <a href="https://github.com/bpm-rocks/is">is</a>.</li>
 <li>No external commands.</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>array::contains()</code></h2><a id="user-content-arraycontains" class="anchor" aria-label="Permalink: array::contains()" href="#arraycontains"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Determines if a value is in an array.</p>
-<ul dir="auto">
+<div class="markdown-heading"><h1 class="heading-element">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element"><code>array::contains()</code></h2><a id="user-content-arraycontains" class="anchor" aria-label="Permalink: array::contains()" href="#arraycontains"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Determines if a value is in an array.</p>
+<ul>
 <li>$1    - The value to seek in the array.</li>
-<li>
-<math-renderer class="js-inline-math" style="display: inline-block" data-run-id="b35e49d67638c974c2aa868fd4c4c57b">$2-$</math-renderer>@ - Array elements.</li>
+<li>$2-$@ - Array elements.</li>
 </ul>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="local index list
-
-list=(one two three &quot;four four&quot;)
-
-if array::contains one &quot;${list[@]}&quot;; then
-    # This one works
-    echo &quot;one is found&quot;
-fi
-
-if array::contains four &quot;${list[@]}&quot;; then
-    echo &quot;four should not be found&quot;
-    echo &quot;'four four' with a space would be found&quot;
-fi"><pre class="notranslate"><code>local index list
+<p>Examples</p>
+<pre><code>local index list
 
 list=(one two three "four four")
 
@@ -74,34 +51,17 @@ if array::contains four "${list[@]}"; then
     echo "four should not be found"
     echo "'four four' with a space would be found"
 fi
-</code></pre></div>
-<p dir="auto">Returns true (0) if $1 is found in the list of other arguments, false (1) otherwise.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>array::filter()</code></h2><a id="user-content-arrayfilter" class="anchor" aria-label="Permalink: array::filter()" href="#arrayfilter"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Run a list of values through a filter. When the filter returns an error, remove that element from the list.</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns true (0) if $1 is found in the list of other arguments, false (1) otherwise.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>array::filter()</code></h2><a id="user-content-arrayfilter" class="anchor" aria-label="Permalink: array::filter()" href="#arrayfilter"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Run a list of values through a filter. When the filter returns an error, remove that element from the list.</p>
+<ul>
 <li>$1    - Variable name where the final list will be placed.</li>
 <li>$2    - Function or command to run. Receives one argument: a single value from the list.</li>
-<li>
-<math-renderer class="js-inline-math" style="display: inline-block" data-run-id="b35e49d67638c974c2aa868fd4c4c57b">$3-$</math-renderer>@ - List of values in the array.</li>
+<li>$3-$@ - List of values in the array.</li>
 </ul>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="removeAnimals() {
-    case &quot;$1&quot; in
-        dog|cat|cow|moose)
-            # Return failure and the elements will be removed.
-            return 1
-            ;;
-    esac
-
-    return 0
-}
-
-words=(a dog and a cat chased a cow)
-array::filter filtered removeAnimals &quot;${words[@]}&quot;
-
-# Prints &quot;a and a chased a&quot;. The special hyphen allows you to print an
-# empty array in strict mode.
-echo &quot;${filtered[@]-}&quot;"><pre class="notranslate"><code>removeAnimals() {
+<p>Examples</p>
+<pre><code>removeAnimals() {
     case "$1" in
         dog|cat|cow|moose)
             # Return failure and the elements will be removed.
@@ -118,32 +78,18 @@ array::filter filtered removeAnimals "${words[@]}"
 # Prints "a and a chased a". The special hyphen allows you to print an
 # empty array in strict mode.
 echo "${filtered[@]-}"
-</code></pre></div>
-<p dir="auto">Returns nothing. Returns false (1) without assigning anything when the variable name is not a plain variable name.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>array::indexOf()</code></h2><a id="user-content-arrayindexof" class="anchor" aria-label="Permalink: array::indexOf()" href="#arrayindexof"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Check if a value is in an array.  If the value is found, the index within the array is assigned to the destination variable and this returns true. If it is not in the array, nothing is assigned and the function returns an error.</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns nothing. Returns false (1) without assigning anything when the variable name is not a plain variable name.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>array::indexOf()</code></h2><a id="user-content-arrayindexof" class="anchor" aria-label="Permalink: array::indexOf()" href="#arrayindexof"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Check if a value is in an array.  If the value is found, the index within the array is assigned to the destination variable and this returns true. If it is not in the array, nothing is assigned and the function returns an error.</p>
+<ul>
 <li>$1    - Destination value for storing the index that is found.</li>
 <li>$2    - The value to seek in the array.</li>
-<li>
-<math-renderer class="js-inline-math" style="display: inline-block" data-run-id="b35e49d67638c974c2aa868fd4c4c57b">$3-$</math-renderer>@ - Array elements.</li>
+<li>$3-$@ - Array elements.</li>
 </ul>
-<p dir="auto">The destination variable is only set when the element is found.</p>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="local index list
-
-list=(one two three &quot;four four&quot;)
-
-if array::indexOf index one &quot;${list[@]}&quot;; then
-    # This one works
-    echo &quot;one is found at index $index&quot;
-fi
-
-if array::indexOf index four &quot;${list[@]}&quot;; then
-    echo &quot;four should not be found&quot;
-    echo &quot;'four four' with a space would be found&quot;
-    echo &quot;\$index will not be updated&quot;
-fi"><pre class="notranslate"><code>local index list
+<p>The destination variable is only set when the element is found.</p>
+<p>Examples</p>
+<pre><code>local index list
 
 list=(one two three "four four")
 
@@ -157,24 +103,23 @@ if array::indexOf index four "${list[@]}"; then
     echo "'four four' with a space would be found"
     echo "\$index will not be updated"
 fi
-</code></pre></div>
-<p dir="auto">Returns success if $2 is found in the list of other arguments. Returns false (1) without assigning anything when the variable name is not a plain variable name.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>array::join()</code></h2><a id="user-content-arrayjoin" class="anchor" aria-label="Permalink: array::join()" href="#arrayjoin"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Join / implode an array</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns success if $2 is found in the list of other arguments. Returns false (1) without assigning anything when the variable name is not a plain variable name.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>array::join()</code></h2><a id="user-content-arrayjoin" class="anchor" aria-label="Permalink: array::join()" href="#arrayjoin"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Join / implode an array</p>
+<ul>
 <li>$1    - Variable name to receive the joined content</li>
 <li>$2    - Joiner</li>
-<li>
-<math-renderer class="js-inline-math" style="display: inline-block" data-run-id="b35e49d67638c974c2aa868fd4c4c57b">$3-$</math-renderer>@ - Elements to join</li>
+<li>$3-$@ - Elements to join</li>
 </ul>
-<p dir="auto">The joiner is used as-is; "%" and "" in it have no special meaning.</p>
-<p dir="auto">Returns nothing. Returns false (1) without assigning anything when the variable name is not a plain variable name.</p>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">The functions and their results are the same as in 1.1.1. Version 2.0.0 is packaged for bpm 2:</p>
-<ul dir="auto">
+<p>The joiner is used as-is; "%" and "" in it have no special meaning.</p>
+<p>Returns nothing. Returns false (1) without assigning anything when the variable name is not a plain variable name.</p>
+<div class="markdown-heading"><h1 class="heading-element">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The functions and their results are the same as in 1.1.1. Version 2.0.0 is packaged for bpm 2:</p>
+<ul>
 <li>It needs bpm 2.0.0 or newer (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code>). Install bpm 2 and depend on <code>array=^2.0.0</code>.</li>
-<li><code>libarray</code> no longer runs <code>. bpm</code>, <code>bpm::include assign</code> and <code>bpm::include strict</code> when it is loaded. <code>bpm::include array</code> loads them (and <code>is</code>) from <code>bpm.ini</code>. If you source <code>libarray</code> yourself, source <code>libis</code>, <code>libassign</code> and <code>libstrict</code> first.</li>
+<li>
+<code>libarray</code> no longer runs <code>. bpm</code>, <code>bpm::include assign</code> and <code>bpm::include strict</code> when it is loaded. <code>bpm::include array</code> loads them (and <code>is</code>) from <code>bpm.ini</code>. If you source <code>libarray</code> yourself, source <code>libis</code>, <code>libassign</code> and <code>libstrict</code> first.</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>
-</article></div>
+<div class="markdown-heading"><h1 class="heading-element">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>

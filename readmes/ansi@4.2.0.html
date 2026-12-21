@@ -1,104 +1,84 @@
-<!-- bpm-readme url=https://github.com/fidian/ansi/archive/refs/tags/4.2.0.tar.gz status=ok -->
-<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">ANSI Code Generator</h1><a id="user-content-ansi-code-generator" class="anchor" aria-label="Permalink: ANSI Code Generator" href="#ansi-code-generator"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Add colors, move the cursor and manipulate the screen with ANSI escape codes, from the command line or as a Bash library.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="ansi --green &quot;Tests pass&quot;
-ansi --bold --bg-red --white &quot;Build failed&quot;
-ansi --report-window-chars | cut -d , -f 1    # How many lines the terminal has"><pre class="notranslate"><code>ansi --green "Tests pass"
+<!-- bpm-readme readme=https://raw.githubusercontent.com/fidian/ansi/4.2.0/README.md status=ok -->
+<div class="markdown-heading"><h1 class="heading-element">ANSI Code Generator</h1><a id="user-content-ansi-code-generator" class="anchor" aria-label="Permalink: ANSI Code Generator" href="#ansi-code-generator"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Add colors, move the cursor and manipulate the screen with ANSI escape codes, from the command line or as a Bash library.</p>
+<pre><code>ansi --green "Tests pass"
 ansi --bold --bg-red --white "Build failed"
 ansi --report-window-chars | cut -d , -f 1    # How many lines the terminal has
-</code></pre></div>
-<p dir="auto">Or load the functions into your script:</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content=". ansi
-ansi::get red ansi::red                  # Like red=$(ansi::red), without a subshell
-ansi::get reset ansi::resetForeground
-echo &quot;This is ${red}red${reset} text&quot;"><pre class="notranslate"><code>. ansi
+</code></pre>
+<p>Or load the functions into your script:</p>
+<pre><code>. ansi
 ansi::get red ansi::red                  # Like red=$(ansi::red), without a subshell
 ansi::get reset ansi::resetForeground
 echo "This is ${red}red${reset} text"
-</code></pre></div>
-<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="images/headline.png"><img src="images/headline.png" alt="" style="max-width: 100%;"></a></p>
-<p dir="auto">Think of it as a curses / ncurses library for Bash, the tricks from DOS's ANSI.SYS, or the highlighter that has always been missing from Bash. It only uses Bash's built-in features.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Demonstrations</h2><a id="user-content-demonstrations" class="anchor" aria-label="Permalink: Demonstrations" href="#demonstrations"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Colors</h3><a id="user-content-colors" class="anchor" aria-label="Permalink: Colors" href="#colors"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="images/colors.gif"><img src="images/colors.gif" alt="" data-animated-image="" style="max-width: 100%;"></a></p>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">--color-table</h3><a id="user-content---color-table" class="anchor" aria-label="Permalink: --color-table" href="#--color-table"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="images/color-table.png"><img src="images/color-table.png" alt="" style="max-width: 100%;"></a></p>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">--color-codes</h3><a id="user-content---color-codes" class="anchor" aria-label="Permalink: --color-codes" href="#--color-codes"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="images/color-codes.png"><img src="images/color-codes.png" alt="" style="max-width: 100%;"></a></p>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto"><code>ansi</code> is a single file that works on its own. Install it any of these ways.</p>
-<p dir="auto"><strong>Download.</strong> Put the file somewhere in your <code>PATH</code> and make it executable.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="curl -fsSL -o ansi https://raw.githubusercontent.com/fidian/ansi/master/ansi
-chmod 755 ansi
-sudo mv ansi /usr/local/bin/"><pre class="notranslate"><code>curl -fsSL -o ansi https://raw.githubusercontent.com/fidian/ansi/master/ansi
+</code></pre>
+<p><a target="_blank" rel="noopener noreferrer" href="images/headline.png"><img src="images/headline.png" alt="" style="max-width: 100%;"></a></p>
+<p>Think of it as a curses / ncurses library for Bash, the tricks from DOS's ANSI.SYS, or the highlighter that has always been missing from Bash. It only uses Bash's built-in features.</p>
+<div class="markdown-heading"><h2 class="heading-element">Demonstrations</h2><a id="user-content-demonstrations" class="anchor" aria-label="Permalink: Demonstrations" href="#demonstrations"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element">Colors</h3><a id="user-content-colors" class="anchor" aria-label="Permalink: Colors" href="#colors"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><a target="_blank" rel="noopener noreferrer" href="images/colors.gif"><img src="images/colors.gif" alt="" style="max-width: 100%;"></a></p>
+<div class="markdown-heading"><h3 class="heading-element">--color-table</h3><a id="user-content---color-table" class="anchor" aria-label="Permalink: --color-table" href="#--color-table"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><a target="_blank" rel="noopener noreferrer" href="images/color-table.png"><img src="images/color-table.png" alt="" style="max-width: 100%;"></a></p>
+<div class="markdown-heading"><h3 class="heading-element">--color-codes</h3><a id="user-content---color-codes" class="anchor" aria-label="Permalink: --color-codes" href="#--color-codes"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><a target="_blank" rel="noopener noreferrer" href="images/color-codes.png"><img src="images/color-codes.png" alt="" style="max-width: 100%;"></a></p>
+<div class="markdown-heading"><h1 class="heading-element">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><code>ansi</code> is a single file that works on its own. Install it any of these ways.</p>
+<p><strong>Download.</strong> Put the file somewhere in your <code>PATH</code> and make it executable.</p>
+<pre><code>curl -fsSL -o ansi https://raw.githubusercontent.com/fidian/ansi/master/ansi
 chmod 755 ansi
 sudo mv ansi /usr/local/bin/
-</code></pre></div>
-<p dir="auto">The old short link, <code>curl -OL git.io/ansi</code>, still points at the same file.</p>
-<p dir="auto"><strong><a href="https://github.com/bpm-rocks/bpm">bpm</a>.</strong> Install the command for your user with <code>bpm install ansi</code> (it goes in <code>~/.bpm/.bin/</code>). To use the library in a bpm project, add the dependency to your <code>bpm.ini</code> file and run <code>bpm install</code>:</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[dependencies]
-ansi=^4.2.0"><pre class="notranslate"><code>[dependencies]
+</code></pre>
+<p>The old short link, <code>curl -OL git.io/ansi</code>, still points at the same file.</p>
+<p><strong><a href="https://github.com/bpm-rocks/bpm">bpm</a>.</strong> Install the command for your user with <code>bpm install ansi</code> (it goes in <code>~/.bpm/.bin/</code>). To use the library in a bpm project, add the dependency to your <code>bpm.ini</code> file and run <code>bpm install</code>:</p>
+<pre><code>[dependencies]
 ansi=^4.2.0
-</code></pre></div>
-<p dir="auto">Then load it in your scripts:</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
-. bpm
-bpm::include ansi
-
-ansi --green &quot;Loaded&quot;"><pre class="notranslate"><code>#!/usr/bin/env bash
+</code></pre>
+<p>Then load it in your scripts:</p>
+<pre><code>#!/usr/bin/env bash
 . bpm
 bpm::include ansi
 
 ansi --green "Loaded"
-</code></pre></div>
-<p dir="auto">The project's <code>bpm-modules/.bin/ansi</code> is the command.</p>
-<p dir="auto"><strong><a href="https://github.com/bpkg/bpkg">bpkg</a>.</strong> <code>bpkg install fidian/ansi</code> puts the command in <code>deps/bin/ansi</code> (and the library in <code>deps/ansi/libansi</code>). <code>bpkg install -g fidian/ansi</code> installs the command in <code>$PREFIX/bin</code> (<code>/usr/local/bin</code> for root, otherwise <code>~/.local/bin</code>).</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Requirements</h2><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<ul dir="auto">
+</code></pre>
+<p>The project's <code>bpm-modules/.bin/ansi</code> is the command.</p>
+<p><strong><a href="https://github.com/bpkg/bpkg">bpkg</a>.</strong> <code>bpkg install fidian/ansi</code> puts the command in <code>deps/bin/ansi</code> (and the library in <code>deps/ansi/libansi</code>). <code>bpkg install -g fidian/ansi</code> installs the command in <code>$PREFIX/bin</code> (<code>/usr/local/bin</code> for root, otherwise <code>~/.local/bin</code>).</p>
+<div class="markdown-heading"><h2 class="heading-element">Requirements</h2><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
 <li>Bash 3.2 or newer.</li>
 <li>Your terminal decides which codes work. <code>ansi</code> checks for support with <code>tput colors</code> and falls back to asking the terminal when stdin is a terminal. Set <code>ANSI_FORCE_SUPPORT</code> to any non-empty value to always write the codes, for example when another program interprets them later.</li>
-<li><a href="https://no-color.org" rel="nofollow">NO_COLOR</a>: when <code>NO_COLOR</code> is set and not empty, colors (foreground, background, 256 and RGB colors, underline colors) and the codes that only reset them (<code>--reset-foreground</code>, <code>--reset-background</code>, <code>--reset-underline-color</code> and the automatic resets) are not written, by the command or the functions. Everything else, such as bold, underline styles and cursor movement, still is. <code>--reset-color</code> (SGR 0) is still written because it also resets attributes. <code>--color-table</code> and <code>--color-codes</code> say colors are off. <code>NO_COLOR</code> wins over <code>ANSI_FORCE_SUPPORT</code>.</li>
+<li>
+<a href="https://no-color.org" rel="nofollow">NO_COLOR</a>: when <code>NO_COLOR</code> is set and not empty, colors (foreground, background, 256 and RGB colors, underline colors) and the codes that only reset them (<code>--reset-foreground</code>, <code>--reset-background</code>, <code>--reset-underline-color</code> and the automatic resets) are not written, by the command or the functions. Everything else, such as bold, underline styles and cursor movement, still is. <code>--reset-color</code> (SGR 0) is still written because it also resets attributes. <code>--color-table</code> and <code>--color-codes</code> say colors are off. <code>NO_COLOR</code> wins over <code>ANSI_FORCE_SUPPORT</code>.</li>
 <li>bpm 2.x when installed with bpm (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x installs ansi 3.0.1. Download and bpkg installs do not need bpm.</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Files</h2><a id="user-content-files" class="anchor" aria-label="Permalink: Files" href="#files"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<ul dir="auto">
-<li><code>ansi</code> - The command. It is built from <code>src/ansi</code> with <code>bpm run build</code> (<code>bpm bundle</code>) and has the <a href="https://github.com/bpm-rocks/sourced">sourced</a> library and <code>libansi</code> built in, so it needs nothing else. Run it to run the command; source it to load the functions without running anything.</li>
-<li><code>libansi</code> - The library: the functions and <code>ANSI_*</code> variables only. Loading it runs nothing. <code>bpm::include ansi</code> loads this file.</li>
-<li><code>src/ansi</code> - The command's entry file: <code>sourced::isSourced || ansi "$@" || exit $?</code>.</li>
+<div class="markdown-heading"><h2 class="heading-element">Files</h2><a id="user-content-files" class="anchor" aria-label="Permalink: Files" href="#files"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<code>ansi</code> - The command. It is built from <code>src/ansi</code> with <code>bpm run build</code> (<code>bpm bundle</code>) and has the <a href="https://github.com/bpm-rocks/sourced">sourced</a> library and <code>libansi</code> built in, so it needs nothing else. Run it to run the command; source it to load the functions without running anything.</li>
+<li>
+<code>libansi</code> - The library: the functions and <code>ANSI_*</code> variables only. Loading it runs nothing. <code>bpm::include ansi</code> loads this file.</li>
+<li>
+<code>src/ansi</code> - The command's entry file: <code>sourced::isSourced || ansi "$@" || exit $?</code>.</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Upgrading</h1><a id="user-content-upgrading" class="anchor" aria-label="Permalink: Upgrading" href="#upgrading"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">From 4.1.0 to 4.2.0 nothing needs to change, except: with <code>NO_COLOR</code> set, colors are no longer written; reports talk to <code>/dev/tty</code> instead of stdin and stderr. New: <code>ansi::get</code>, <code>ansi::isColorSupported</code>, underline colors and styles, the alternate screen and tab stops.</p>
-<p dir="auto">From 4.0.0 to 4.1.0 nothing needs to change. New: <code>--hyperlink=URL</code>, <code>--cursor-shape[=N]</code>, <code>ansi::hyperlink</code> and <code>ansi::cursorShape</code>. See the <a href="CHANGELOG.md">changelog</a> for the fixes.</p>
-<p dir="auto">From 3.x to 4.0.0:</p>
-<ul dir="auto">
+<div class="markdown-heading"><h1 class="heading-element">Upgrading</h1><a id="user-content-upgrading" class="anchor" aria-label="Permalink: Upgrading" href="#upgrading"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>From 4.1.0 to 4.2.0 nothing needs to change, except: with <code>NO_COLOR</code> set, colors are no longer written; reports talk to <code>/dev/tty</code> instead of stdin and stderr. New: <code>ansi::get</code>, <code>ansi::isColorSupported</code>, underline colors and styles, the alternate screen and tab stops.</p>
+<p>From 4.0.0 to 4.1.0 nothing needs to change. New: <code>--hyperlink=URL</code>, <code>--cursor-shape[=N]</code>, <code>ansi::hyperlink</code> and <code>ansi::cursorShape</code>. See the <a href="CHANGELOG.md">changelog</a> for the fixes.</p>
+<p>From 3.x to 4.0.0:</p>
+<ul>
 <li>Running <code>ansi</code>, sourcing the <code>ansi</code> file (<code>. /path/to/ansi</code>) and <code>bpm::include ansi</code> all work as before.</li>
 <li>bpm users need bpm 2 for ansi 4.x. With bpm 1.x, <code>bpm install ansi</code> keeps installing 3.0.1 from the registry.</li>
 <li>The functions moved to <code>libansi</code>; the <code>ansi</code> file is now built from <code>src/ansi</code> and <code>libansi</code>. If you copied the file into your project, copy the new <code>ansi</code> file, which still works on its own.</li>
-<li><code>bash &lt; ansi</code> now runs the command (3.x did nothing).</li>
-<li><code>ansi::report</code> takes an optional fourth argument: the variable that receives the answer. Without it, the answer goes into <code>ANSI_REPORT</code> as before. It now returns 1 instead of exiting your shell when the terminal's answer is cut off, and the report options work on Bash 3.2.</li>
+<li>
+<code>bash &lt; ansi</code> now runs the command (3.x did nothing).</li>
+<li>
+<code>ansi::report</code> takes an optional fourth argument: the variable that receives the answer. Without it, the answer goes into <code>ANSI_REPORT</code> as before. It now returns 1 instead of exiting your shell when the terminal's answer is cut off, and the report options work on Bash 3.2.</li>
 <li>Fixed options: <code>--insert-char=N</code>, <code>--rep=N</code> and <code>--reset-ideogram</code> did not work.</li>
 </ul>
-<p dir="auto">Earlier, in August 2018, the newline handling was reversed to match <code>echo</code>: <code>ansi test</code> writes "test" and a newline, and <code>ansi -n test</code> writes no newline.</p>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Command-Line Usage</h1><a id="user-content-command-line-usage" class="anchor" aria-label="Permalink: Command-Line Usage" href="#command-line-usage"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="ansi [OPTIONS] [TEXT TO DISPLAY]"><pre class="notranslate"><code>ansi [OPTIONS] [TEXT TO DISPLAY]
-</code></pre></div>
-<p dir="auto">Options come first. Option processing stops at the first unknown option and at <code>--</code>. Options are applied in the order given. Unless <code>--no-restore</code> is used, colors, attributes, the cursor position (after <code>--save-cursor</code>) and the cursor visibility (after <code>--hide-cursor</code>) are restored at the end. The text is written with a newline unless <code>-n</code> is used. <code>ansi --help</code> lists every option.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Examples</h2><a id="user-content-examples" class="anchor" aria-label="Permalink: Examples" href="#examples"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Write &quot;Tests pass&quot; in green on its own line
-ansi --green &quot;Tests pass&quot;
-
-# Change the terminal's title to the working directory and
-# do not write anything to the terminal.
-ansi --title=&quot;$(pwd)&quot; --no-newline
-
-# Reset the terminal colors, reset to the default font, move the cursor
-# to row 1 column 1, and show the cursor if it was previously hidden.
-# This long line is the same as the --reset option.
-ansi --erase-display=2 --position=1,1 --show-cursor \
-    --reset-font --reset-color
-
-# Find out how many lines the terminal can display
-ansi --report-window-chars | cut -d , -f 1"><pre class="notranslate"><code># Write "Tests pass" in green on its own line
+<p>Earlier, in August 2018, the newline handling was reversed to match <code>echo</code>: <code>ansi test</code> writes "test" and a newline, and <code>ansi -n test</code> writes no newline.</p>
+<div class="markdown-heading"><h1 class="heading-element">Command-Line Usage</h1><a id="user-content-command-line-usage" class="anchor" aria-label="Permalink: Command-Line Usage" href="#command-line-usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<pre><code>ansi [OPTIONS] [TEXT TO DISPLAY]
+</code></pre>
+<p>Options come first. Option processing stops at the first unknown option and at <code>--</code>. Options are applied in the order given. Unless <code>--no-restore</code> is used, colors, attributes, the cursor position (after <code>--save-cursor</code>) and the cursor visibility (after <code>--hide-cursor</code>) are restored at the end. The text is written with a newline unless <code>-n</code> is used. <code>ansi --help</code> lists every option.</p>
+<div class="markdown-heading"><h2 class="heading-element">Examples</h2><a id="user-content-examples" class="anchor" aria-label="Permalink: Examples" href="#examples"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<pre><code># Write "Tests pass" in green on its own line
 ansi --green "Tests pass"
 
 # Change the terminal's title to the working directory and
@@ -113,359 +93,560 @@ ansi --erase-display=2 --position=1,1 --show-cursor \
 
 # Find out how many lines the terminal can display
 ansi --report-window-chars | cut -d , -f 1
-</code></pre></div>
-<p dir="auto">Need more? Check out the <a href="examples/">examples/</a> folder.</p>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Display Manipulation</h3><a id="user-content-display-manipulation" class="anchor" aria-label="Permalink: Display Manipulation" href="#display-manipulation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">The short version of these options comes from the command they are implementing.</p>
-<ul dir="auto">
-<li><code>--insert-chars[=N]</code>, <code>--insert-char[=N]</code>, <code>--ich[=N]</code> - Insert blanks at cursor, shifting the line right.</li>
-<li><code>--erase-display[=N]</code>, <code>--ed[=N]</code> - Erase in display. 0=below, 1=above, 2=all, 3=saved.</li>
-<li><code>--erase-line[=N]</code>, <code>--el[=N]</code> - Erase in line. 0=right, 1=left, 2=all.</li>
-<li><code>--insert-lines[=N]</code>, <code>--insert-line[=N]</code>, <code>--il[=N]</code></li>
-<li><code>--delete-lines[=N]</code>, <code>--delete-line[=N]</code>, <code>--dl[=N]</code></li>
-<li><code>--delete-chars[=N]</code>, <code>--delete-char[=N]</code>, <code>--dch[=N]</code></li>
-<li><code>--scroll-up[=N]</code>, <code>--su[=N]</code></li>
-<li><code>--scroll-down[=N]</code>, <code>--sd[=N]</code></li>
-<li><code>--erase-chars[=N]</code>, <code>--erase-char[=N]</code>, <code>--ech[=N]</code></li>
-<li><code>--repeat[=N]</code>, <code>--rep[=N]</code> - Repeat preceding character N times.</li>
-<li><code>--alternate-screen</code> - Switch to the alternate screen, which full-screen programs use so the scrollback is left alone. Not undone at the end.</li>
-<li><code>--normal-screen</code> - Switch back to the normal screen and its contents.</li>
+</code></pre>
+<p>Need more? Check out the <a href="examples/">examples/</a> folder.</p>
+<div class="markdown-heading"><h3 class="heading-element">Display Manipulation</h3><a id="user-content-display-manipulation" class="anchor" aria-label="Permalink: Display Manipulation" href="#display-manipulation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The short version of these options comes from the command they are implementing.</p>
+<ul>
+<li>
+<code>--insert-chars[=N]</code>, <code>--insert-char[=N]</code>, <code>--ich[=N]</code> - Insert blanks at cursor, shifting the line right.</li>
+<li>
+<code>--erase-display[=N]</code>, <code>--ed[=N]</code> - Erase in display. 0=below, 1=above, 2=all, 3=saved.</li>
+<li>
+<code>--erase-line[=N]</code>, <code>--el[=N]</code> - Erase in line. 0=right, 1=left, 2=all.</li>
+<li>
+<code>--insert-lines[=N]</code>, <code>--insert-line[=N]</code>, <code>--il[=N]</code>
+</li>
+<li>
+<code>--delete-lines[=N]</code>, <code>--delete-line[=N]</code>, <code>--dl[=N]</code>
+</li>
+<li>
+<code>--delete-chars[=N]</code>, <code>--delete-char[=N]</code>, <code>--dch[=N]</code>
+</li>
+<li>
+<code>--scroll-up[=N]</code>, <code>--su[=N]</code>
+</li>
+<li>
+<code>--scroll-down[=N]</code>, <code>--sd[=N]</code>
+</li>
+<li>
+<code>--erase-chars[=N]</code>, <code>--erase-char[=N]</code>, <code>--ech[=N]</code>
+</li>
+<li>
+<code>--repeat[=N]</code>, <code>--rep[=N]</code> - Repeat preceding character N times.</li>
+<li>
+<code>--alternate-screen</code> - Switch to the alternate screen, which full-screen programs use so the scrollback is left alone. Not undone at the end.</li>
+<li>
+<code>--normal-screen</code> - Switch back to the normal screen and its contents.</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Cursor</h3><a id="user-content-cursor" class="anchor" aria-label="Permalink: Cursor" href="#cursor"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">The short version of these options comes from the command they are implementing.</p>
-<ul dir="auto">
-<li><code>--up[=N]</code>, <code>--cuu[=N]</code></li>
-<li><code>--down[=N]</code>, <code>--cud[=N]</code></li>
-<li><code>--forward[=N]</code>, <code>--cuf[=N]</code></li>
-<li><code>--backward[=N]</code>, <code>--cub[=N]</code></li>
-<li><code>--next-line[=N]</code>, <code>--cnl[=N]</code></li>
-<li><code>--previous-line[=N]</code>, <code>--prev-line[=N]</code>, <code>--cpl[=N]</code></li>
-<li><code>--column[=N]</code>, <code>--cha[=N]</code></li>
-<li><code>--position[=[ROW],[COL]]</code>, <code>--cup[=[ROW],[COL]]</code></li>
-<li><code>--tab-forward[=N]</code>, <code>--cht[=N]</code> - Move forward N tab stops.</li>
-<li><code>--tab-backward[=N]</code>, <code>--cbt[=N]</code> - Move backward N tab stops.</li>
-<li><code>--tab-set</code> - Set a tab stop at the cursor's column.</li>
-<li><code>--tab-clear</code> - Clear the tab stop at the cursor's column.</li>
-<li><code>--tab-clear-all</code> - Clear all tab stops.</li>
-<li><code>--column-relative[=N]</code>, <code>--hpr[=N]</code></li>
-<li><code>--line[=N]</code>, <code>--vpa[=N]</code></li>
-<li><code>--line-relative[=N]</code>, <code>--vpr[=N]</code></li>
-<li><code>--save-cursor</code> - Saves the cursor position. The cursor is restored after writing the text unless you use <code>--no-restore</code>.</li>
-<li><code>--restore-cursor</code> - Restores the cursor position.</li>
-<li><code>--hide-cursor</code> - The cursor is shown again at the end unless you use <code>--no-restore</code>.</li>
+<div class="markdown-heading"><h3 class="heading-element">Cursor</h3><a id="user-content-cursor" class="anchor" aria-label="Permalink: Cursor" href="#cursor"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The short version of these options comes from the command they are implementing.</p>
+<ul>
+<li>
+<code>--up[=N]</code>, <code>--cuu[=N]</code>
+</li>
+<li>
+<code>--down[=N]</code>, <code>--cud[=N]</code>
+</li>
+<li>
+<code>--forward[=N]</code>, <code>--cuf[=N]</code>
+</li>
+<li>
+<code>--backward[=N]</code>, <code>--cub[=N]</code>
+</li>
+<li>
+<code>--next-line[=N]</code>, <code>--cnl[=N]</code>
+</li>
+<li>
+<code>--previous-line[=N]</code>, <code>--prev-line[=N]</code>, <code>--cpl[=N]</code>
+</li>
+<li>
+<code>--column[=N]</code>, <code>--cha[=N]</code>
+</li>
+<li>
+<code>--position[=[ROW],[COL]]</code>, <code>--cup[=[ROW],[COL]]</code>
+</li>
+<li>
+<code>--tab-forward[=N]</code>, <code>--cht[=N]</code> - Move forward N tab stops.</li>
+<li>
+<code>--tab-backward[=N]</code>, <code>--cbt[=N]</code> - Move backward N tab stops.</li>
+<li>
+<code>--tab-set</code> - Set a tab stop at the cursor's column.</li>
+<li>
+<code>--tab-clear</code> - Clear the tab stop at the cursor's column.</li>
+<li>
+<code>--tab-clear-all</code> - Clear all tab stops.</li>
+<li>
+<code>--column-relative[=N]</code>, <code>--hpr[=N]</code>
+</li>
+<li>
+<code>--line[=N]</code>, <code>--vpa[=N]</code>
+</li>
+<li>
+<code>--line-relative[=N]</code>, <code>--vpr[=N]</code>
+</li>
+<li>
+<code>--save-cursor</code> - Saves the cursor position. The cursor is restored after writing the text unless you use <code>--no-restore</code>.</li>
+<li>
+<code>--restore-cursor</code> - Restores the cursor position.</li>
+<li>
+<code>--hide-cursor</code> - The cursor is shown again at the end unless you use <code>--no-restore</code>.</li>
 <li><code>--show-cursor</code></li>
-<li><code>--cursor-shape[=N]</code> - 0 or nothing = the terminal's default, 1 = blinking block, 2 = steady block, 3 = blinking underline, 4 = steady underline, 5 = blinking bar, 6 = steady bar.</li>
+<li>
+<code>--cursor-shape[=N]</code> - 0 or nothing = the terminal's default, 1 = blinking block, 2 = steady block, 3 = blinking underline, 4 = steady underline, 5 = blinking bar, 6 = steady bar.</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Text (Attributes)</h3><a id="user-content-text-attributes" class="anchor" aria-label="Permalink: Text (Attributes)" href="#text-attributes"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">All of these are reset at the end unless <code>--no-restore</code> is used. The codes are grouped by what turns them off:</p>
-<ul dir="auto">
-<li><code>--bold</code> and <code>--faint</code> can be reset with <code>--normal</code></li>
-<li><code>--italic</code> and <code>--fraktur</code> can be reset with <code>--plain</code></li>
-<li><code>--underline</code>, <code>--double-underline</code> and <code>--underline-style=STYLE</code> are reset with <code>--no-underline</code>. <code>STYLE</code> is <code>none</code>, <code>single</code>, <code>double</code>, <code>curly</code>, <code>dotted</code> or <code>dashed</code>.</li>
-<li><code>--blink</code> and <code>--rapid-blink</code> are reset with <code>--no-blink</code></li>
-<li><code>--inverse</code> is removed with <code>--no-inverse</code></li>
-<li><code>--invisible</code> is changed back with <code>--visible</code></li>
-<li><code>--strike</code> is reset with <code>--no-strike</code></li>
-<li><code>--frame</code> and <code>--encircle</code> are reset with <code>--no-border</code></li>
-<li><code>--overline</code> is removed with <code>--no-overline</code></li>
-<li><code>--ideogram-right</code>, <code>--ideogram-right-double</code>, <code>--ideogram-left</code>, <code>--ideogram-left-double</code>, and <code>--ideogram-stress</code> are all removed with <code>--reset-ideogram</code></li>
-<li><code>--font=NUM</code> sets the font. <code>NUM</code> must be a single digit from 0 through 9. Font 0 is the default font.</li>
-<li><code>--underline-color=CODE</code> (one of 256 codes) and <code>--underline-rgb=R,G,B</code> set the underline's color, reset with <code>--reset-underline-color</code>.</li>
+<div class="markdown-heading"><h3 class="heading-element">Text (Attributes)</h3><a id="user-content-text-attributes" class="anchor" aria-label="Permalink: Text (Attributes)" href="#text-attributes"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>All of these are reset at the end unless <code>--no-restore</code> is used. The codes are grouped by what turns them off:</p>
+<ul>
+<li>
+<code>--bold</code> and <code>--faint</code> can be reset with <code>--normal</code>
+</li>
+<li>
+<code>--italic</code> and <code>--fraktur</code> can be reset with <code>--plain</code>
+</li>
+<li>
+<code>--underline</code>, <code>--double-underline</code> and <code>--underline-style=STYLE</code> are reset with <code>--no-underline</code>. <code>STYLE</code> is <code>none</code>, <code>single</code>, <code>double</code>, <code>curly</code>, <code>dotted</code> or <code>dashed</code>.</li>
+<li>
+<code>--blink</code> and <code>--rapid-blink</code> are reset with <code>--no-blink</code>
+</li>
+<li>
+<code>--inverse</code> is removed with <code>--no-inverse</code>
+</li>
+<li>
+<code>--invisible</code> is changed back with <code>--visible</code>
+</li>
+<li>
+<code>--strike</code> is reset with <code>--no-strike</code>
+</li>
+<li>
+<code>--frame</code> and <code>--encircle</code> are reset with <code>--no-border</code>
+</li>
+<li>
+<code>--overline</code> is removed with <code>--no-overline</code>
+</li>
+<li>
+<code>--ideogram-right</code>, <code>--ideogram-right-double</code>, <code>--ideogram-left</code>, <code>--ideogram-left-double</code>, and <code>--ideogram-stress</code> are all removed with <code>--reset-ideogram</code>
+</li>
+<li>
+<code>--font=NUM</code> sets the font. <code>NUM</code> must be a single digit from 0 through 9. Font 0 is the default font.</li>
+<li>
+<code>--underline-color=CODE</code> (one of 256 codes) and <code>--underline-rgb=R,G,B</code> set the underline's color, reset with <code>--reset-underline-color</code>.</li>
 </ul>
-<p dir="auto">Underline styles and colors work in kitty, WezTerm, iTerm2, VTE terminals (GNOME Terminal and others), Konsole, foot, Windows Terminal and mintty. xterm and macOS Terminal ignore them.</p>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Text (Foreground)</h3><a id="user-content-text-foreground" class="anchor" aria-label="Permalink: Text (Foreground)" href="#text-foreground"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">These are reset to the default color at the end unless <code>--no-restore</code> is used. To preview the colors, use <code>--color-table</code>.</p>
-<ul dir="auto">
-<li><code>--black</code> and <code>--black-intense</code></li>
-<li><code>--red</code> and <code>--red-intense</code></li>
-<li><code>--green</code> and <code>--green-intense</code></li>
-<li><code>--yellow</code> and <code>--yellow-intense</code></li>
-<li><code>--blue</code> and <code>--blue-intense</code></li>
-<li><code>--magenta</code> and <code>--magenta-intense</code></li>
-<li><code>--cyan</code> and <code>--cyan-intense</code></li>
-<li><code>--white</code> and <code>--white-intense</code></li>
-<li><code>--color=CODE</code> lets you use one of 256 codes - preview the codes using <code>--color-codes</code></li>
-<li><code>--rgb=R,G,B</code> sets a specific color</li>
+<p>Underline styles and colors work in kitty, WezTerm, iTerm2, VTE terminals (GNOME Terminal and others), Konsole, foot, Windows Terminal and mintty. xterm and macOS Terminal ignore them.</p>
+<div class="markdown-heading"><h3 class="heading-element">Text (Foreground)</h3><a id="user-content-text-foreground" class="anchor" aria-label="Permalink: Text (Foreground)" href="#text-foreground"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>These are reset to the default color at the end unless <code>--no-restore</code> is used. To preview the colors, use <code>--color-table</code>.</p>
+<ul>
+<li>
+<code>--black</code> and <code>--black-intense</code>
+</li>
+<li>
+<code>--red</code> and <code>--red-intense</code>
+</li>
+<li>
+<code>--green</code> and <code>--green-intense</code>
+</li>
+<li>
+<code>--yellow</code> and <code>--yellow-intense</code>
+</li>
+<li>
+<code>--blue</code> and <code>--blue-intense</code>
+</li>
+<li>
+<code>--magenta</code> and <code>--magenta-intense</code>
+</li>
+<li>
+<code>--cyan</code> and <code>--cyan-intense</code>
+</li>
+<li>
+<code>--white</code> and <code>--white-intense</code>
+</li>
+<li>
+<code>--color=CODE</code> lets you use one of 256 codes - preview the codes using <code>--color-codes</code>
+</li>
+<li>
+<code>--rgb=R,G,B</code> sets a specific color</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Text (Background)</h3><a id="user-content-text-background" class="anchor" aria-label="Permalink: Text (Background)" href="#text-background"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">These are reset to the default color at the end unless <code>--no-restore</code> is used. To preview the colors, use <code>--color-table</code>.</p>
-<ul dir="auto">
-<li><code>--bg-black</code> and <code>--bg-black-intense</code></li>
-<li><code>--bg-red</code> and <code>--bg-red-intense</code></li>
-<li><code>--bg-green</code> and <code>--bg-green-intense</code></li>
-<li><code>--bg-yellow</code> and <code>--bg-yellow-intense</code></li>
-<li><code>--bg-blue</code> and <code>--bg-blue-intense</code></li>
-<li><code>--bg-magenta</code> and <code>--bg-magenta-intense</code></li>
-<li><code>--bg-cyan</code> and <code>--bg-cyan-intense</code></li>
-<li><code>--bg-white</code> and <code>--bg-white-intense</code></li>
-<li><code>--bg-color=CODE</code> lets you use one of 256 codes - preview the codes using <code>--color-codes</code></li>
-<li><code>--bg-rgb=R,G,B</code> sets a specific color</li>
+<div class="markdown-heading"><h3 class="heading-element">Text (Background)</h3><a id="user-content-text-background" class="anchor" aria-label="Permalink: Text (Background)" href="#text-background"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>These are reset to the default color at the end unless <code>--no-restore</code> is used. To preview the colors, use <code>--color-table</code>.</p>
+<ul>
+<li>
+<code>--bg-black</code> and <code>--bg-black-intense</code>
+</li>
+<li>
+<code>--bg-red</code> and <code>--bg-red-intense</code>
+</li>
+<li>
+<code>--bg-green</code> and <code>--bg-green-intense</code>
+</li>
+<li>
+<code>--bg-yellow</code> and <code>--bg-yellow-intense</code>
+</li>
+<li>
+<code>--bg-blue</code> and <code>--bg-blue-intense</code>
+</li>
+<li>
+<code>--bg-magenta</code> and <code>--bg-magenta-intense</code>
+</li>
+<li>
+<code>--bg-cyan</code> and <code>--bg-cyan-intense</code>
+</li>
+<li>
+<code>--bg-white</code> and <code>--bg-white-intense</code>
+</li>
+<li>
+<code>--bg-color=CODE</code> lets you use one of 256 codes - preview the codes using <code>--color-codes</code>
+</li>
+<li>
+<code>--bg-rgb=R,G,B</code> sets a specific color</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Text (Reset)</h3><a id="user-content-text-reset" class="anchor" aria-label="Permalink: Text (Reset)" href="#text-reset"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">These options force a reset of colors. This is useful if you used <code>--no-restore</code> or are correcting the appearance of a misbehaving terminal.</p>
-<ul dir="auto">
-<li><code>--reset-attrib</code> - Reset all attributes</li>
-<li><code>--reset-foreground</code> - Reset the foreground to default</li>
-<li><code>--reset-background</code> - Reset the background to default</li>
-<li><code>--reset-underline-color</code> - Reset the underline color to default</li>
-<li><code>--reset-color</code> - Reset all color-related settings</li>
-<li><code>--reset-font</code> - Reset the font to the primary font</li>
+<div class="markdown-heading"><h3 class="heading-element">Text (Reset)</h3><a id="user-content-text-reset" class="anchor" aria-label="Permalink: Text (Reset)" href="#text-reset"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>These options force a reset of colors. This is useful if you used <code>--no-restore</code> or are correcting the appearance of a misbehaving terminal.</p>
+<ul>
+<li>
+<code>--reset-attrib</code> - Reset all attributes</li>
+<li>
+<code>--reset-foreground</code> - Reset the foreground to default</li>
+<li>
+<code>--reset-background</code> - Reset the background to default</li>
+<li>
+<code>--reset-underline-color</code> - Reset the underline color to default</li>
+<li>
+<code>--reset-color</code> - Reset all color-related settings</li>
+<li>
+<code>--reset-font</code> - Reset the font to the primary font</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Reporting</h3><a id="user-content-reporting" class="anchor" aria-label="Permalink: Reporting" href="#reporting"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">These send a query to the terminal, which answers as though someone typed something very fast. The query and the answer go through <code>/dev/tty</code>, so they work with stdin, stdout and stderr redirected. The result is written to stdout, so <code>ansi --report-position | cut -d , -f 1</code> works. Without a terminal (for example under cron or <code>setsid</code>) the command fails at once; if the terminal does not answer within 1 second, it fails too. The title and icon answers may end with ST or BEL.</p>
-<ul dir="auto">
-<li><code>--report-position</code> - ROW,COL</li>
-<li><code>--report-window-state</code> - "open" or "iconified"</li>
-<li><code>--report-window-position</code> - X,Y</li>
-<li><code>--report-window-pixels</code> - HEIGHT,WIDTH</li>
-<li><code>--report-window-chars</code> - ROWS,COLS</li>
-<li><code>--report-screen-chars</code> - ROWS,COLS (this is for the entire screen)</li>
+<div class="markdown-heading"><h3 class="heading-element">Reporting</h3><a id="user-content-reporting" class="anchor" aria-label="Permalink: Reporting" href="#reporting"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>These send a query to the terminal, which answers as though someone typed something very fast. The query and the answer go through <code>/dev/tty</code>, so they work with stdin, stdout and stderr redirected. The result is written to stdout, so <code>ansi --report-position | cut -d , -f 1</code> works. Without a terminal (for example under cron or <code>setsid</code>) the command fails at once; if the terminal does not answer within 1 second, it fails too. The title and icon answers may end with ST or BEL.</p>
+<ul>
+<li>
+<code>--report-position</code> - ROW,COL</li>
+<li>
+<code>--report-window-state</code> - "open" or "iconified"</li>
+<li>
+<code>--report-window-position</code> - X,Y</li>
+<li>
+<code>--report-window-pixels</code> - HEIGHT,WIDTH</li>
+<li>
+<code>--report-window-chars</code> - ROWS,COLS</li>
+<li>
+<code>--report-screen-chars</code> - ROWS,COLS (this is for the entire screen)</li>
 <li><code>--report-icon</code></li>
 <li><code>--report-title</code></li>
 </ul>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Miscellaneous</h3><a id="user-content-miscellaneous" class="anchor" aria-label="Permalink: Miscellaneous" href="#miscellaneous"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<ul dir="auto">
-<li><code>--color-table</code> - Display a color table.</li>
-<li><code>--color-codes</code> - Show all of the 256 color codes.</li>
-<li><code>--icon=NAME</code> - Set the icon.</li>
-<li><code>--title=TITLE</code> - Set the title of the terminal.</li>
-<li><code>--hyperlink=URL</code> - Make the text a link to <code>URL</code> (<a href="https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda">OSC 8</a>; terminals without support show the plain text). The link ends after the text unless you use <code>--no-restore</code>.</li>
-<li><code>--no-restore</code> - Do not issue reset codes when changing colors and saving the cursor. For example, if you use <code>--green</code> then the text will automatically be reset to the default color when the command terminates. With <code>--no-restore</code> set, the text will stay green and subsequent commands that output will keep writing in green until something else changes the terminal.</li>
-<li><code>-n</code>, <code>--no-newline</code> - Do not add a newline at the end.</li>
-<li><code>--bell</code> - Add the terminal's bell sequence to the output.</li>
-<li><code>--reset</code> - Reset all colors, clear the screen, show the cursor, restore the primary font, and move to 1,1.</li>
-<li><code>-h</code>, <code>--help</code> - Show the help.</li>
+<div class="markdown-heading"><h3 class="heading-element">Miscellaneous</h3><a id="user-content-miscellaneous" class="anchor" aria-label="Permalink: Miscellaneous" href="#miscellaneous"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<code>--color-table</code> - Display a color table.</li>
+<li>
+<code>--color-codes</code> - Show all of the 256 color codes.</li>
+<li>
+<code>--icon=NAME</code> - Set the icon.</li>
+<li>
+<code>--title=TITLE</code> - Set the title of the terminal.</li>
+<li>
+<code>--hyperlink=URL</code> - Make the text a link to <code>URL</code> (<a href="https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda">OSC 8</a>; terminals without support show the plain text). The link ends after the text unless you use <code>--no-restore</code>.</li>
+<li>
+<code>--no-restore</code> - Do not issue reset codes when changing colors and saving the cursor. For example, if you use <code>--green</code> then the text will automatically be reset to the default color when the command terminates. With <code>--no-restore</code> set, the text will stay green and subsequent commands that output will keep writing in green until something else changes the terminal.</li>
+<li>
+<code>-n</code>, <code>--no-newline</code> - Do not add a newline at the end.</li>
+<li>
+<code>--bell</code> - Add the terminal's bell sequence to the output.</li>
+<li>
+<code>--reset</code> - Reset all colors, clear the screen, show the cursor, restore the primary font, and move to 1,1.</li>
+<li>
+<code>-h</code>, <code>--help</code> - Show the help.</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Library API</h1><a id="user-content-library-api" class="anchor" aria-label="Permalink: Library API" href="#library-api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Load the functions with any of these. None of them runs the command.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content=". bpm                     # In a bpm project
-bpm::include ansi
-
-. ansi                    # The command, when it is in your PATH
-. path/to/ansi            # The command file, anywhere
-. path/to/libansi         # The library file"><pre class="notranslate"><code>. bpm                     # In a bpm project
+<div class="markdown-heading"><h1 class="heading-element">Library API</h1><a id="user-content-library-api" class="anchor" aria-label="Permalink: Library API" href="#library-api"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Load the functions with any of these. None of them runs the command.</p>
+<pre><code>. bpm                     # In a bpm project
 bpm::include ansi
 
 . ansi                    # The command, when it is in your PATH
 . path/to/ansi            # The command file, anywhere
 . path/to/libansi         # The library file
-</code></pre></div>
-<p dir="auto">The functions mostly mirror the command-line options. They write the escape code to stdout, do only their one task and do not reset anything afterwards, so send the reset codes yourself:</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="ansi::green
-echo &quot;This is green text&quot;
-
-# You must manually reset the colors
-ansi::resetForeground"><pre class="notranslate"><code>ansi::green
+</code></pre>
+<p>The functions mostly mirror the command-line options. They write the escape code to stdout, do only their one task and do not reset anything afterwards, so send the reset codes yourself:</p>
+<pre><code>ansi::green
 echo "This is green text"
 
 # You must manually reset the colors
 ansi::resetForeground
-</code></pre></div>
-<p dir="auto">None of the functions check whether the terminal supports ANSI unless noted. They will happily write out ANSI codes even if the terminal will not recognize them.</p>
-<p dir="auto">The variables <code>ANSI_ESC</code>, <code>ANSI_CSI</code> (ESC <code>[</code>), <code>ANSI_OSC</code> (ESC <code>]</code>) and <code>ANSI_ST</code> (ESC <code>\</code>) hold the escape sequences the functions use.</p>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Display Manipulation</h3><a id="user-content-display-manipulation-1" class="anchor" aria-label="Permalink: Display Manipulation" href="#display-manipulation-1"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<ul dir="auto">
-<li><code>ansi::insertChars</code> - Inserts blanks at the cursor, shifting the line right. Takes an optional argument for the number of characters.</li>
-<li><code>ansi::eraseDisplay</code> - Takes an optional argument where <code>0</code> is below, <code>1</code> is above, <code>2</code> is all, and <code>3</code> is saved.</li>
-<li><code>ansi::eraseLine</code> - Erase within a line. Takes an optional argument where <code>0</code> is right, <code>1</code> is left, and <code>2</code> is all.</li>
-<li><code>ansi::insertLines</code> - Inserts lines at the cursor. Takes an optional argument for the number of lines.</li>
-<li><code>ansi::deleteLines</code> - Takes an optional argument for the number of lines.</li>
-<li><code>ansi::deleteChars</code> - Takes an optional argument for the number of characters.</li>
-<li><code>ansi::scrollUp</code> - Takes an optional argument for the number of lines.</li>
-<li><code>ansi::scrollDown</code> - Takes an optional argument for the number of lines.</li>
-<li><code>ansi::eraseChars</code> - Takes an optional argument for the number of characters.</li>
-<li><code>ansi::repeat</code> - Takes an optional argument for the number of times to repeat the preceding character.</li>
-<li><code>ansi::alternateScreen</code>, <code>ansi::normalScreen</code> - Switch to the alternate screen and back.</li>
-</ul>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Cursor</h3><a id="user-content-cursor-1" class="anchor" aria-label="Permalink: Cursor" href="#cursor-1"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<ul dir="auto">
-<li><code>ansi::up</code> - Moves the cursor up. Takes an optional argument for the number of lines.</li>
-<li><code>ansi::down</code> - Moves the cursor down. Takes an optional argument for the number of lines.</li>
-<li><code>ansi::forward</code> - Moves the cursor forwards. Takes an optional argument for the number of characters.</li>
-<li><code>ansi::backward</code> - Moves the cursor backwards. Takes an optional argument for the number of characters.</li>
-<li><code>ansi::nextLine</code> - Takes an optional argument for the number of lines.</li>
-<li><code>ansi::previousLine</code> - Takes an optional argument for the number of lines.</li>
-<li><code>ansi::column</code> - Moves to a column. Takes an optional argument for which column.</li>
-<li><code>ansi::position</code> - Moves to a specific position. Takes an optional argument for the rows and columns in the format <code>R,C</code>. Both the row and the column are also optional.</li>
-<li><code>ansi::tabForward</code> - Moves forward a number of tab stops. Takes an optional argument for the number of tab stops.</li>
-<li><code>ansi::tabBackward</code> - Moves backward a number of tab stops. Takes an optional argument for the number of tab stops.</li>
-<li><code>ansi::columnRelative</code> - Moves the cursor left or right a number of columns. Takes an optional argument for the number of columns.</li>
-<li><code>ansi::line</code> - Moves the cursor to a specific line. Takes an optional argument for the line number.</li>
-<li><code>ansi::lineRelative</code> - Moves the cursor up or down a number of lines. Takes an optional argument for the number of lines.</li>
-<li><code>ansi::saveCursor</code> - Saves the cursor position.</li>
-<li><code>ansi::restoreCursor</code> - Restores the cursor position.</li>
-<li><code>ansi::hideCursor</code> - Makes the cursor invisible.</li>
-<li><code>ansi::showCursor</code> - Restores the normal cursor to the screen.</li>
-<li><code>ansi::cursorShape</code> - Sets the cursor shape. Takes an optional argument: the number listed for <code>--cursor-shape</code>.</li>
-<li><code>ansi::tabSet</code>, <code>ansi::tabClear</code>, <code>ansi::tabClearAll</code> - Set the tab stop at the cursor, clear it, or clear all tab stops.</li>
-</ul>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Text (Attributes)</h3><a id="user-content-text-attributes-1" class="anchor" aria-label="Permalink: Text (Attributes)" href="#text-attributes-1"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Grouped by the function that turns them off:</p>
-<ul dir="auto">
-<li><code>ansi::bold</code> and <code>ansi::faint</code> can be reset with <code>ansi::normal</code></li>
-<li><code>ansi::italic</code> and <code>ansi::fraktur</code> can be reset with <code>ansi::plain</code></li>
-<li><code>ansi::underline</code>, <code>ansi::doubleUnderline</code> and <code>ansi::underlineStyle STYLE</code> are reset with <code>ansi::noUnderline</code>. <code>STYLE</code> is <code>none</code>, <code>single</code>, <code>double</code>, <code>curly</code>, <code>dotted</code> or <code>dashed</code>; anything else returns 1.</li>
-<li><code>ansi::blink</code> and <code>ansi::rapidBlink</code> are reset with <code>ansi::noBlink</code></li>
-<li><code>ansi::inverse</code> is removed with <code>ansi::noInverse</code></li>
-<li><code>ansi::invisible</code> is changed back with <code>ansi::visible</code></li>
-<li><code>ansi::strike</code> is reset with <code>ansi::noStrike</code></li>
-<li><code>ansi::frame</code> and <code>ansi::encircle</code> are reset with <code>ansi::noBorder</code></li>
-<li><code>ansi::overline</code> is removed with <code>ansi::noOverline</code></li>
-<li><code>ansi::ideogramRight</code>, <code>ansi::ideogramRightDouble</code>, <code>ansi::ideogramLeft</code>, <code>ansi::ideogramLeftDouble</code>, and <code>ansi::ideogramStress</code> are all removed with <code>ansi::resetIdeogram</code></li>
-<li><code>ansi::font</code> sets the font. It takes an optional argument that must be a single digit from 0 through 9. Font 0 is the default font.</li>
-<li><code>ansi::underlineColor CODE</code> and <code>ansi::underlineRgb R G B</code> set the underline color; <code>ansi::resetUnderlineColor</code> resets it. See the terminal support above.</li>
-</ul>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Text (Foreground)</h3><a id="user-content-text-foreground-1" class="anchor" aria-label="Permalink: Text (Foreground)" href="#text-foreground-1"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Reset with <code>ansi::resetForeground</code>. To preview the colors, use <code>ansi::colorTable</code>.</p>
-<ul dir="auto">
-<li><code>ansi::black</code> and <code>ansi::blackIntense</code></li>
-<li><code>ansi::red</code> and <code>ansi::redIntense</code></li>
-<li><code>ansi::green</code> and <code>ansi::greenIntense</code></li>
-<li><code>ansi::yellow</code> and <code>ansi::yellowIntense</code></li>
-<li><code>ansi::blue</code> and <code>ansi::blueIntense</code></li>
-<li><code>ansi::magenta</code> and <code>ansi::magentaIntense</code></li>
-<li><code>ansi::cyan</code> and <code>ansi::cyanIntense</code></li>
-<li><code>ansi::white</code> and <code>ansi::whiteIntense</code></li>
-<li><code>ansi::color</code> - Takes a required argument of a color code, which is a number from 0 through 255. Preview the codes using <code>ansi::colorCodes</code> or running <code>ansi --color-codes</code>.</li>
-<li><code>ansi::rgb</code> - Takes three required arguments of the red, green and blue color values. Each are numbers from 0 through 255.</li>
-</ul>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Text (Background)</h3><a id="user-content-text-background-1" class="anchor" aria-label="Permalink: Text (Background)" href="#text-background-1"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Reset with <code>ansi::resetBackground</code>. To preview the colors, use <code>ansi::colorTable</code>.</p>
-<ul dir="auto">
-<li><code>ansi::bgBlack</code> and <code>ansi::bgBlackIntense</code></li>
-<li><code>ansi::bgRed</code> and <code>ansi::bgRedIntense</code></li>
-<li><code>ansi::bgGreen</code> and <code>ansi::bgGreenIntense</code></li>
-<li><code>ansi::bgYellow</code> and <code>ansi::bgYellowIntense</code></li>
-<li><code>ansi::bgBlue</code> and <code>ansi::bgBlueIntense</code></li>
-<li><code>ansi::bgMagenta</code> and <code>ansi::bgMagentaIntense</code></li>
-<li><code>ansi::bgCyan</code> and <code>ansi::bgCyanIntense</code></li>
-<li><code>ansi::bgWhite</code> and <code>ansi::bgWhiteIntense</code></li>
-<li><code>ansi::bgColor</code> - Takes a required argument of a color code, which is a number from 0 through 255. Preview the codes using <code>ansi::colorCodes</code> or running <code>ansi --color-codes</code>.</li>
-<li><code>ansi::bgRgb</code> - Takes three required arguments of the red, green and blue color values. Each are numbers from 0 through 255.</li>
-</ul>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Text (Reset)</h3><a id="user-content-text-reset-1" class="anchor" aria-label="Permalink: Text (Reset)" href="#text-reset-1"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<ul dir="auto">
-<li><code>ansi::resetAttributes</code> - Reset all attributes</li>
-<li><code>ansi::resetForeground</code> - Reset the foreground to default</li>
-<li><code>ansi::resetBackground</code> - Reset the background to default</li>
-<li><code>ansi::resetUnderlineColor</code> - Reset the underline color to default</li>
-<li><code>ansi::resetColor</code> - Reset all color-related settings</li>
-<li><code>ansi::resetFont</code> - Reset the font to the primary font</li>
-</ul>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Reporting</h3><a id="user-content-reporting-1" class="anchor" aria-label="Permalink: Reporting" href="#reporting-1"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">These write a query to the terminal and read its answer, both through <code>/dev/tty</code> (or the file in <code>ANSI_TTY</code>), so stdin, stdout and stderr may be redirected. They fail (return 1) at once without a terminal, and when the terminal does not answer within 1 second.</p>
-<ul dir="auto">
+</code></pre>
+<p>None of the functions check whether the terminal supports ANSI unless noted. They will happily write out ANSI codes even if the terminal will not recognize them.</p>
+<p>The variables <code>ANSI_ESC</code>, <code>ANSI_CSI</code> (ESC <code>[</code>), <code>ANSI_OSC</code> (ESC <code>]</code>) and <code>ANSI_ST</code> (ESC <code>\</code>) hold the escape sequences the functions use.</p>
+<div class="markdown-heading"><h3 class="heading-element">Display Manipulation</h3><a id="user-content-display-manipulation-1" class="anchor" aria-label="Permalink: Display Manipulation" href="#display-manipulation-1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
 <li>
-<p dir="auto"><code>ansi::report QUERY PREFIX SUFFIX [VARIABLE]</code> - Helper to query the terminal. Sends <code>QUERY</code> after <code>ANSI_CSI</code>, reads an answer that starts with <code>PREFIX</code> and ends with <code>SUFFIX</code>, and stores what is between them in <code>VARIABLE</code>. When <code>SUFFIX</code> is <code>$ANSI_ST</code>, an answer ending with BEL is accepted too (a status query is sent after <code>QUERY</code> to find the end). Without <code>VARIABLE</code> the answer goes into <code>ANSI_REPORT</code>. <code>VARIABLE</code> must be a plain variable name (<code>[a-zA-Z_][a-zA-Z0-9_]*</code>) that does not start with <code>ansiReport_</code> (the function's own locals); anything else returns 1 without querying the terminal. Returns 1 when the answer does not start with <code>PREFIX</code> or does not arrive in time.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="  if ansi::report 6n &quot;$ANSI_CSI&quot; R position; then
-      echo &quot;Row;column: $position&quot;
-  fi"><pre class="notranslate"><code>  if ansi::report 6n "$ANSI_CSI" R position; then
+<code>ansi::insertChars</code> - Inserts blanks at the cursor, shifting the line right. Takes an optional argument for the number of characters.</li>
+<li>
+<code>ansi::eraseDisplay</code> - Takes an optional argument where <code>0</code> is below, <code>1</code> is above, <code>2</code> is all, and <code>3</code> is saved.</li>
+<li>
+<code>ansi::eraseLine</code> - Erase within a line. Takes an optional argument where <code>0</code> is right, <code>1</code> is left, and <code>2</code> is all.</li>
+<li>
+<code>ansi::insertLines</code> - Inserts lines at the cursor. Takes an optional argument for the number of lines.</li>
+<li>
+<code>ansi::deleteLines</code> - Takes an optional argument for the number of lines.</li>
+<li>
+<code>ansi::deleteChars</code> - Takes an optional argument for the number of characters.</li>
+<li>
+<code>ansi::scrollUp</code> - Takes an optional argument for the number of lines.</li>
+<li>
+<code>ansi::scrollDown</code> - Takes an optional argument for the number of lines.</li>
+<li>
+<code>ansi::eraseChars</code> - Takes an optional argument for the number of characters.</li>
+<li>
+<code>ansi::repeat</code> - Takes an optional argument for the number of times to repeat the preceding character.</li>
+<li>
+<code>ansi::alternateScreen</code>, <code>ansi::normalScreen</code> - Switch to the alternate screen and back.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Cursor</h3><a id="user-content-cursor-1" class="anchor" aria-label="Permalink: Cursor" href="#cursor-1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<code>ansi::up</code> - Moves the cursor up. Takes an optional argument for the number of lines.</li>
+<li>
+<code>ansi::down</code> - Moves the cursor down. Takes an optional argument for the number of lines.</li>
+<li>
+<code>ansi::forward</code> - Moves the cursor forwards. Takes an optional argument for the number of characters.</li>
+<li>
+<code>ansi::backward</code> - Moves the cursor backwards. Takes an optional argument for the number of characters.</li>
+<li>
+<code>ansi::nextLine</code> - Takes an optional argument for the number of lines.</li>
+<li>
+<code>ansi::previousLine</code> - Takes an optional argument for the number of lines.</li>
+<li>
+<code>ansi::column</code> - Moves to a column. Takes an optional argument for which column.</li>
+<li>
+<code>ansi::position</code> - Moves to a specific position. Takes an optional argument for the rows and columns in the format <code>R,C</code>. Both the row and the column are also optional.</li>
+<li>
+<code>ansi::tabForward</code> - Moves forward a number of tab stops. Takes an optional argument for the number of tab stops.</li>
+<li>
+<code>ansi::tabBackward</code> - Moves backward a number of tab stops. Takes an optional argument for the number of tab stops.</li>
+<li>
+<code>ansi::columnRelative</code> - Moves the cursor left or right a number of columns. Takes an optional argument for the number of columns.</li>
+<li>
+<code>ansi::line</code> - Moves the cursor to a specific line. Takes an optional argument for the line number.</li>
+<li>
+<code>ansi::lineRelative</code> - Moves the cursor up or down a number of lines. Takes an optional argument for the number of lines.</li>
+<li>
+<code>ansi::saveCursor</code> - Saves the cursor position.</li>
+<li>
+<code>ansi::restoreCursor</code> - Restores the cursor position.</li>
+<li>
+<code>ansi::hideCursor</code> - Makes the cursor invisible.</li>
+<li>
+<code>ansi::showCursor</code> - Restores the normal cursor to the screen.</li>
+<li>
+<code>ansi::cursorShape</code> - Sets the cursor shape. Takes an optional argument: the number listed for <code>--cursor-shape</code>.</li>
+<li>
+<code>ansi::tabSet</code>, <code>ansi::tabClear</code>, <code>ansi::tabClearAll</code> - Set the tab stop at the cursor, clear it, or clear all tab stops.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Text (Attributes)</h3><a id="user-content-text-attributes-1" class="anchor" aria-label="Permalink: Text (Attributes)" href="#text-attributes-1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Grouped by the function that turns them off:</p>
+<ul>
+<li>
+<code>ansi::bold</code> and <code>ansi::faint</code> can be reset with <code>ansi::normal</code>
+</li>
+<li>
+<code>ansi::italic</code> and <code>ansi::fraktur</code> can be reset with <code>ansi::plain</code>
+</li>
+<li>
+<code>ansi::underline</code>, <code>ansi::doubleUnderline</code> and <code>ansi::underlineStyle STYLE</code> are reset with <code>ansi::noUnderline</code>. <code>STYLE</code> is <code>none</code>, <code>single</code>, <code>double</code>, <code>curly</code>, <code>dotted</code> or <code>dashed</code>; anything else returns 1.</li>
+<li>
+<code>ansi::blink</code> and <code>ansi::rapidBlink</code> are reset with <code>ansi::noBlink</code>
+</li>
+<li>
+<code>ansi::inverse</code> is removed with <code>ansi::noInverse</code>
+</li>
+<li>
+<code>ansi::invisible</code> is changed back with <code>ansi::visible</code>
+</li>
+<li>
+<code>ansi::strike</code> is reset with <code>ansi::noStrike</code>
+</li>
+<li>
+<code>ansi::frame</code> and <code>ansi::encircle</code> are reset with <code>ansi::noBorder</code>
+</li>
+<li>
+<code>ansi::overline</code> is removed with <code>ansi::noOverline</code>
+</li>
+<li>
+<code>ansi::ideogramRight</code>, <code>ansi::ideogramRightDouble</code>, <code>ansi::ideogramLeft</code>, <code>ansi::ideogramLeftDouble</code>, and <code>ansi::ideogramStress</code> are all removed with <code>ansi::resetIdeogram</code>
+</li>
+<li>
+<code>ansi::font</code> sets the font. It takes an optional argument that must be a single digit from 0 through 9. Font 0 is the default font.</li>
+<li>
+<code>ansi::underlineColor CODE</code> and <code>ansi::underlineRgb R G B</code> set the underline color; <code>ansi::resetUnderlineColor</code> resets it. See the terminal support above.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Text (Foreground)</h3><a id="user-content-text-foreground-1" class="anchor" aria-label="Permalink: Text (Foreground)" href="#text-foreground-1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Reset with <code>ansi::resetForeground</code>. To preview the colors, use <code>ansi::colorTable</code>.</p>
+<ul>
+<li>
+<code>ansi::black</code> and <code>ansi::blackIntense</code>
+</li>
+<li>
+<code>ansi::red</code> and <code>ansi::redIntense</code>
+</li>
+<li>
+<code>ansi::green</code> and <code>ansi::greenIntense</code>
+</li>
+<li>
+<code>ansi::yellow</code> and <code>ansi::yellowIntense</code>
+</li>
+<li>
+<code>ansi::blue</code> and <code>ansi::blueIntense</code>
+</li>
+<li>
+<code>ansi::magenta</code> and <code>ansi::magentaIntense</code>
+</li>
+<li>
+<code>ansi::cyan</code> and <code>ansi::cyanIntense</code>
+</li>
+<li>
+<code>ansi::white</code> and <code>ansi::whiteIntense</code>
+</li>
+<li>
+<code>ansi::color</code> - Takes a required argument of a color code, which is a number from 0 through 255. Preview the codes using <code>ansi::colorCodes</code> or running <code>ansi --color-codes</code>.</li>
+<li>
+<code>ansi::rgb</code> - Takes three required arguments of the red, green and blue color values. Each are numbers from 0 through 255.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Text (Background)</h3><a id="user-content-text-background-1" class="anchor" aria-label="Permalink: Text (Background)" href="#text-background-1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Reset with <code>ansi::resetBackground</code>. To preview the colors, use <code>ansi::colorTable</code>.</p>
+<ul>
+<li>
+<code>ansi::bgBlack</code> and <code>ansi::bgBlackIntense</code>
+</li>
+<li>
+<code>ansi::bgRed</code> and <code>ansi::bgRedIntense</code>
+</li>
+<li>
+<code>ansi::bgGreen</code> and <code>ansi::bgGreenIntense</code>
+</li>
+<li>
+<code>ansi::bgYellow</code> and <code>ansi::bgYellowIntense</code>
+</li>
+<li>
+<code>ansi::bgBlue</code> and <code>ansi::bgBlueIntense</code>
+</li>
+<li>
+<code>ansi::bgMagenta</code> and <code>ansi::bgMagentaIntense</code>
+</li>
+<li>
+<code>ansi::bgCyan</code> and <code>ansi::bgCyanIntense</code>
+</li>
+<li>
+<code>ansi::bgWhite</code> and <code>ansi::bgWhiteIntense</code>
+</li>
+<li>
+<code>ansi::bgColor</code> - Takes a required argument of a color code, which is a number from 0 through 255. Preview the codes using <code>ansi::colorCodes</code> or running <code>ansi --color-codes</code>.</li>
+<li>
+<code>ansi::bgRgb</code> - Takes three required arguments of the red, green and blue color values. Each are numbers from 0 through 255.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Text (Reset)</h3><a id="user-content-text-reset-1" class="anchor" aria-label="Permalink: Text (Reset)" href="#text-reset-1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<code>ansi::resetAttributes</code> - Reset all attributes</li>
+<li>
+<code>ansi::resetForeground</code> - Reset the foreground to default</li>
+<li>
+<code>ansi::resetBackground</code> - Reset the background to default</li>
+<li>
+<code>ansi::resetUnderlineColor</code> - Reset the underline color to default</li>
+<li>
+<code>ansi::resetColor</code> - Reset all color-related settings</li>
+<li>
+<code>ansi::resetFont</code> - Reset the font to the primary font</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Reporting</h3><a id="user-content-reporting-1" class="anchor" aria-label="Permalink: Reporting" href="#reporting-1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>These write a query to the terminal and read its answer, both through <code>/dev/tty</code> (or the file in <code>ANSI_TTY</code>), so stdin, stdout and stderr may be redirected. They fail (return 1) at once without a terminal, and when the terminal does not answer within 1 second.</p>
+<ul>
+<li>
+<p><code>ansi::report QUERY PREFIX SUFFIX [VARIABLE]</code> - Helper to query the terminal. Sends <code>QUERY</code> after <code>ANSI_CSI</code>, reads an answer that starts with <code>PREFIX</code> and ends with <code>SUFFIX</code>, and stores what is between them in <code>VARIABLE</code>. When <code>SUFFIX</code> is <code>$ANSI_ST</code>, an answer ending with BEL is accepted too (a status query is sent after <code>QUERY</code> to find the end). Without <code>VARIABLE</code> the answer goes into <code>ANSI_REPORT</code>. <code>VARIABLE</code> must be a plain variable name (<code>[a-zA-Z_][a-zA-Z0-9_]*</code>) that does not start with <code>ansiReport_</code> (the function's own locals); anything else returns 1 without querying the terminal. Returns 1 when the answer does not start with <code>PREFIX</code> or does not arrive in time.</p>
+<pre><code>  if ansi::report 6n "$ANSI_CSI" R position; then
       echo "Row;column: $position"
   fi
-</code></pre></div>
+</code></pre>
 </li>
 <li>
-<p dir="auto"><code>ansi::reportPosition</code> - ROW,COL</p>
+<p><code>ansi::reportPosition</code> - ROW,COL</p>
 </li>
 <li>
-<p dir="auto"><code>ansi::reportWindowState</code> - "open" or "iconified"</p>
+<p><code>ansi::reportWindowState</code> - "open" or "iconified"</p>
 </li>
 <li>
-<p dir="auto"><code>ansi::reportWindowPosition</code> - X,Y</p>
+<p><code>ansi::reportWindowPosition</code> - X,Y</p>
 </li>
 <li>
-<p dir="auto"><code>ansi::reportWindowPixels</code> - HEIGHT,WIDTH</p>
+<p><code>ansi::reportWindowPixels</code> - HEIGHT,WIDTH</p>
 </li>
 <li>
-<p dir="auto"><code>ansi::reportWindowChars</code> - ROWS,COLS</p>
+<p><code>ansi::reportWindowChars</code> - ROWS,COLS</p>
 </li>
 <li>
-<p dir="auto"><code>ansi::reportScreenChars</code> - ROWS,COLS (this is for the entire screen)</p>
+<p><code>ansi::reportScreenChars</code> - ROWS,COLS (this is for the entire screen)</p>
 </li>
 <li>
-<p dir="auto"><code>ansi::reportIcon</code></p>
+<p><code>ansi::reportIcon</code></p>
 </li>
 <li>
-<p dir="auto"><code>ansi::reportTitle</code></p>
+<p><code>ansi::reportTitle</code></p>
 </li>
 </ul>
-<p dir="auto">The <code>ansi::report*</code> functions write their result to stdout and also leave the raw answer in <code>ANSI_REPORT</code>.</p>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Miscellaneous</h3><a id="user-content-miscellaneous-1" class="anchor" aria-label="Permalink: Miscellaneous" href="#miscellaneous-1"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<ul dir="auto">
+<p>The <code>ansi::report*</code> functions write their result to stdout and also leave the raw answer in <code>ANSI_REPORT</code>.</p>
+<div class="markdown-heading"><h3 class="heading-element">Miscellaneous</h3><a id="user-content-miscellaneous-1" class="anchor" aria-label="Permalink: Miscellaneous" href="#miscellaneous-1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
 <li>
-<p dir="auto"><code>ansi</code> - Acts identically to the <code>ansi</code> command, without starting a new process.</p>
+<p><code>ansi</code> - Acts identically to the <code>ansi</code> command, without starting a new process.</p>
 </li>
 <li>
-<p dir="auto"><code>ansi::isAnsiSupported</code> - Returns true (0) when ANSI is supported: when <code>ANSI_FORCE_SUPPORT</code> is set, when <code>tput colors</code> reports 8 or more colors, or, without <code>tput</code> and when stdin is a terminal, when the terminal answers a device attributes query.</p>
+<p><code>ansi::isAnsiSupported</code> - Returns true (0) when ANSI is supported: when <code>ANSI_FORCE_SUPPORT</code> is set, when <code>tput colors</code> reports 8 or more colors, or, without <code>tput</code> and when stdin is a terminal, when the terminal answers a device attributes query.</p>
 </li>
 <li>
-<p dir="auto"><code>ansi::isColorSupported</code> - Returns true (0) when <code>ansi::isAnsiSupported</code> does and <code>NO_COLOR</code> is unset or empty.</p>
+<p><code>ansi::isColorSupported</code> - Returns true (0) when <code>ansi::isAnsiSupported</code> does and <code>NO_COLOR</code> is unset or empty.</p>
 </li>
 <li>
-<p dir="auto"><code>ansi::get VARIABLE FUNCTION [ARGUMENTS...]</code> - Runs <code>FUNCTION</code>, which must be an <code>ansi::*</code> function, and stores what it writes in <code>VARIABLE</code> instead of writing it. This is <code>VARIABLE=$(FUNCTION ARGUMENTS)</code> without starting a subshell, except that trailing newlines are kept. Calls can be nested. Returns <code>FUNCTION</code>'s status, or 1 without running anything when <code>FUNCTION</code> is not an <code>ansi::*</code> function or <code>VARIABLE</code> is not a plain variable name (<code>[a-zA-Z_][a-zA-Z0-9_]*</code>) or looks like the functions' own locals (<code>ansi</code>, a capital letter, then <code>_</code> somewhere, such as <code>ansiGet_target</code>).</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="  ansi::get bold ansi::bold
-  ansi::get normal ansi::normal
-  echo &quot;Some ${bold}bold${normal} text&quot;"><pre class="notranslate"><code>  ansi::get bold ansi::bold
+<p><code>ansi::get VARIABLE FUNCTION [ARGUMENTS...]</code> - Runs <code>FUNCTION</code>, which must be an <code>ansi::*</code> function, and stores what it writes in <code>VARIABLE</code> instead of writing it. This is <code>VARIABLE=$(FUNCTION ARGUMENTS)</code> without starting a subshell, except that trailing newlines are kept. Calls can be nested. Returns <code>FUNCTION</code>'s status, or 1 without running anything when <code>FUNCTION</code> is not an <code>ansi::*</code> function or <code>VARIABLE</code> is not a plain variable name (<code>[a-zA-Z_][a-zA-Z0-9_]*</code>) or looks like the functions' own locals (<code>ansi</code>, a capital letter, then <code>_</code> somewhere, such as <code>ansiGet_target</code>).</p>
+<pre><code>  ansi::get bold ansi::bold
   ansi::get normal ansi::normal
   echo "Some ${bold}bold${normal} text"
-</code></pre></div>
+</code></pre>
 </li>
 <li>
-<p dir="auto"><code>ansi::colorTable</code> - Show a table of the standard colors and text attributes.</p>
+<p><code>ansi::colorTable</code> - Show a table of the standard colors and text attributes.</p>
 </li>
 <li>
-<p dir="auto"><code>ansi::colorCodes</code> - Show all of the 256 color codes.</p>
+<p><code>ansi::colorCodes</code> - Show all of the 256 color codes.</p>
 </li>
 <li>
-<p dir="auto"><code>ansi::icon</code> - Set the icon. Takes an optional argument of the icon to set.</p>
+<p><code>ansi::icon</code> - Set the icon. Takes an optional argument of the icon to set.</p>
 </li>
 <li>
-<p dir="auto"><code>ansi::title</code> - Set the title of the terminal. Takes an optional argument of the title to set.</p>
+<p><code>ansi::title</code> - Set the title of the terminal. Takes an optional argument of the title to set.</p>
 </li>
 <li>
-<p dir="auto"><code>ansi::hyperlink [URL [PARAMETERS]]</code> - Starts a hyperlink (<a href="https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda">OSC 8</a>); the text written after it links to <code>URL</code>. Without a URL it ends the link. <code>PARAMETERS</code> is optional, such as <code>id=menu</code>.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="  ansi::hyperlink &quot;https://github.com/fidian/ansi&quot;
-  printf 'ansi on GitHub'
-  ansi::hyperlink"><pre class="notranslate"><code>  ansi::hyperlink "https://github.com/fidian/ansi"
+<p><code>ansi::hyperlink [URL [PARAMETERS]]</code> - Starts a hyperlink (<a href="https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda">OSC 8</a>); the text written after it links to <code>URL</code>. Without a URL it ends the link. <code>PARAMETERS</code> is optional, such as <code>id=menu</code>.</p>
+<pre><code>  ansi::hyperlink "https://github.com/fidian/ansi"
   printf 'ansi on GitHub'
   ansi::hyperlink
-</code></pre></div>
+</code></pre>
 </li>
 <li>
-<p dir="auto"><code>ansi::bell</code> - Send the bell character to the terminal. The terminal may beep, ding, or produce no sound.</p>
+<p><code>ansi::bell</code> - Send the bell character to the terminal. The terminal may beep, ding, or produce no sound.</p>
 </li>
 <li>
-<p dir="auto"><code>ansi::reset</code> - Reset all colors, clear the screen, show the cursor, restore the primary font and move to 1,1.</p>
+<p><code>ansi::reset</code> - Reset all colors, clear the screen, show the cursor, restore the primary font and move to 1,1.</p>
 </li>
 <li>
-<p dir="auto"><code>ansi::showHelp</code> - Shows the help for the <code>ansi</code> command.</p>
+<p><code>ansi::showHelp</code> - Shows the help for the <code>ansi</code> command.</p>
 </li>
 <li>
-<p dir="auto"><code>ansi::colorCodePatch</code> and <code>ansi::colorTableLine</code> - Helpers for the tables. Internal use only.</p>
+<p><code>ansi::colorCodePatch</code> and <code>ansi::colorTableLine</code> - Helpers for the tables. Internal use only.</p>
 </li>
 <li>
-<p dir="auto"><code>ansi::output</code> and <code>ansi::outputColor</code> - Write a code (to stdout or, inside <code>ansi::get</code>, to its variable). Internal use only.</p>
+<p><code>ansi::output</code> and <code>ansi::outputColor</code> - Write a code (to stdout or, inside <code>ansi::get</code>, to its variable). Internal use only.</p>
 </li>
 </ul>
-<p dir="auto">When setting the icon and the title, make sure to quote the value correctly so spaces are sent within the argument.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# This will not work and instead just sets the title to &quot;Tests&quot;
-ansi::title Tests are running
-
-# This will work because everything is sent as a single argument
-ansi::title &quot;Tests are running&quot;"><pre class="notranslate"><code># This will not work and instead just sets the title to "Tests"
+<p>When setting the icon and the title, make sure to quote the value correctly so spaces are sent within the argument.</p>
+<pre><code># This will not work and instead just sets the title to "Tests"
 ansi::title Tests are running
 
 # This will work because everything is sent as a single argument
 ansi::title "Tests are running"
-</code></pre></div>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Development</h1><a id="user-content-development" class="anchor" aria-label="Permalink: Development" href="#development"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="bpm install       # Installs sourced and unittest
-bpm run test      # Runs the tests in test/
-bpm run build     # Rebuilds ansi from src/ansi and libansi (bpm 2.1.0 or newer)"><pre class="notranslate"><code>bpm install       # Installs sourced and unittest
+</code></pre>
+<div class="markdown-heading"><h1 class="heading-element">Development</h1><a id="user-content-development" class="anchor" aria-label="Permalink: Development" href="#development"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<pre><code>bpm install       # Installs sourced and unittest
 bpm run test      # Runs the tests in test/
 bpm run build     # Rebuilds ansi from src/ansi and libansi (bpm 2.1.0 or newer)
-</code></pre></div>
-<p dir="auto">Change <code>libansi</code> or <code>src/ansi</code>, never the built <code>ansi</code> file, then run <code>bpm run build</code> and commit both. CI checks that <code>ansi</code> is up to date with <code>bpm bundle --check</code>.</p>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">This project is licensed under the MIT license with two additional clauses: the names of the copyright holders may not be used in advertising or to promote the sale or use of the software without prior written permission, and end-user documentation of a redistribution must include the acknowledgment "This product includes software developed by contributors" (or it may appear in the software itself). See <a href="LICENSE.md">LICENSE.md</a> for the full text.</p>
-</article></div>
+</code></pre>
+<p>Change <code>libansi</code> or <code>src/ansi</code>, never the built <code>ansi</code> file, then run <code>bpm run build</code> and commit both. CI checks that <code>ansi</code> is up to date with <code>bpm bundle --check</code>.</p>
+<div class="markdown-heading"><h1 class="heading-element">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>This project is licensed under the MIT license with two additional clauses: the names of the copyright holders may not be used in advertising or to promote the sale or use of the software without prior written permission, and end-user documentation of a redistribution must include the acknowledgment "This product includes software developed by contributors" (or it may appear in the software itself). See <a href="LICENSE.md">LICENSE.md</a> for the full text.</p>

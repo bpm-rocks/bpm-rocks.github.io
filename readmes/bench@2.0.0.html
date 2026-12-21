@@ -1,22 +1,7 @@
-<!-- bpm-readme url=https://github.com/bpm-rocks/bench/archive/refs/tags/2.0.0.tar.gz status=ok -->
-<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">BPM Library: Bench</h1><a id="user-content-bpm-library-bench" class="anchor" aria-label="Permalink: BPM Library: Bench" href="#bpm-library-bench"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Find out which of your possible solutions is faster: run each one repeatedly for about five seconds and report the time per call and the calls per second. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/assign">assign</a> and <a href="https://github.com/bpm-rocks/time">time</a> libraries.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
-. bpm
-bpm::include bench
-
-bench::test::test-command() {
-    [[ -f some-file ]]
-}
-
-bench::test::test-builtin() {
-    test -f some-file
-}
-
-# Benchmark every bench::test::* function.
-bench::auto
-# bench::test::test-builtin: .000001520 sec, 657894.736842105 op/sec
-# bench::test::test-command: .000001234 sec, 810372.771474878 op/sec"><pre class="notranslate"><code>#!/usr/bin/env bash
+<!-- bpm-readme readme=https://raw.githubusercontent.com/bpm-rocks/bench/2.0.0/README.md status=ok -->
+<div class="markdown-heading"><h1 class="heading-element">BPM Library: Bench</h1><a id="user-content-bpm-library-bench" class="anchor" aria-label="Permalink: BPM Library: Bench" href="#bpm-library-bench"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Find out which of your possible solutions is faster: run each one repeatedly for about five seconds and report the time per call and the calls per second. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/assign">assign</a> and <a href="https://github.com/bpm-rocks/time">time</a> libraries.</p>
+<pre><code>#!/usr/bin/env bash
 . bpm
 bpm::include bench
 
@@ -32,64 +17,47 @@ bench::test::test-builtin() {
 bench::auto
 # bench::test::test-builtin: .000001520 sec, 657894.736842105 op/sec
 # bench::test::test-command: .000001234 sec, 810372.771474878 op/sec
-</code></pre></div>
-<p dir="auto">Use <code>bench::test RESULT COMMAND...</code> to benchmark one command and get the numbers in an array. The <code>example/</code> folder has more comparisons.</p>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Add to your <code>bpm.ini</code> file the following development dependency. It is unlikely that you will rely on this library for non-development systems.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[devDependencies]
-bench=^2.0.0"><pre class="notranslate"><code>[devDependencies]
+</code></pre>
+<p>Use <code>bench::test RESULT COMMAND...</code> to benchmark one command and get the numbers in an array. The <code>example/</code> folder has more comparisons.</p>
+<div class="markdown-heading"><h1 class="heading-element">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Add to your <code>bpm.ini</code> file the following development dependency. It is unlikely that you will rely on this library for non-development systems.</p>
+<pre><code>[devDependencies]
 bench=^2.0.0
-</code></pre></div>
-<p dir="auto">Run <code>bpm install</code> to add the library with <code>assign</code>, <code>is</code> and <code>time</code>. Finally, use it in your testing scripts.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
-. bpm
-bpm::include bench"><pre class="notranslate"><code>#!/usr/bin/env bash
+</code></pre>
+<p>Run <code>bpm install</code> to add the library with <code>assign</code>, <code>is</code> and <code>time</code>. Finally, use it in your testing scripts.</p>
+<pre><code>#!/usr/bin/env bash
 . bpm
 bpm::include bench
-</code></pre></div>
-<p dir="auto"><code>bpm::include bench</code> loads <code>is</code>, <code>assign</code> and <code>time</code> first. Scripts that use it can be built into one file with <code>bpm bundle</code>. Without bpm, source <code>libis</code>, <code>libassign</code>, <code>libtime</code> and then <code>libbench</code>.</p>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<ul dir="auto">
+</code></pre>
+<p><code>bpm::include bench</code> loads <code>is</code>, <code>assign</code> and <code>time</code> first. Scripts that use it can be built into one file with <code>bpm bundle</code>. Without bpm, source <code>libis</code>, <code>libassign</code>, <code>libtime</code> and then <code>libbench</code>.</p>
+<div class="markdown-heading"><h1 class="heading-element">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
 <li>Bash 3.2 or newer.</li>
 <li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x installs bench 1.x.</li>
-<li><a href="https://github.com/bpm-rocks/assign">assign</a> and <a href="https://github.com/bpm-rocks/time">time</a> <code>^2.0.0</code>.</li>
-<li><code>bc</code>, which is installed on most systems, for the math. <code>bench::auto</code> also uses <code>sed</code>. Loading the library runs no commands.</li>
+<li>
+<a href="https://github.com/bpm-rocks/assign">assign</a> and <a href="https://github.com/bpm-rocks/time">time</a> <code>^2.0.0</code>.</li>
+<li>
+<code>bc</code>, which is installed on most systems, for the math. <code>bench::auto</code> also uses <code>sed</code>. Loading the library runs no commands.</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>bench::auto()</code></h2><a id="user-content-benchauto" class="anchor" aria-label="Permalink: bench::auto()" href="#benchauto"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Automatically benchmark functions that start with <code>bench::test::*</code> and writes the results to stdout.</p>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content=" bench::test::echo-nothing() {
-     echo -n &quot;&quot;
- }
- bench::auto"><pre class="notranslate"><code> bench::test::echo-nothing() {
+<div class="markdown-heading"><h1 class="heading-element">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element"><code>bench::auto()</code></h2><a id="user-content-benchauto" class="anchor" aria-label="Permalink: bench::auto()" href="#benchauto"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Automatically benchmark functions that start with <code>bench::test::*</code> and writes the results to stdout.</p>
+<p>Examples</p>
+<pre><code> bench::test::echo-nothing() {
      echo -n ""
  }
  bench::auto
-</code></pre></div>
-<p dir="auto">Returns nothing, even if there are no functions to test.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>bench::test()</code></h2><a id="user-content-benchtest" class="anchor" aria-label="Permalink: bench::test()" href="#benchtest"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Benchmark shell functions or commands, running them repeatedly until an accurate measurement of their execution time is available.</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns nothing, even if there are no functions to test.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>bench::test()</code></h2><a id="user-content-benchtest" class="anchor" aria-label="Permalink: bench::test()" href="#benchtest"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Benchmark shell functions or commands, running them repeatedly until an accurate measurement of their execution time is available.</p>
+<ul>
 <li>$1   - Name of variable to get the results. This is an array with the amount of seconds (floating point) as the first value and the operations per second (another floating point number) as the second element in the array. Must be a plain variable name (letters, numbers and underscores, not starting with a number).</li>
 <li>$2-@ - The command to run. This can be a function or another shell command, followed by its arguments. The arguments are run exactly as given, like <code>"$@"</code>; they are not passed through <code>eval</code>, so aliases, pipes, redirections and other shell syntax are not interpreted. Wrap those in a function and benchmark the function.</li>
 </ul>
-<p dir="auto">The command runs in a subshell, so variables it changes are not kept between calls. The variables <code>bench_iteration_number</code> and <code>bench_iterations</code> are used by the loop, so the command must not change them. Times are measured with <code>time::stampHr</code> and calculated with <code>bc</code>, which must be installed.</p>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Determining which one is faster.
-method1() {
-    if [[ -f some-file ]]; then
-        return 1
-    fi
-    return 0
-}
-method2() {
-    [[ ! -f some-file ]]
-}
-bench::test result method1
-echo &quot;Method 1: ${result[0]} seconds, ${result[1]} op/sec&quot;
-bench::test result method2
-echo &quot;Method 2: ${result[0]} seconds, ${result[1]} op/sec&quot;"><pre class="notranslate"><code># Determining which one is faster.
+<p>The command runs in a subshell, so variables it changes are not kept between calls. The variables <code>bench_iteration_number</code> and <code>bench_iterations</code> are used by the loop, so the command must not change them. Times are measured with <code>time::stampHr</code> and calculated with <code>bc</code>, which must be installed.</p>
+<p>Examples</p>
+<pre><code># Determining which one is faster.
 method1() {
     if [[ -f some-file ]]; then
         return 1
@@ -103,14 +71,14 @@ bench::test result method1
 echo "Method 1: ${result[0]} seconds, ${result[1]} op/sec"
 bench::test result method2
 echo "Method 2: ${result[0]} seconds, ${result[1]} op/sec"
-</code></pre></div>
-<p dir="auto">Returns nothing. Even if the function returns errors, this continues to trudge on and will ignore the return code of the function being called. Returns 1 without running the command when the variable name is invalid.</p>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">The functions and their results are the same as in 1.0.2. Version 2.0.0 is packaged for bpm 2:</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns nothing. Even if the function returns errors, this continues to trudge on and will ignore the return code of the function being called. Returns 1 without running the command when the variable name is invalid.</p>
+<div class="markdown-heading"><h1 class="heading-element">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The functions and their results are the same as in 1.0.2. Version 2.0.0 is packaged for bpm 2:</p>
+<ul>
 <li>It needs bpm 2.0.0 or newer (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code>). Install bpm 2 and depend on <code>bench=^2.0.0</code>.</li>
-<li><code>libbench</code> no longer runs <code>. bpm</code>, <code>bpm::include assign</code> and <code>bpm::include time</code> when it is loaded. <code>bpm::include bench</code> loads <code>assign</code>, <code>time</code> (and <code>is</code>) from <code>bpm.ini</code>. If you source <code>libbench</code> yourself, source <code>libis</code>, <code>libassign</code> and <code>libtime</code> first.</li>
+<li>
+<code>libbench</code> no longer runs <code>. bpm</code>, <code>bpm::include assign</code> and <code>bpm::include time</code> when it is loaded. <code>bpm::include bench</code> loads <code>assign</code>, <code>time</code> (and <code>is</code>) from <code>bpm.ini</code>. If you source <code>libbench</code> yourself, source <code>libis</code>, <code>libassign</code> and <code>libtime</code> first.</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>
-</article></div>
+<div class="markdown-heading"><h1 class="heading-element">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>

@@ -1,16 +1,7 @@
-<!-- bpm-readme url=https://github.com/bpm-rocks/arg/archive/refs/tags/2.1.0.tar.gz status=ok -->
-<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">BPM Library: Arg</h1><a id="user-content-bpm-library-arg" class="anchor" aria-label="Permalink: BPM Library: Arg" href="#bpm-library-arg"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Argument and option parsing for Bash scripts and functions: get options such as <code>--name=value</code>, <code>-v</code> or <code>-abc</code> and the non-option arguments, wherever they appear. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/assign">assign</a> and <a href="https://github.com/bpm-rocks/is">is</a> libraries.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
-. bpm
-bpm::include arg
-
-# ./copy --verbose source.txt --mode=644 dest/
-arg::requireOptions --mode -- &quot;$@&quot; || exit 1
-arg::getOption mode --mode &quot;$@&quot;         # &quot;644&quot;
-arg::getOption verbose --verbose &quot;$@&quot;   # &quot;true&quot;
-arg::getArgument source 0 &quot;$@&quot;          # &quot;source.txt&quot;
-arg::getArgument destination 1 &quot;$@&quot;     # &quot;dest/&quot;"><pre class="notranslate"><code>#!/usr/bin/env bash
+<!-- bpm-readme readme=https://raw.githubusercontent.com/bpm-rocks/arg/2.1.0/README.md status=ok -->
+<div class="markdown-heading"><h1 class="heading-element">BPM Library: Arg</h1><a id="user-content-bpm-library-arg" class="anchor" aria-label="Permalink: BPM Library: Arg" href="#bpm-library-arg"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Argument and option parsing for Bash scripts and functions: get options such as <code>--name=value</code>, <code>-v</code> or <code>-abc</code> and the non-option arguments, wherever they appear. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/assign">assign</a> and <a href="https://github.com/bpm-rocks/is">is</a> libraries.</p>
+<pre><code>#!/usr/bin/env bash
 . bpm
 bpm::include arg
 
@@ -20,69 +11,51 @@ arg::getOption mode --mode "$@"         # "644"
 arg::getOption verbose --verbose "$@"   # "true"
 arg::getArgument source 0 "$@"          # "source.txt"
 arg::getArgument destination 1 "$@"     # "dest/"
-</code></pre></div>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Add to your <code>bpm.ini</code> file the following dependency.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[dependencies]
-arg=^2.0.0"><pre class="notranslate"><code>[dependencies]
+</code></pre>
+<div class="markdown-heading"><h1 class="heading-element">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Add to your <code>bpm.ini</code> file the following dependency.</p>
+<pre><code>[dependencies]
 arg=^2.0.0
-</code></pre></div>
-<p dir="auto">Run <code>bpm install</code> to add the library with <code>assign</code> and <code>is</code>. Finally, use it in your scripts.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
-. bpm
-bpm::include arg"><pre class="notranslate"><code>#!/usr/bin/env bash
+</code></pre>
+<p>Run <code>bpm install</code> to add the library with <code>assign</code> and <code>is</code>. Finally, use it in your scripts.</p>
+<pre><code>#!/usr/bin/env bash
 . bpm
 bpm::include arg
-</code></pre></div>
-<p dir="auto"><code>bpm::include arg</code> loads <code>is</code> and <code>assign</code> first. Programs that use it can be built into one file with <code>bpm bundle</code>. Without bpm, source <code>libis</code>, <code>libassign</code> and then <code>libarg</code>.</p>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<ul dir="auto">
+</code></pre>
+<p><code>bpm::include arg</code> loads <code>is</code> and <code>assign</code> first. Programs that use it can be built into one file with <code>bpm bundle</code>. Without bpm, source <code>libis</code>, <code>libassign</code> and then <code>libarg</code>.</p>
+<div class="markdown-heading"><h1 class="heading-element">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
 <li>Bash 3.2 or newer.</li>
 <li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x installs arg 1.x.</li>
-<li><a href="https://github.com/bpm-rocks/assign">assign</a> and <a href="https://github.com/bpm-rocks/is">is</a> <code>^2.0.0</code>. When <a href="https://github.com/bpm-rocks/log">log</a> is loaded, <code>arg::requireOptions</code> reports missing options with <code>log::error</code>.</li>
+<li>
+<a href="https://github.com/bpm-rocks/assign">assign</a> and <a href="https://github.com/bpm-rocks/is">is</a> <code>^2.0.0</code>. When <a href="https://github.com/bpm-rocks/log">log</a> is loaded, <code>arg::requireOptions</code> reports missing options with <code>log::error</code>.</li>
 <li>No external commands.</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Usage</h1><a id="user-content-usage" class="anchor" aria-label="Permalink: Usage" href="#usage"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Options versus Arguments</h2><a id="user-content-options-versus-arguments" class="anchor" aria-label="Permalink: Options versus Arguments" href="#options-versus-arguments"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">An option is a command-line parameter that looks like <code>--option-name</code>, <code>-v</code> or <code>--thing=value</code>. They all have a hyphen at the beginning. If there is a value, it must be immediately after an equal sign. Using <code>--option value</code> is <em>not supported</em>.</p>
-<p dir="auto">Arguments can include options, which can be confusing. To help out, <code>arg::getArgument</code> and <code>arg::getArguments</code> supply only arguments that would not be parsed as options.</p>
-<p dir="auto">It gets a bit tricky because things after a double hyphen (<code>--</code>) are all treated as arguments, not options. This is explained better with an example. Suppose we are processing this command:</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="scriptName --opt -o arg1 --opt2=value arg2 -- --arg3=value -a"><pre class="notranslate"><code>scriptName --opt -o arg1 --opt2=value arg2 -- --arg3=value -a
-</code></pre></div>
-<p dir="auto">Options: <code>--opt</code> and <code>-o</code> are given the value <code>true</code>. The last option, <code>--opt2=value</code> is parsed as <code>--opt2</code> and is given the value <code>value</code>.</p>
-<p dir="auto">Arguments: <code>arg1</code> and <code>arg2</code> are arguments that appear before the double hyphen. They are hidden among the options but don't have hyphens and are clearly arguments. <code>--</code> is ignored and signals the end of options. Because everything after <code>--</code> is an argument, then <code>--arg3=value</code> and <code>-a</code> are not treated as options and are arguments.</p>
-<p dir="auto">A few things start with a hyphen but are still arguments, or need a closer look.</p>
-<ul dir="auto">
+<div class="markdown-heading"><h1 class="heading-element">Usage</h1><a id="user-content-usage" class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element">Options versus Arguments</h2><a id="user-content-options-versus-arguments" class="anchor" aria-label="Permalink: Options versus Arguments" href="#options-versus-arguments"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>An option is a command-line parameter that looks like <code>--option-name</code>, <code>-v</code> or <code>--thing=value</code>. They all have a hyphen at the beginning. If there is a value, it must be immediately after an equal sign. Using <code>--option value</code> is <em>not supported</em>.</p>
+<p>Arguments can include options, which can be confusing. To help out, <code>arg::getArgument</code> and <code>arg::getArguments</code> supply only arguments that would not be parsed as options.</p>
+<p>It gets a bit tricky because things after a double hyphen (<code>--</code>) are all treated as arguments, not options. This is explained better with an example. Suppose we are processing this command:</p>
+<pre><code>scriptName --opt -o arg1 --opt2=value arg2 -- --arg3=value -a
+</code></pre>
+<p>Options: <code>--opt</code> and <code>-o</code> are given the value <code>true</code>. The last option, <code>--opt2=value</code> is parsed as <code>--opt2</code> and is given the value <code>value</code>.</p>
+<p>Arguments: <code>arg1</code> and <code>arg2</code> are arguments that appear before the double hyphen. They are hidden among the options but don't have hyphens and are clearly arguments. <code>--</code> is ignored and signals the end of options. Because everything after <code>--</code> is an argument, then <code>--arg3=value</code> and <code>-a</code> are not treated as options and are arguments.</p>
+<p>A few things start with a hyphen but are still arguments, or need a closer look.</p>
+<ul>
 <li>A lone hyphen (<code>-</code>), often used to mean "standard input", is an argument. <code>cat - file</code> has the arguments <code>cat</code>, <code>-</code> and <code>file</code>.</li>
 <li>A negative number is an argument: a hyphen followed only by digits with at most one decimal point, such as <code>-5</code>, <code>-12</code>, <code>-1.5</code>, <code>-.5</code> or <code>-0</code>. Other forms, such as <code>-1e5</code> or <code>-1.2.3</code>, are still options (<code>-1e5</code> is the grouped short options <code>-1</code>, <code>-e</code> and <code>-5</code>). Pass those as <code>--value=-1e5</code> or put them after <code>--</code>.</li>
 <li>A short option followed by an equal sign takes the rest as its value. <code>-x=ab</code> sets <code>-x</code> to <code>ab</code> and nothing else. In a group, the letter just before the <code>=</code> gets the value and the letters before it are <code>true</code>, so <code>-ab=c</code> sets <code>-a</code> to <code>true</code> and <code>-b</code> to <code>c</code>. <code>-x=</code> sets <code>-x</code> to an empty value, the same as <code>--x=</code>.</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Retrieving Single Options</h2><a id="user-content-retrieving-single-options" class="anchor" aria-label="Permalink: Retrieving Single Options" href="#retrieving-single-options"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Consider the times when you want a simple flag that would enable features, such as a verbose mode.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Find if `--verbose` was passed.
-arg::getOption verboseFlag --verbose &quot;$@&quot;
-
-[[ -n &quot;$verboseFlag&quot; ]] &amp;&amp; echo &quot;Verbose mode enabled&quot;"><pre class="notranslate"><code># Find if `--verbose` was passed.
+<div class="markdown-heading"><h2 class="heading-element">Retrieving Single Options</h2><a id="user-content-retrieving-single-options" class="anchor" aria-label="Permalink: Retrieving Single Options" href="#retrieving-single-options"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Consider the times when you want a simple flag that would enable features, such as a verbose mode.</p>
+<pre><code># Find if `--verbose` was passed.
 arg::getOption verboseFlag --verbose "$@"
 
 [[ -n "$verboseFlag" ]] &amp;&amp; echo "Verbose mode enabled"
-</code></pre></div>
-<p dir="auto">The value of <code>$verboseFlag</code> is set to <code>true</code>. That's the default value for all options that do not have a value explicitly set.</p>
-<p dir="auto">Checking if a flag was passed in seems easy. It's not any harder to also look for particular values.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# The --user and --role options are mandatory.
-arg::requireOptions --user --role -- &quot;$@&quot; || exit 1
-
-# Get the user and role.
-arg::getOption user --user &quot;$@&quot;
-arg::getOption role --role &quot;$@&quot;
-
-# The --verbose option is optional.
-arg::getOption verboseFlag --verbose &quot;$@&quot;
-
-echo &quot;USER:  $user&quot;
-echo &quot;ROLE:  $role&quot;
-
-[[ -n &quot;$verboseFlag&quot; ]] &amp;&amp; echo &quot;Verbose flag enabled&quot;"><pre class="notranslate"><code># The --user and --role options are mandatory.
+</code></pre>
+<p>The value of <code>$verboseFlag</code> is set to <code>true</code>. That's the default value for all options that do not have a value explicitly set.</p>
+<p>Checking if a flag was passed in seems easy. It's not any harder to also look for particular values.</p>
+<pre><code># The --user and --role options are mandatory.
 arg::requireOptions --user --role -- "$@" || exit 1
 
 # Get the user and role.
@@ -96,42 +69,18 @@ echo "USER:  $user"
 echo "ROLE:  $role"
 
 [[ -n "$verboseFlag" ]] &amp;&amp; echo "Verbose flag enabled"
-</code></pre></div>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Retrieving Single Arguments</h2><a id="user-content-retrieving-single-arguments" class="anchor" aria-label="Permalink: Retrieving Single Arguments" href="#retrieving-single-arguments"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Normally one would use <code>$1</code> to get the first argument. When you start processing options, the options could come before or after arguments, so <code>$1</code> could be anything. To make sure you get the first non-option argument you would use <code>arg::getArgument</code>.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Get the first non-option argument and save it as $source.
-# Get the second non-option argument and save it as $destination.
-arg::getArgument source 0 &quot;$@&quot;
-arg::getArgument destination 1 &quot;$@&quot;"><pre class="notranslate"><code># Get the first non-option argument and save it as $source.
+</code></pre>
+<div class="markdown-heading"><h2 class="heading-element">Retrieving Single Arguments</h2><a id="user-content-retrieving-single-arguments" class="anchor" aria-label="Permalink: Retrieving Single Arguments" href="#retrieving-single-arguments"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Normally one would use <code>$1</code> to get the first argument. When you start processing options, the options could come before or after arguments, so <code>$1</code> could be anything. To make sure you get the first non-option argument you would use <code>arg::getArgument</code>.</p>
+<pre><code># Get the first non-option argument and save it as $source.
 # Get the second non-option argument and save it as $destination.
 arg::getArgument source 0 "$@"
 arg::getArgument destination 1 "$@"
-</code></pre></div>
-<p dir="auto">Please be careful! First, notice that we are passing <code>source</code> and <code>destination</code> instead of <code>$source</code> and <code>$destination</code>. Also, the indexing on this command starts at zero. So, in the example above, you may normally say <code>$1</code> for <code>$source</code> and instead <code>arg::getArgument</code> uses index <code>0</code>.</p>
-<p dir="auto">If there are not enough arguments in <code>$@</code> then the variable is set to an empty string.</p>
-<p dir="auto">You can see how useful this is when we start mixing arguments and options. Let's make a helper function:</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="diagnose() {
-    arg::getArgument first 0 &quot;$@&quot;
-    arg::getArgument second 1 &quot;$@&quot;
-    echo &quot;${first}...${second}&quot;
-}
-
-# In comments I will show you the output of the following commands
-
-diagnose
-# ...
-
-diagnose a b
-# a...b
-
-diagnose a b --option1 --option2
-# a...b
-
-diagnose --key=value -abc &quot;complex example&quot; --left --right &quot;still works&quot;
-# complex example...still works
-
-diagnose -v -5 -
-# -5...-"><pre class="notranslate"><code>diagnose() {
+</code></pre>
+<p>Please be careful! First, notice that we are passing <code>source</code> and <code>destination</code> instead of <code>$source</code> and <code>$destination</code>. Also, the indexing on this command starts at zero. So, in the example above, you may normally say <code>$1</code> for <code>$source</code> and instead <code>arg::getArgument</code> uses index <code>0</code>.</p>
+<p>If there are not enough arguments in <code>$@</code> then the variable is set to an empty string.</p>
+<p>You can see how useful this is when we start mixing arguments and options. Let's make a helper function:</p>
+<pre><code>diagnose() {
     arg::getArgument first 0 "$@"
     arg::getArgument second 1 "$@"
     echo "${first}...${second}"
@@ -153,26 +102,11 @@ diagnose --key=value -abc "complex example" --left --right "still works"
 
 diagnose -v -5 -
 # -5...-
-</code></pre></div>
-<p dir="auto">That last example really illustrates the goal of these functions.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Passing Arguments Through</h2><a id="user-content-passing-arguments-through" class="anchor" aria-label="Permalink: Passing Arguments Through" href="#passing-arguments-through"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Imagine a function that will consume one argument and pass the rest to another function. Perhaps we get a username as the first argument and a home directory as a second.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="setupUserDir() {
-    local args oldIfs
-
-    # Get a list of all non-option arguments
-    arg::getArguments args &quot;$@&quot;
-
-    # Remove the first item from the list. The IFS notation is to
-    # ensure this works even in Bash 3, regardless of IFS settings.
-    oldIfs=$IFS
-    IFS=
-    args=(&quot;${args[@]:1}&quot;)
-    IFS=$oldIfs
-
-    # Pass the remaining arguments to another function
-    setupDir &quot;${args[@]}&quot;
-}"><pre class="notranslate"><code>setupUserDir() {
+</code></pre>
+<p>That last example really illustrates the goal of these functions.</p>
+<div class="markdown-heading"><h2 class="heading-element">Passing Arguments Through</h2><a id="user-content-passing-arguments-through" class="anchor" aria-label="Permalink: Passing Arguments Through" href="#passing-arguments-through"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Imagine a function that will consume one argument and pass the rest to another function. Perhaps we get a username as the first argument and a home directory as a second.</p>
+<pre><code>setupUserDir() {
     local args oldIfs
 
     # Get a list of all non-option arguments
@@ -188,20 +122,10 @@ diagnose -v -5 -
     # Pass the remaining arguments to another function
     setupDir "${args[@]}"
 }
-</code></pre></div>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Passing Options Through</h2><a id="user-content-passing-options-through" class="anchor" aria-label="Permalink: Passing Options Through" href="#passing-options-through"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Let's say you have a function called <code>setupService</code> and it wants to support all of the options that <code>makeTargetFile</code> supports.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="setupService() {
-    local options
-
-    arg::getOptions options &quot;$@&quot;
-
-    # $options is now set to a list of all options that were passed
-    # in to this function. This next bit of trickery will pass all options
-    # at the end of the command. It also will not create an empty value
-    # when there were no options.
-    makeTargetFile source-file.txt /dest/folder/ ${options[@]+&quot;${options[@]}&quot;}
-}"><pre class="notranslate"><code>setupService() {
+</code></pre>
+<div class="markdown-heading"><h2 class="heading-element">Passing Options Through</h2><a id="user-content-passing-options-through" class="anchor" aria-label="Permalink: Passing Options Through" href="#passing-options-through"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Let's say you have a function called <code>setupService</code> and it wants to support all of the options that <code>makeTargetFile</code> supports.</p>
+<pre><code>setupService() {
     local options
 
     arg::getOptions options "$@"
@@ -212,37 +136,9 @@ diagnose -v -5 -
     # when there were no options.
     makeTargetFile source-file.txt /dest/folder/ ${options[@]+"${options[@]}"}
 }
-</code></pre></div>
-<p dir="auto">To make it more complex, we alter <code>setupService</code> to accept a <code>--reload</code> parameter but we don't want to pass <code>--reload</code> to <code>makeTargetFile</code>. This also uses the <code>array::filter</code> function from the array library.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="bpm::include array
-
-setupServiceOptionsFilter() {
-    case &quot;$1&quot; in
-        --reload|--reload=*)
-            # Return failure to remove the item from the array. Match
-            # against both --reload and --reload=* because the option
-            # could be specified in either way by the user.
-            return 1
-            ;;
-    esac
-
-    # Keep this element in the array.
-    return 0
-}
-
-setupService() {
-    local options
-
-    arg::getOptions options &quot;$@&quot;
-
-    # $options could have `--reload`
-    # This is how we remove items from the array
-
-    array::filter options setupServiceOptionsFilter ${options[@]+&quot;${options[@]}&quot;}
-
-    # $options now will not have `--reload`
-    makeTargetFile source-file.txt /dest/folder/ ${options[@]+&quot;${options[@]}&quot;}
-}"><pre class="notranslate"><code>bpm::include array
+</code></pre>
+<p>To make it more complex, we alter <code>setupService</code> to accept a <code>--reload</code> parameter but we don't want to pass <code>--reload</code> to <code>makeTargetFile</code>. This also uses the <code>array::filter</code> function from the array library.</p>
+<pre><code>bpm::include array
 
 setupServiceOptionsFilter() {
     case "$1" in
@@ -271,67 +167,44 @@ setupService() {
     # $options now will not have `--reload`
     makeTargetFile source-file.txt /dest/folder/ ${options[@]+"${options[@]}"}
 }
-</code></pre></div>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>arg::getArgument()</code></h2><a id="user-content-arggetargument" class="anchor" aria-label="Permalink: arg::getArgument()" href="#arggetargument"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Retrieves a single argument from the list of arguments.  It's similar to <code>arg::getOption</code>, except it only returns non-options that were passed to a function.</p>
-<ul dir="auto">
+</code></pre>
+<div class="markdown-heading"><h1 class="heading-element">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element"><code>arg::getArgument()</code></h2><a id="user-content-arggetargument" class="anchor" aria-label="Permalink: arg::getArgument()" href="#arggetargument"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Retrieves a single argument from the list of arguments.  It's similar to <code>arg::getOption</code>, except it only returns non-options that were passed to a function.</p>
+<ul>
 <li>$1    - Name of the variable that should get the result.</li>
 <li>$2    - Index of the non-option argument, starting with 0.  Negative numbers count back from the end.</li>
-<li>
-<math-renderer class="js-inline-math" style="display: inline-block" data-run-id="729160cad2e5d43f39384664ffa101d0">$3-$</math-renderer>@ - Command line arguments to parse.  Typically you use <code>"$@"</code> here.</li>
+<li>$3-$@ - Command line arguments to parse.  Typically you use <code>"$@"</code> here.</li>
 </ul>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Get the first non-option and place it into $name
-# If the argument does not exist, sets $name to &quot;&quot;
-arg::getArgument name 0 &quot;$@&quot;"><pre class="notranslate"><code># Get the first non-option and place it into $name
+<p>Examples</p>
+<pre><code># Get the first non-option and place it into $name
 # If the argument does not exist, sets $name to ""
 arg::getArgument name 0 "$@"
-</code></pre></div>
-<p dir="auto">Returns 1 if the variable name or the index is invalid. Returns errors if any other functions generate them.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>arg::getArguments()</code></h2><a id="user-content-arggetarguments" class="anchor" aria-label="Permalink: arg::getArguments()" href="#arggetarguments"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Grab all non-option arguments and return them as an array.</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns 1 if the variable name or the index is invalid. Returns errors if any other functions generate them.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>arg::getArguments()</code></h2><a id="user-content-arggetarguments" class="anchor" aria-label="Permalink: arg::getArguments()" href="#arggetarguments"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Grab all non-option arguments and return them as an array.</p>
+<ul>
 <li>$1    - Name of variable that should receive the result.</li>
-<li>
-<math-renderer class="js-inline-math" style="display: inline-block" data-run-id="729160cad2e5d43f39384664ffa101d0">$2-$</math-renderer>@ - Command line arguments to parse.  Typically this is <code>"$@"</code>.</li>
+<li>$2-$@ - Command line arguments to parse.  Typically this is <code>"$@"</code>.</li>
 </ul>
-<p dir="auto">A lone <code>-</code> and negative numbers such as <code>-5</code> or <code>-1.5</code> are arguments, not options. Everything after the first <code>--</code> is an argument.</p>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Any non-option arguments are placed into $arguments.
-# If there were none, $arguments is set to an empty list.
-arg::getArguments arguments &quot;$@&quot;"><pre class="notranslate"><code># Any non-option arguments are placed into $arguments.
+<p>A lone <code>-</code> and negative numbers such as <code>-5</code> or <code>-1.5</code> are arguments, not options. Everything after the first <code>--</code> is an argument.</p>
+<p>Examples</p>
+<pre><code># Any non-option arguments are placed into $arguments.
 # If there were none, $arguments is set to an empty list.
 arg::getArguments arguments "$@"
-</code></pre></div>
-<p dir="auto">Returns 1 if the variable name is invalid.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>arg::getOption()</code></h2><a id="user-content-arggetoption" class="anchor" aria-label="Permalink: arg::getOption()" href="#arggetoption"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Retrieve a named option from the list of arguments.</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns 1 if the variable name is invalid.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>arg::getOption()</code></h2><a id="user-content-arggetoption" class="anchor" aria-label="Permalink: arg::getOption()" href="#arggetoption"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Retrieve a named option from the list of arguments.</p>
+<ul>
 <li>$1    - Name of variable where the value will be stored.</li>
 <li>$2    - Option's name.  May have leading hyphens (eg. <code>--option-name</code> and <code>option-name</code> are both valid).</li>
-<li>
-<math-renderer class="js-inline-math" style="display: inline-block" data-run-id="729160cad2e5d43f39384664ffa101d0">$3-$</math-renderer>@ - Arguments to parse.  Typically this is <code>"$@"</code>.</li>
+<li>$3-$@ - Arguments to parse.  Typically this is <code>"$@"</code>.</li>
 </ul>
-<p dir="auto">This splits up single-hyphen options. Thus, if <code>-abc</code> goes in, it is treated as <code>-a</code> and <code>-b</code> and <code>-c</code> individually. A short option followed by <code>=</code> takes the rest as its value: <code>-x=ab</code> sets <code>-x</code> to <code>ab</code>, and <code>-ab=c</code> sets <code>-a</code> to <code>true</code> and <code>-b</code> to <code>c</code>. A lone <code>-</code> and negative numbers such as <code>-5</code> are arguments, so they never match an option.</p>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# If --verbose=XYZ is passed, $verboseOption will be set to &quot;XYZ&quot;.
-# If --verbose= is passed (empty value), $verboseOption is set to &quot;&quot;.
-# If --verbose is passed without a value, $verboseOption is set to &quot;true&quot;.
-# If --verbose is not passed at all, $verboseOption is set to &quot;&quot;.
-arg::getOption verboseOption verbose &quot;$@&quot;
-
-# Split single-hyphen options:
-# Assuming that -abc is passed in ...
-arg::getOption letterC c &quot;$@&quot;
-arg::getOption letterD d &quot;$@&quot;
-echo &quot;$letterC&quot; # Echos &quot;true&quot;
-echo &quot;$letterD&quot; # Echos nothing
-
-# Short option with a value:
-# Assuming that -n=5 is passed in ...
-arg::getOption count n &quot;$@&quot;
-echo &quot;$count&quot; # Echos &quot;5&quot;"><pre class="notranslate"><code># If --verbose=XYZ is passed, $verboseOption will be set to "XYZ".
+<p>This splits up single-hyphen options. Thus, if <code>-abc</code> goes in, it is treated as <code>-a</code> and <code>-b</code> and <code>-c</code> individually. A short option followed by <code>=</code> takes the rest as its value: <code>-x=ab</code> sets <code>-x</code> to <code>ab</code>, and <code>-ab=c</code> sets <code>-a</code> to <code>true</code> and <code>-b</code> to <code>c</code>. A lone <code>-</code> and negative numbers such as <code>-5</code> are arguments, so they never match an option.</p>
+<p>Examples</p>
+<pre><code># If --verbose=XYZ is passed, $verboseOption will be set to "XYZ".
 # If --verbose= is passed (empty value), $verboseOption is set to "".
 # If --verbose is passed without a value, $verboseOption is set to "true".
 # If --verbose is not passed at all, $verboseOption is set to "".
@@ -348,46 +221,30 @@ echo "$letterD" # Echos nothing
 # Assuming that -n=5 is passed in ...
 arg::getOption count n "$@"
 echo "$count" # Echos "5"
-</code></pre></div>
-<p dir="auto">Returns 1 if the variable name is invalid.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>arg::getOptions()</code></h2><a id="user-content-arggetoptions" class="anchor" aria-label="Permalink: arg::getOptions()" href="#arggetoptions"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Get all options from a list of arguments and return a list without any processing.</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns 1 if the variable name is invalid.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>arg::getOptions()</code></h2><a id="user-content-arggetoptions" class="anchor" aria-label="Permalink: arg::getOptions()" href="#arggetoptions"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Get all options from a list of arguments and return a list without any processing.</p>
+<ul>
 <li>$1    - Name of variable where the array will be stored.</li>
-<li>
-<math-renderer class="js-inline-math" style="display: inline-block" data-run-id="729160cad2e5d43f39384664ffa101d0">$2-$</math-renderer>@ - Arguments that are to be parsed.  Typically this is <code>"$@"</code>.</li>
+<li>$2-$@ - Arguments that are to be parsed.  Typically this is <code>"$@"</code>.</li>
 </ul>
-<p dir="auto">This does not split up single-hyphen options. That's because the purpose of this function is to simply extract all options from a list of arguments that were passed to a function. A lone <code>-</code>, negative numbers such as <code>-5</code> and everything after <code>--</code> are arguments, so they are not included.</p>
-<p dir="auto">Examples:</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="arg::getOptions opts &quot;$@&quot;
-# $opts is now a list of all options that were passed to the script.
-# $opts is unprocessed, so &quot;-abc&quot; would still be kept as &quot;-abc&quot; instead
-# of converting to &quot;-a&quot;, &quot;-b&quot;, and &quot;-c&quot;."><pre class="notranslate"><code>arg::getOptions opts "$@"
+<p>This does not split up single-hyphen options. That's because the purpose of this function is to simply extract all options from a list of arguments that were passed to a function. A lone <code>-</code>, negative numbers such as <code>-5</code> and everything after <code>--</code> are arguments, so they are not included.</p>
+<p>Examples:</p>
+<pre><code>arg::getOptions opts "$@"
 # $opts is now a list of all options that were passed to the script.
 # $opts is unprocessed, so "-abc" would still be kept as "-abc" instead
 # of converting to "-a", "-b", and "-c".
-</code></pre></div>
-<p dir="auto">Returns 1 if the variable name is invalid.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>arg::requireArguments()</code></h2><a id="user-content-argrequirearguments" class="anchor" aria-label="Permalink: arg::requireArguments()" href="#argrequirearguments"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Confirm that there's a specific number of arguments and that those arguments are not empty. Options are not counted; a lone <code>-</code> and negative numbers are arguments, so they are.</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns 1 if the variable name is invalid.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>arg::requireArguments()</code></h2><a id="user-content-argrequirearguments" class="anchor" aria-label="Permalink: arg::requireArguments()" href="#argrequirearguments"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Confirm that there's a specific number of arguments and that those arguments are not empty. Options are not counted; a lone <code>-</code> and negative numbers are arguments, so they are.</p>
+<ul>
 <li>$1    - Number of elements that are required.</li>
-<li>
-<math-renderer class="js-inline-math" style="display: inline-block" data-run-id="729160cad2e5d43f39384664ffa101d0">$2-$</math-renderer>@ - Command line arguments to parse.  Typically this is <code>"$@"</code>.</li>
+<li>$2-$@ - Command line arguments to parse.  Typically this is <code>"$@"</code>.</li>
 </ul>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Ensure the $@ has 4 non-empty arguments.
-arg::requireArguments 4 &quot;$@&quot;
-
-# This would fail the test and return 1 because the second argument is
-# empty.
-array=(first &quot;&quot; third)
-arg::requireArguments 3 &quot;${array[@]}&quot;
-
-# This one requires exactly two arguments, which is correct. The options
-# are ignored.
-array=(--option1=value --option2 argument1 --option2=again argument2)
-arg::requireArguments 2 &quot;${array[@]}&quot;"><pre class="notranslate"><code># Ensure the $@ has 4 non-empty arguments.
+<p>Examples</p>
+<pre><code># Ensure the $@ has 4 non-empty arguments.
 arg::requireArguments 4 "$@"
 
 # This would fail the test and return 1 because the second argument is
@@ -399,33 +256,17 @@ arg::requireArguments 3 "${array[@]}"
 # are ignored.
 array=(--option1=value --option2 argument1 --option2=again argument2)
 arg::requireArguments 2 "${array[@]}"
-</code></pre></div>
-<p dir="auto">Returns true (0) if arguments are present and have non-empty values, 1 if not. If incorrect arguments are passed, this returns 2.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>arg::requireOptions()</code></h2><a id="user-content-argrequireoptions" class="anchor" aria-label="Permalink: arg::requireOptions()" href="#argrequireoptions"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Guarantee that some options are passed to a script.  This is typically used within a role or a formula's <code>run</code> or <code>depends</code> script.  The error reporter can be overridden so the library function can be used in external scripts as well.  If any options are missing, this function returns an error status code and calls <code>arg::requireOptionsFailure</code> once for each missing argument.</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns true (0) if arguments are present and have non-empty values, 1 if not. If incorrect arguments are passed, this returns 2.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>arg::requireOptions()</code></h2><a id="user-content-argrequireoptions" class="anchor" aria-label="Permalink: arg::requireOptions()" href="#argrequireoptions"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Guarantee that some options are passed to a script.  This is typically used within a role or a formula's <code>run</code> or <code>depends</code> script.  The error reporter can be overridden so the library function can be used in external scripts as well.  If any options are missing, this function returns an error status code and calls <code>arg::requireOptionsFailure</code> once for each missing argument.</p>
+<ul>
 <li>$1-$x - Required option names. Leading hyphens may be omitted.</li>
 <li>--    - A double hyphen separates the required options from the argument list.</li>
-<li>
-<math-renderer class="js-inline-math" style="display: inline-block" data-run-id="729160cad2e5d43f39384664ffa101d0">$y-$</math-renderer>@ - The list of arguments.  Typically this is <code>"$@"</code>.</li>
+<li>$y-$@ - The list of arguments.  Typically this is <code>"$@"</code>.</li>
 </ul>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Test to make sure this function or file received both
-# &quot;access-key&quot; and &quot;secret-key&quot;
-arg::requireOptions --access-key --secret-key -- &quot;$@&quot;
-
-# Same as above - you may include or exclude the leading hyphens before
-# the required options. You still need to use &quot;--&quot; to separate the two
-# lists.
-arg::requireOptions access-key secret-key -- &quot;$@&quot;
-
-# Use your own reporter and make sure that both --mom and --dad are set.
-# This would get called once for each option that is missing.
-missingOption() {
-    echo &quot;Hey, you need to specify --$1 as an argument&quot;
-}
-ARG_REQUIRE_OPTIONS_FAILURE=missingOption \
-    arg::requireOptions --mom --dad -- &quot;$@&quot;"><pre class="notranslate"><code># Test to make sure this function or file received both
+<p>Examples</p>
+<pre><code># Test to make sure this function or file received both
 # "access-key" and "secret-key"
 arg::requireOptions --access-key --secret-key -- "$@"
 
@@ -441,38 +282,34 @@ missingOption() {
 }
 ARG_REQUIRE_OPTIONS_FAILURE=missingOption \
     arg::requireOptions --mom --dad -- "$@"
-</code></pre></div>
-<p dir="auto">Returns zero if options exist, one if they do not.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>arg::requireOptionsFailure()</code></h2><a id="user-content-argrequireoptionsfailure" class="anchor" aria-label="Permalink: arg::requireOptionsFailure()" href="#argrequireoptionsfailure"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Default failure reporter for <code>arg::requireOptions</code>. Override this function with one of your own or set <code>$ARG_REQUIRE_OPTIONS_FAILURE</code> to call another function.</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns zero if options exist, one if they do not.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>arg::requireOptionsFailure()</code></h2><a id="user-content-argrequireoptionsfailure" class="anchor" aria-label="Permalink: arg::requireOptionsFailure()" href="#argrequireoptionsfailure"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Default failure reporter for <code>arg::requireOptions</code>. Override this function with one of your own or set <code>$ARG_REQUIRE_OPTIONS_FAILURE</code> to call another function.</p>
+<ul>
 <li>$1                           - Option that was not specified.</li>
 <li>$ARG_REQUIRE_OPTIONS_FAILURE - Alternate function or command to call with the same arguments as was passed to this function.</li>
 </ul>
-<p dir="auto">Returns nothing.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>arg::safeName()</code></h2><a id="user-content-argsafename" class="anchor" aria-label="Permalink: arg::safeName()" href="#argsafename"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Change a string so it is a valid variable name in Bash.</p>
-<ul dir="auto">
+<p>Returns nothing.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>arg::safeName()</code></h2><a id="user-content-argsafename" class="anchor" aria-label="Permalink: arg::safeName()" href="#argsafename"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Change a string so it is a valid variable name in Bash.</p>
+<ul>
 <li>$1 - Name of the variable that should receive the altered string.</li>
 <li>$2 - The string we are making safe.</li>
 </ul>
-<p dir="auto">You can't use variables like <code>$ABC-DEF</code> because the hyphen is invalid for a variable's name. This function will turn the hyphen and other invalid characters into an underscore. This is a one-way transform because it maps all invalid characters to an underscore and there's no way to determine what the original character was.</p>
-<p dir="auto">Bash variable names can have a leading character of <code>[A-Za-z_]</code>, while subsequent characters can be <code>[A-Za-z0-9_]</code>. An invalid leading character, such as a digit, is replaced with an underscore.</p>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="arg::safeName fixed &quot;ABC-DEF&quot;
-# $fixed is &quot;ABC_DEF&quot;
-
-arg::safeName fixed &quot;--name=x&quot;
-# $fixed is &quot;__name_x&quot;"><pre class="notranslate"><code>arg::safeName fixed "ABC-DEF"
+<p>You can't use variables like <code>$ABC-DEF</code> because the hyphen is invalid for a variable's name. This function will turn the hyphen and other invalid characters into an underscore. This is a one-way transform because it maps all invalid characters to an underscore and there's no way to determine what the original character was.</p>
+<p>Bash variable names can have a leading character of <code>[A-Za-z_]</code>, while subsequent characters can be <code>[A-Za-z0-9_]</code>. An invalid leading character, such as a digit, is replaced with an underscore.</p>
+<p>Examples</p>
+<pre><code>arg::safeName fixed "ABC-DEF"
 # $fixed is "ABC_DEF"
 
 arg::safeName fixed "--name=x"
 # $fixed is "__name_x"
-</code></pre></div>
-<p dir="auto">Returns 1 if the variable name is invalid.</p>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Changes in 2.1.0</h1><a id="user-content-changes-in-210" class="anchor" aria-label="Permalink: Changes in 2.1.0" href="#changes-in-210"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">These are behaviour fixes. Scripts that use these inputs now see different results:</p>
-<markdown-accessiblity-table><table>
+</code></pre>
+<p>Returns 1 if the variable name is invalid.</p>
+<div class="markdown-heading"><h1 class="heading-element">Changes in 2.1.0</h1><a id="user-content-changes-in-210" class="anchor" aria-label="Permalink: Changes in 2.1.0" href="#changes-in-210"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>These are behaviour fixes. Scripts that use these inputs now see different results:</p>
+<table>
 <thead>
 <tr>
 <th>Input</th>
@@ -487,34 +324,44 @@ arg::safeName fixed "--name=x"
 <td>An argument (<code>arg::getArgument</code>, <code>arg::getArguments</code>, counted by <code>arg::requireArguments</code>)</td>
 </tr>
 <tr>
-<td><code>-5</code>, <code>-12</code>, <code>-1.5</code>, <code>-.5</code></td>
+<td>
+<code>-5</code>, <code>-12</code>, <code>-1.5</code>, <code>-.5</code>
+</td>
 <td>An option that can't be matched; not an argument</td>
 <td>An argument</td>
 </tr>
 <tr>
 <td><code>-x=ab</code></td>
-<td><code>-x</code>, <code>-a</code> and <code>-b</code> are <code>true</code></td>
-<td><code>-x</code> is <code>ab</code>; nothing else is set</td>
+<td>
+<code>-x</code>, <code>-a</code> and <code>-b</code> are <code>true</code>
+</td>
+<td>
+<code>-x</code> is <code>ab</code>; nothing else is set</td>
 </tr>
 <tr>
 <td><code>-ab=c</code></td>
-<td><code>-a</code>, <code>-b</code> and <code>-c</code> are <code>true</code></td>
-<td><code>-a</code> is <code>true</code>, <code>-b</code> is <code>c</code></td>
+<td>
+<code>-a</code>, <code>-b</code> and <code>-c</code> are <code>true</code>
+</td>
+<td>
+<code>-a</code> is <code>true</code>, <code>-b</code> is <code>c</code>
+</td>
 </tr>
 <tr>
 <td><code>arg::safeName n "--name=x"</code></td>
-<td><code>__name=x</code> (<code>=</code> is not valid in a variable name)</td>
+<td>
+<code>__name=x</code> (<code>=</code> is not valid in a variable name)</td>
 <td><code>__name_x</code></td>
 </tr>
 </tbody>
-</table></markdown-accessiblity-table>
-<p dir="auto"><code>arg::getOptions</code> no longer lists <code>-</code> and negative numbers. An option name containing <code>=</code> given to <code>arg::getOption</code> or <code>arg::requireOptions</code> is now made safe like other characters (<code>a=b</code> matches <code>--a-b</code>); before, it never matched. <code>arg::requireArguments -1 ...</code> returns 2 (invalid count) because <code>-1</code> is now the count instead of being skipped. <code>--</code> handling, <code>--name=value</code>, grouped short options without <code>=</code> (<code>-abc</code>) and other inputs are unchanged. <code>--option value</code> is still not supported.</p>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">The functions and their results are the same as in 1.0.1. Version 2.0.0 is packaged for bpm 2:</p>
-<ul dir="auto">
+</table>
+<p><code>arg::getOptions</code> no longer lists <code>-</code> and negative numbers. An option name containing <code>=</code> given to <code>arg::getOption</code> or <code>arg::requireOptions</code> is now made safe like other characters (<code>a=b</code> matches <code>--a-b</code>); before, it never matched. <code>arg::requireArguments -1 ...</code> returns 2 (invalid count) because <code>-1</code> is now the count instead of being skipped. <code>--</code> handling, <code>--name=value</code>, grouped short options without <code>=</code> (<code>-abc</code>) and other inputs are unchanged. <code>--option value</code> is still not supported.</p>
+<div class="markdown-heading"><h1 class="heading-element">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The functions and their results are the same as in 1.0.1. Version 2.0.0 is packaged for bpm 2:</p>
+<ul>
 <li>It needs bpm 2.0.0 or newer (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code>). Install bpm 2 and depend on <code>arg=^2.0.0</code>.</li>
-<li><code>libarg</code> no longer runs <code>bpm::include assign</code> and <code>bpm::include is</code> when it is loaded. In 1.x it did this without loading bpm, so sourcing <code>libarg</code> on its own failed. Now <code>bpm::include arg</code> loads <code>assign</code> and <code>is</code> from <code>bpm.ini</code>; if you source <code>libarg</code> yourself, source <code>libis</code> and <code>libassign</code> first.</li>
+<li>
+<code>libarg</code> no longer runs <code>bpm::include assign</code> and <code>bpm::include is</code> when it is loaded. In 1.x it did this without loading bpm, so sourcing <code>libarg</code> on its own failed. Now <code>bpm::include arg</code> loads <code>assign</code> and <code>is</code> from <code>bpm.ini</code>; if you source <code>libarg</code> yourself, source <code>libis</code> and <code>libassign</code> first.</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>
-</article></div>
+<div class="markdown-heading"><h1 class="heading-element">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>

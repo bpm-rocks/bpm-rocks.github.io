@@ -1,18 +1,7 @@
-<!-- bpm-readme url=https://github.com/bpm-rocks/assign/archive/refs/tags/2.0.0.tar.gz status=ok -->
-<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">BPM Library: Assign</h1><a id="user-content-bpm-library-assign" class="anchor" aria-label="Permalink: BPM Library: Assign" href="#bpm-library-assign"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Return strings and arrays from Bash functions by setting a variable named by the caller, based on the <a href="https://fvue.nl/wiki/Bash:_Passing_variables_by_reference" rel="nofollow"><code>upvar</code></a> technique. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/is">is</a> library.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
-. bpm
-bpm::include assign
-
-getList() {
-    local list=(one &quot;two words&quot; three)
-    local &quot;${1-}&quot; &amp;&amp; assign::array &quot;$1&quot; &quot;${list[@]}&quot;
-}
-
-getList result
-echo &quot;${#result[@]}&quot;  # 3
-echo &quot;${result[1]}&quot;   # two words"><pre class="notranslate"><code>#!/usr/bin/env bash
+<!-- bpm-readme readme=https://raw.githubusercontent.com/bpm-rocks/assign/2.0.0/README.md status=ok -->
+<div class="markdown-heading"><h1 class="heading-element">BPM Library: Assign</h1><a id="user-content-bpm-library-assign" class="anchor" aria-label="Permalink: BPM Library: Assign" href="#bpm-library-assign"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Return strings and arrays from Bash functions by setting a variable named by the caller, based on the <a href="https://fvue.nl/wiki/Bash:_Passing_variables_by_reference" rel="nofollow"><code>upvar</code></a> technique. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/is">is</a> library.</p>
+<pre><code>#!/usr/bin/env bash
 . bpm
 bpm::include assign
 
@@ -24,82 +13,58 @@ getList() {
 getList result
 echo "${#result[@]}"  # 3
 echo "${result[1]}"   # two words
-</code></pre></div>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Add to your <code>bpm.ini</code> file the following dependency.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[dependencies]
-assign=^2.0.0"><pre class="notranslate"><code>[dependencies]
+</code></pre>
+<div class="markdown-heading"><h1 class="heading-element">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Add to your <code>bpm.ini</code> file the following dependency.</p>
+<pre><code>[dependencies]
 assign=^2.0.0
-</code></pre></div>
-<p dir="auto">Run <code>bpm install</code> to add the library and <code>is</code>. Finally, use it in your scripts.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
-. bpm
-bpm::include assign"><pre class="notranslate"><code>#!/usr/bin/env bash
+</code></pre>
+<p>Run <code>bpm install</code> to add the library and <code>is</code>. Finally, use it in your scripts.</p>
+<pre><code>#!/usr/bin/env bash
 . bpm
 bpm::include assign
-</code></pre></div>
-<p dir="auto"><code>bpm::include assign</code> loads <code>is</code> first. Programs that use it can be built into one file with <code>bpm bundle</code>. Without bpm, source <code>libis</code> and then <code>libassign</code>.</p>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<ul dir="auto">
+</code></pre>
+<p><code>bpm::include assign</code> loads <code>is</code> first. Programs that use it can be built into one file with <code>bpm bundle</code>. Without bpm, source <code>libis</code> and then <code>libassign</code>.</p>
+<div class="markdown-heading"><h1 class="heading-element">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
 <li>Bash 3.2 or newer.</li>
 <li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x installs assign 1.x.</li>
-<li><a href="https://github.com/bpm-rocks/is">is</a> <code>^2.0.0</code>.</li>
-<li><code>assign::pipe</code> runs <code>cat</code>.</li>
+<li>
+<a href="https://github.com/bpm-rocks/is">is</a> <code>^2.0.0</code>.</li>
+<li>
+<code>assign::pipe</code> runs <code>cat</code>.</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Variable names</h1><a id="user-content-variable-names" class="anchor" aria-label="Permalink: Variable names" href="#variable-names"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Every function that takes a variable name only accepts plain variable names: a letter or underscore followed by letters, digits and underscores (<code>[a-zA-Z_][a-zA-Z0-9_]*</code>). Anything else returns false (1) without running or assigning anything. Use <code>assign::isName</code> to check a name yourself.</p>
-<p dir="auto">Array elements such as <code>arr[1]</code> are not accepted, by any function and by either argument of <code>assign::byRef</code>: Bash evaluates array subscripts, so a name like <code>z[$(cmd)]</code> would run <code>cmd</code>. To put a value into an array element, use two steps:</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="assign::value tmp &quot;hello&quot;
-arr[1]=$tmp"><pre class="notranslate"><code>assign::value tmp "hello"
+<div class="markdown-heading"><h1 class="heading-element">Variable names</h1><a id="user-content-variable-names" class="anchor" aria-label="Permalink: Variable names" href="#variable-names"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Every function that takes a variable name only accepts plain variable names: a letter or underscore followed by letters, digits and underscores (<code>[a-zA-Z_][a-zA-Z0-9_]*</code>). Anything else returns false (1) without running or assigning anything. Use <code>assign::isName</code> to check a name yourself.</p>
+<p>Array elements such as <code>arr[1]</code> are not accepted, by any function and by either argument of <code>assign::byRef</code>: Bash evaluates array subscripts, so a name like <code>z[$(cmd)]</code> would run <code>cmd</code>. To put a value into an array element, use two steps:</p>
+<pre><code>assign::value tmp "hello"
 arr[1]=$tmp
-</code></pre></div>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>assign::array()</code></h2><a id="user-content-assignarray" class="anchor" aria-label="Permalink: assign::array()" href="#assignarray"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Send an array as a variable up to caller of a function. It is best used with some odd syntax as shown in the example, which preserves empty arrays.</p>
-<ul dir="auto">
+</code></pre>
+<div class="markdown-heading"><h1 class="heading-element">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element"><code>assign::array()</code></h2><a id="user-content-assignarray" class="anchor" aria-label="Permalink: assign::array()" href="#assignarray"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Send an array as a variable up to caller of a function. It is best used with some odd syntax as shown in the example, which preserves empty arrays.</p>
+<ul>
 <li>$1   - Variable name. Must be a plain variable name (see <code>assign::isName</code>).</li>
 <li>$2-@ - Array elements</li>
 </ul>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="callFunc () {
-    local myArray=(one two three)
-    local &quot;${1-}&quot; &amp;&amp; assign::array &quot;$1&quot; ${myArray[@]+&quot;${myArray[@]}&quot;}
-}
-callFunc dest
-echo &quot;${dest[@]}&quot; # writes &quot;one two three&quot;"><pre class="notranslate"><code>callFunc () {
+<p>Examples</p>
+<pre><code>callFunc () {
     local myArray=(one two three)
     local "${1-}" &amp;&amp; assign::array "$1" ${myArray[@]+"${myArray[@]}"}
 }
 callFunc dest
 echo "${dest[@]}" # writes "one two three"
-</code></pre></div>
-<p dir="auto">Returns nothing. Returns false (1) without assigning anything when the variable name is not a plain variable name.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>assign::byRef()</code></h2><a id="user-content-assignbyref" class="anchor" aria-label="Permalink: assign::byRef()" href="#assignbyref"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Assigns a value by reference.</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns nothing. Returns false (1) without assigning anything when the variable name is not a plain variable name.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>assign::byRef()</code></h2><a id="user-content-assignbyref" class="anchor" aria-label="Permalink: assign::byRef()" href="#assignbyref"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Assigns a value by reference.</p>
+<ul>
 <li>$1 - Destination variable name.</li>
 <li>$2 - Source variable name.</li>
 </ul>
-<p dir="auto">Copies an array or scalar to the destination. This can be much simpler than assigning arrays. See the example for further information.</p>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Copy a value
-a=&quot;a string&quot;
-assign::byRef b a
-echo &quot;$b&quot;  # &quot;a string&quot;
-
-# Copy an array with an unknown number of elements (even zero)
-# Replace &quot;...&quot; with zero or more elements.
-theArray=( ... )
-assign::byRef theArrayCopy theArray
-set | grep ^theArray
-# This shows the array was copied
-
-# Copies an unset value as well.
-unset unsetValue
-unsetValueCopy=something
-assign::byRef unsetValueCopy unsetValue
-set | grep ^unsetValue
-# Neither shows up."><pre class="notranslate"><code># Copy a value
+<p>Copies an array or scalar to the destination. This can be much simpler than assigning arrays. See the example for further information.</p>
+<p>Examples</p>
+<pre><code># Copy a value
 a="a string"
 assign::byRef b a
 echo "$b"  # "a string"
@@ -117,30 +82,16 @@ unsetValueCopy=something
 assign::byRef unsetValueCopy unsetValue
 set | grep ^unsetValue
 # Neither shows up.
-</code></pre></div>
-<p dir="auto">Both names must be plain variable names (see <code>assign::isName</code>). To copy an array element, copy its value instead, such as <code>assign::value dest "${theArray[1]}"</code>. Arrays are copied as a list of values, so indexes of sparse arrays and keys of associative arrays are not kept.</p>
-<p dir="auto">Returns nothing. Returns false (1) without changing the destination when either name is not a plain variable name.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>assign::pipe()</code></h2><a id="user-content-assignpipe" class="anchor" aria-label="Permalink: assign::pipe()" href="#assignpipe"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Assign stdin to a value, preserving all newlines and everything that is piped in.</p>
-<ul dir="auto">
+</code></pre>
+<p>Both names must be plain variable names (see <code>assign::isName</code>). To copy an array element, copy its value instead, such as <code>assign::value dest "${theArray[1]}"</code>. Arrays are copied as a list of values, so indexes of sparse arrays and keys of associative arrays are not kept.</p>
+<p>Returns nothing. Returns false (1) without changing the destination when either name is not a plain variable name.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>assign::pipe()</code></h2><a id="user-content-assignpipe" class="anchor" aria-label="Permalink: assign::pipe()" href="#assignpipe"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Assign stdin to a value, preserving all newlines and everything that is piped in.</p>
+<ul>
 <li>$1 - Variable name. Must be a plain variable name (see <code>assign::isName</code>).</li>
 </ul>
-<p dir="auto">Examples:</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# This assigns *all* output to the variable
-assign::pipe output &lt; &lt;(ls)
-
-# This does not; it trims the trailing newline.
-output=$(ls)
-
-# Do not use it this way because the later functions are spawned in
-# subshells, thus can not really change the value how you want.
-echo &quot;DOES NOT WORK THIS WAY&quot; | assign::pipe badExample
-
-# Works with heredocs!
-assign::pipe helpMessage &lt;&lt;'EOF'
-This is my help message.
-It can have &quot;quotes&quot;, 'apostrophes' and `backticks`.
-EOF"><pre class="notranslate"><code># This assigns *all* output to the variable
+<p>Examples:</p>
+<pre><code># This assigns *all* output to the variable
 assign::pipe output &lt; &lt;(ls)
 
 # This does not; it trims the trailing newline.
@@ -155,25 +106,15 @@ assign::pipe helpMessage &lt;&lt;'EOF'
 This is my help message.
 It can have "quotes", 'apostrophes' and `backticks`.
 EOF
-</code></pre></div>
-<p dir="auto">Returns nothing. Returns false (1) without reading stdin or assigning anything when the variable name is not a plain variable name.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>assign::isName()</code></h2><a id="user-content-assignisname" class="anchor" aria-label="Permalink: assign::isName()" href="#assignisname"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Determine if a name is a plain variable name: a letter or underscore followed by letters, digits and underscores, such as <code>[a-zA-Z_][a-zA-Z0-9_]*</code>. Array elements such as "arr[1]" are not plain names. The name is only matched against a pattern and is never evaluated, so it is safe to call with untrusted input. It uses no local variables.</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns nothing. Returns false (1) without reading stdin or assigning anything when the variable name is not a plain variable name.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>assign::isName()</code></h2><a id="user-content-assignisname" class="anchor" aria-label="Permalink: assign::isName()" href="#assignisname"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Determine if a name is a plain variable name: a letter or underscore followed by letters, digits and underscores, such as <code>[a-zA-Z_][a-zA-Z0-9_]*</code>. Array elements such as "arr[1]" are not plain names. The name is only matched against a pattern and is never evaluated, so it is safe to call with untrusted input. It uses no local variables.</p>
+<ul>
 <li>$1 - The name to check.</li>
 </ul>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="assign::isName result      # true
-assign::isName _tmp2       # true
-assign::isName &quot;arr[1]&quot;    # false
-assign::isName 1abc        # false
-assign::isName &quot;&quot;          # false
-
-# Validate a name before using it yourself.
-if ! assign::isName &quot;$1&quot;; then
-    echo &quot;Invalid variable name&quot; &gt;&amp;2
-    return 1
-fi"><pre class="notranslate"><code>assign::isName result      # true
+<p>Examples</p>
+<pre><code>assign::isName result      # true
 assign::isName _tmp2       # true
 assign::isName "arr[1]"    # false
 assign::isName 1abc        # false
@@ -184,28 +125,16 @@ if ! assign::isName "$1"; then
     echo "Invalid variable name" &gt;&amp;2
     return 1
 fi
-</code></pre></div>
-<p dir="auto">Returns true (0) for a plain variable name, false (1) otherwise.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>assign::value()</code></h2><a id="user-content-assignvalue" class="anchor" aria-label="Permalink: assign::value()" href="#assignvalue"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Send a variable up to the parent of the caller of this function.</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns true (0) for a plain variable name, false (1) otherwise.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>assign::value()</code></h2><a id="user-content-assignvalue" class="anchor" aria-label="Permalink: assign::value()" href="#assignvalue"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Send a variable up to the parent of the caller of this function.</p>
+<ul>
 <li>$1 - Variable name. Must be a plain variable name (see <code>assign::isName</code>).</li>
 <li>$2 - Value to assign.</li>
 </ul>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="callFunc() {
-    local dest
-    dest=&quot;Just an example to prove the local variable is overwritten&quot;
-    local &quot;${1-}&quot; &amp;&amp; assign::value &quot;$1&quot; &quot;the value&quot;
-}
-
-dest=&quot;value from target scope, ignored&quot;
-callFunc dest
-echo &quot;$dest&quot;  # writes &quot;the value&quot;
-
-# Array elements are not accepted. Assign a plain variable, then copy.
-assign::value tmp &quot;hello&quot;
-arr[1]=$tmp"><pre class="notranslate"><code>callFunc() {
+<p>Examples</p>
+<pre><code>callFunc() {
     local dest
     dest="Just an example to prove the local variable is overwritten"
     local "${1-}" &amp;&amp; assign::value "$1" "the value"
@@ -218,15 +147,15 @@ echo "$dest"  # writes "the value"
 # Array elements are not accepted. Assign a plain variable, then copy.
 assign::value tmp "hello"
 arr[1]=$tmp
-</code></pre></div>
-<p dir="auto">Returns nothing. Returns false (1) without assigning anything when the variable name is not a plain variable name.</p>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">The functions are the same as in 1.2.0. Version 2.0.0 is packaged for bpm 2:</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns nothing. Returns false (1) without assigning anything when the variable name is not a plain variable name.</p>
+<div class="markdown-heading"><h1 class="heading-element">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The functions are the same as in 1.2.0. Version 2.0.0 is packaged for bpm 2:</p>
+<ul>
 <li>It needs bpm 2.0.0 or newer (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code>). Install bpm 2 and depend on <code>assign=^2.0.0</code>.</li>
-<li><code>libassign</code> no longer runs <code>. bpm</code> and <code>bpm::include is</code> when it is loaded. <code>bpm::include assign</code> loads <code>is</code> from <code>bpm.ini</code>. If you source <code>libassign</code> yourself, source <code>libis</code> first.</li>
+<li>
+<code>libassign</code> no longer runs <code>. bpm</code> and <code>bpm::include is</code> when it is loaded. <code>bpm::include assign</code> loads <code>is</code> from <code>bpm.ini</code>. If you source <code>libassign</code> yourself, source <code>libis</code> first.</li>
 </ul>
-<p dir="auto">If you are coming from 1.1.x or older, note that 1.2.0 stopped accepting array elements such as <code>arr[1]</code> as variable names; see <a href="#variable-names">Variable names</a>.</p>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>
-</article></div>
+<p>If you are coming from 1.1.x or older, note that 1.2.0 stopped accepting array elements such as <code>arr[1]</code> as variable names; see <a href="#variable-names">Variable names</a>.</p>
+<div class="markdown-heading"><h1 class="heading-element">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>

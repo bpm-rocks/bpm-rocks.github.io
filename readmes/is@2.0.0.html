@@ -1,23 +1,7 @@
-<!-- bpm-readme url=https://github.com/bpm-rocks/is/archive/refs/tags/2.0.0.tar.gz status=ok -->
-<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">BPM Library: Is</h1><a id="user-content-bpm-library-is" class="anchor" aria-label="Permalink: BPM Library: Is" href="#bpm-library-is"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Test whether a variable is set, whether it is an array or associative array, and whether a name is a function. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; the library has no dependencies and only defines functions.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
-. bpm
-bpm::include is
-
-list=(one two)
-
-if is::array list; then
-    echo &quot;list is an array&quot;
-fi
-
-if ! is::set missing; then
-    echo &quot;missing is not set&quot;
-fi
-
-if is::function is::set; then
-    echo &quot;is::set is a function&quot;
-fi"><pre class="notranslate"><code>#!/usr/bin/env bash
+<!-- bpm-readme readme=https://raw.githubusercontent.com/bpm-rocks/is/2.0.0/README.md status=ok -->
+<div class="markdown-heading"><h1 class="heading-element">BPM Library: Is</h1><a id="user-content-bpm-library-is" class="anchor" aria-label="Permalink: BPM Library: Is" href="#bpm-library-is"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Test whether a variable is set, whether it is an array or associative array, and whether a name is a function. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; the library has no dependencies and only defines functions.</p>
+<pre><code>#!/usr/bin/env bash
 . bpm
 bpm::include is
 
@@ -34,62 +18,37 @@ fi
 if is::function is::set; then
     echo "is::set is a function"
 fi
-</code></pre></div>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Add to your <code>bpm.ini</code> file the following dependency.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[dependencies]
-is=^2.0.0"><pre class="notranslate"><code>[dependencies]
+</code></pre>
+<div class="markdown-heading"><h1 class="heading-element">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Add to your <code>bpm.ini</code> file the following dependency.</p>
+<pre><code>[dependencies]
 is=^2.0.0
-</code></pre></div>
-<p dir="auto">Run <code>bpm install</code> to add the library. Finally, use it in your scripts.</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="#!/usr/bin/env bash
-. bpm
-bpm::include is"><pre class="notranslate"><code>#!/usr/bin/env bash
+</code></pre>
+<p>Run <code>bpm install</code> to add the library. Finally, use it in your scripts.</p>
+<pre><code>#!/usr/bin/env bash
 . bpm
 bpm::include is
-</code></pre></div>
-<p dir="auto">Programs that use it can be built into one file with <code>bpm bundle</code>. Without bpm, copy <code>libis</code> next to your script and source it. With <a href="https://github.com/bpkg/bpkg">bpkg</a>, <code>bpkg install bpm-rocks/is</code>.</p>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<ul dir="auto">
+</code></pre>
+<p>Programs that use it can be built into one file with <code>bpm bundle</code>. Without bpm, copy <code>libis</code> next to your script and source it. With <a href="https://github.com/bpkg/bpkg">bpkg</a>, <code>bpkg install bpm-rocks/is</code>.</p>
+<div class="markdown-heading"><h1 class="heading-element">Requirements</h1><a id="user-content-requirements" class="anchor" aria-label="Permalink: Requirements" href="#requirements"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
 <li>Bash 3.2 or newer. <code>is::associativeArray</code> is always false on Bash 3, which has no associative arrays.</li>
 <li>bpm 2.x (<code>bpm=&gt;=2.0.0 &lt;3.0.0</code> in <code>bpm.ini</code>). bpm 1.x installs is 1.x.</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Variable names</h1><a id="user-content-variable-names" class="anchor" aria-label="Permalink: Variable names" href="#variable-names"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Functions that take a variable name only accept plain variable names: a letter or underscore followed by letters, digits and underscores. Anything else returns false without being evaluated. This includes array elements such as <code>arr[1]</code>; a subscript is evaluated by Bash and can run commands, as in <code>is::set 'z[$(cmd)]'</code>. Check an array element directly instead:</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="if [[ -n &quot;${arr[1]+set}&quot; ]]; then
-    echo &quot;arr[1] is set&quot;
-fi"><pre class="notranslate"><code>if [[ -n "${arr[1]+set}" ]]; then
+<div class="markdown-heading"><h1 class="heading-element">Variable names</h1><a id="user-content-variable-names" class="anchor" aria-label="Permalink: Variable names" href="#variable-names"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Functions that take a variable name only accept plain variable names: a letter or underscore followed by letters, digits and underscores. Anything else returns false without being evaluated. This includes array elements such as <code>arr[1]</code>; a subscript is evaluated by Bash and can run commands, as in <code>is::set 'z[$(cmd)]'</code>. Check an array element directly instead:</p>
+<pre><code>if [[ -n "${arr[1]+set}" ]]; then
     echo "arr[1] is set"
 fi
-</code></pre></div>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>is::array()</code></h2><a id="user-content-isarray" class="anchor" aria-label="Permalink: is::array()" href="#isarray"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Determine if a given environment variable exists and if it is an array.</p>
-<ul dir="auto">
+</code></pre>
+<div class="markdown-heading"><h1 class="heading-element">API</h1><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#api"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h2 class="heading-element"><code>is::array()</code></h2><a id="user-content-isarray" class="anchor" aria-label="Permalink: is::array()" href="#isarray"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Determine if a given environment variable exists and if it is an array.</p>
+<ul>
 <li>$1 - Name of environment variable. Only plain variable names are accepted; anything else, such as "arr[1]", returns false.</li>
 </ul>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="var=(abc)
-
-if is::array var; then
-    echo &quot;This is an array&quot;
-    echo &quot;Be careful to use the variable's name in the function call.&quot;
-fi
-
-declare -A associativeArray
-associativeArray[test]=value
-
-if is::array associativeArray; then
-    echo &quot;This is also an array&quot;
-fi
-
-right=wrong
-wrong=()
-
-if is::array $right; then
-    echo &quot;This also says it is an array, which is incorrect.&quot;
-    echo 'The correct call is `is::array right` without the $.'
-fi"><pre class="notranslate"><code>var=(abc)
+<p>Examples</p>
+<pre><code>var=(abc)
 
 if is::array var; then
     echo "This is an array"
@@ -110,26 +69,15 @@ if is::array $right; then
     echo "This also says it is an array, which is incorrect."
     echo 'The correct call is `is::array right` without the $.'
 fi
-</code></pre></div>
-<p dir="auto">Returns true (0) if the named variable exists and if it is an array. Returns false (1) otherwise.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>is::associativeArray()</code></h2><a id="user-content-isassociativearray" class="anchor" aria-label="Permalink: is::associativeArray()" href="#isassociativearray"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Determine if a given environment variable exists and if it is an associative array.</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns true (0) if the named variable exists and if it is an array. Returns false (1) otherwise.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>is::associativeArray()</code></h2><a id="user-content-isassociativearray" class="anchor" aria-label="Permalink: is::associativeArray()" href="#isassociativearray"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Determine if a given environment variable exists and if it is an associative array.</p>
+<ul>
 <li>$1 - Name of environment variable. Only plain variable names are accepted; anything else, such as "arr[1]", returns false.</li>
 </ul>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="declare -A associativeArray
-associativeArray[test]=value
-
-if is::associativeArray associativeArray; then
-    echo &quot;This is also an array&quot;
-fi
-
-var=(abc)
-
-if is::associativeArray var; then
-    echo &quot;This is false - $var is not an associative array&quot;
-fi"><pre class="notranslate"><code>declare -A associativeArray
+<p>Examples</p>
+<pre><code>declare -A associativeArray
 associativeArray[test]=value
 
 if is::associativeArray associativeArray; then
@@ -141,53 +89,30 @@ var=(abc)
 if is::associativeArray var; then
     echo "This is false - $var is not an associative array"
 fi
-</code></pre></div>
-<p dir="auto">Returns true (0) if the named variable exists and if it is an associative array. Returns false (1) otherwise.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>is::function()</code></h2><a id="user-content-isfunction" class="anchor" aria-label="Permalink: is::function()" href="#isfunction"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Determine if the given name is a defined function.</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns true (0) if the named variable exists and if it is an associative array. Returns false (1) otherwise.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>is::function()</code></h2><a id="user-content-isfunction" class="anchor" aria-label="Permalink: is::function()" href="#isfunction"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Determine if the given name is a defined function.</p>
+<ul>
 <li>$1 - Function name to check.</li>
 </ul>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="moo () {
-    echo &quot;This is a function&quot;
-}
-
-if is::function moo; then
-    echo &quot;moo is a defined function&quot;
-fi"><pre class="notranslate"><code>moo () {
+<p>Examples</p>
+<pre><code>moo () {
     echo "This is a function"
 }
 
 if is::function moo; then
     echo "moo is a defined function"
 fi
-</code></pre></div>
-<p dir="auto">Returns true (0) if the name is a function, false (1) otherwise.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto"><code>is::set()</code></h2><a id="user-content-isset" class="anchor" aria-label="Permalink: is::set()" href="#isset"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">Determine if a variable is assigned, even if it is assigned an empty value.</p>
-<ul dir="auto">
+</code></pre>
+<p>Returns true (0) if the name is a function, false (1) otherwise.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>is::set()</code></h2><a id="user-content-isset" class="anchor" aria-label="Permalink: is::set()" href="#isset"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Determine if a variable is assigned, even if it is assigned an empty value.</p>
+<ul>
 <li>$1 - Variable name to check. Only plain variable names are accepted (a letter or underscore followed by letters, digits and underscores). Anything else returns false without being evaluated, including array elements such as "arr[1]". To check an array element, test it directly, as shown in the examples.</li>
 </ul>
-<p dir="auto">Examples</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="unset abc
-
-if ! is::set abc; then
-    echo &quot;The variable is not set&quot;
-fi
-
-abc=&quot;&quot;
-
-if is::set abc; then
-    echo &quot;This is true, the variable is set&quot;
-fi
-
-# Array elements are not accepted. Check them without is::set.
-arr=(zero one)
-
-if [[ -n &quot;${arr[1]+set}&quot; ]]; then
-    echo &quot;arr[1] is set&quot;
-fi"><pre class="notranslate"><code>unset abc
+<p>Examples</p>
+<pre><code>unset abc
 
 if ! is::set abc; then
     echo "The variable is not set"
@@ -205,11 +130,10 @@ arr=(zero one)
 if [[ -n "${arr[1]+set}" ]]; then
     echo "arr[1] is set"
 fi
-</code></pre></div>
-<p dir="auto">Returns true (0) if the variable is set, false (1) if the variable is unset or the name is not a plain variable name.</p>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">The functions are the same as in 1.1.0. Version 2.0.0 is packaged for bpm 2: it needs bpm 2.0.0 or newer, and <code>bpm.ini</code> says so with <code>bpm=&gt;=2.0.0 &lt;3.0.0</code>. Install bpm 2 and change the dependency to <code>is=^2.0.0</code>.</p>
-<p dir="auto">If you are coming from 1.0.x, note that 1.1.0 stopped accepting array elements such as <code>arr[1]</code> in <code>is::set</code>; see <a href="#variable-names">Variable names</a>.</p>
-<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
-<p dir="auto">This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>
-</article></div>
+</code></pre>
+<p>Returns true (0) if the variable is set, false (1) if the variable is unset or the name is not a plain variable name.</p>
+<div class="markdown-heading"><h1 class="heading-element">Upgrading from 1.x</h1><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The functions are the same as in 1.1.0. Version 2.0.0 is packaged for bpm 2: it needs bpm 2.0.0 or newer, and <code>bpm.ini</code> says so with <code>bpm=&gt;=2.0.0 &lt;3.0.0</code>. Install bpm 2 and change the dependency to <code>is=^2.0.0</code>.</p>
+<p>If you are coming from 1.0.x, note that 1.1.0 stopped accepting array elements such as <code>arr[1]</code> in <code>is::set</code>; see <a href="#variable-names">Variable names</a>.</p>
+<div class="markdown-heading"><h1 class="heading-element">License</h1><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>
