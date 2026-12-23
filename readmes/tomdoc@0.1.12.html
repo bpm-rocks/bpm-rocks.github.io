@@ -1,0 +1,125 @@
+<!-- bpm-readme readme=https://raw.githubusercontent.com/tests-always-included/tomdoc.sh/v0.1.12/README.md status=ok -->
+<div class="markdown-heading"><h1 class="heading-element">tomdoc.sh</h1><a id="user-content-tomdocsh" class="anchor" aria-label="Permalink: tomdoc.sh" href="#tomdocsh"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><a href="https://github.com/tests-always-included/tomdoc.sh/actions/workflows/test.yml"><img src="https://github.com/tests-always-included/tomdoc.sh/actions/workflows/test.yml/badge.svg" alt="Test" style="max-width: 100%;"></a></p>
+<p>tomdoc.sh will parse <a href="https://tomdoc.org" rel="nofollow">TomDoc</a>'d shell scripts and generate pretty documentation
+from it.</p>
+<p>TomDoc for shell? - Absolutely. Even though TomDoc was originally specified to
+document Ruby code, it turns out to be a good fit for shell scripts too. Proof:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c"><span class="pl-c">#</span> Public: Current API version in format "x.y.z".</span>
+<span class="pl-k">export</span> API_VERSION=<span class="pl-s"><span class="pl-pds">"</span>1.2.3<span class="pl-pds">"</span></span>
+
+<span class="pl-c"><span class="pl-c">#</span> Public: Execute commands in debug mode.</span>
+<span class="pl-c"><span class="pl-c">#</span></span>
+<span class="pl-c"><span class="pl-c">#</span> Takes a single argument and evaluates it only when the test script is started</span>
+<span class="pl-c"><span class="pl-c">#</span> with --debug. This is primarily meant for use during the development of test</span>
+<span class="pl-c"><span class="pl-c">#</span> scripts.</span>
+<span class="pl-c"><span class="pl-c">#</span></span>
+<span class="pl-c"><span class="pl-c">#</span> $1 - Commands to be executed.</span>
+<span class="pl-c"><span class="pl-c">#</span></span>
+<span class="pl-c"><span class="pl-c">#</span> Examples</span>
+<span class="pl-c"><span class="pl-c">#</span></span>
+<span class="pl-c"><span class="pl-c">#</span>   test_debug "cat some_log_file"</span>
+<span class="pl-c"><span class="pl-c">#</span></span>
+<span class="pl-c"><span class="pl-c">#</span> Returns the exit code of the last command executed in debug mode or 0</span>
+<span class="pl-c"><span class="pl-c">#</span>   otherwise.</span>
+<span class="pl-en">test_debug</span>() {
+	<span class="pl-c1">test</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$debug</span><span class="pl-pds">"</span></span> = <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span> <span class="pl-k">||</span> <span class="pl-c1">eval</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$1</span><span class="pl-pds">"</span></span>
+}</pre></div>
+<p>Passing the above to <code>tomdoc.sh --markdown</code> results in:</p>
+<pre><code>`API_VERSION`
+-------------
+
+Public: Current API version in format "x.y.z".
+
+
+`test_debug()`
+--------------
+
+Public: Execute commands in debug mode.
+
+Takes a single argument and evaluates it only when the test script is started with --debug. This is primarily meant for use during the development of test scripts.
+
+* $1 - Commands to be executed.
+
+Examples
+
+    test_debug "cat some_log_file"
+
+Returns the exit code of the last command executed in debug mode or 0 otherwise.
+</code></pre>
+<p>For maximum portability, tomdoc.sh was written in POSIX shell and only depends
+on ubiquitous Unix tools like <code>sed(1)</code> and <code>grep(1)</code>. It documents these
+declarations when they directly follow a comment:</p>
+<ul>
+<li>Functions: <code>name()</code>, <code>function name()</code> and <code>function name</code>.</li>
+<li>Variables: <code>name=value</code>, <code>: ${name=value}</code>, <code>: ${name:=value}</code> and anything
+declared with <code>export</code>, <code>readonly</code>, <code>declare</code> or <code>typeset</code>.</li>
+</ul>
+<p>Comment lines must start with <code>#</code> and a space. <code># shellcheck</code> directives are
+skipped.</p>
+<p>The project was inspired by <a href="https://github.com/defunkt/tomdoc">tomdoc.rb</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element">Installation</h2><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>With <a href="https://github.com/bpm-rocks/bpm">bpm</a>, the Bash package manager:</p>
+<pre><code>$ bpm install tomdoc
+</code></pre>
+<p>This installs <code>tomdoc.sh</code> into <code>~/.bpm/.bin</code> (outside a bpm project), so add
+that folder to your <code>PATH</code>. Use <code>bpm install -g tomdoc</code> to install it for every
+user.</p>
+<p>With <a href="https://github.com/bpkg/bpkg">bpkg</a>:</p>
+<pre><code>$ bpkg install -g tests-always-included/tomdoc.sh
+</code></pre>
+<p>This installs <code>tomdoc.sh</code> into <code>~/.local/bin</code>, or <code>/usr/local/bin</code> as root.</p>
+<p>From a clone:</p>
+<pre><code>$ git clone https://github.com/tests-always-included/tomdoc.sh.git
+$ cd tomdoc.sh
+$ make install
+</code></pre>
+<p>That will install tomdoc.sh to <code>$HOME/bin</code> by default. For a different target
+directory, set <code>bindir</code> accordingly, e.g.</p>
+<pre><code># make install bindir=/usr/local/bin
+</code></pre>
+<div class="markdown-heading"><h2 class="heading-element">Usage</h2><a id="user-content-usage" class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<pre><code>Usage: tomdoc.sh [options] [--] [&lt;shell-script&gt;...]
+
+    -h, --help               show help text
+    --version                show version
+    -t, --text               produce plain text (default format)
+    -m, --markdown           produce markdown
+    -a, --access &lt;level&gt;     filter by access level
+
+Parse TomDoc'd shell scripts and generate pretty documentation from it.
+</code></pre>
+<p>For each TomDoc'd shell script you pass to tomdoc.sh, it will produce pretty
+documentation in plain text (option <code>--text</code>, the default) or markdown format
+(<code>--markdown</code>), writing the results to the standard output.</p>
+<p>With <code>--access</code>, output can be limited to shell functions and variables
+documented as "Public", "Internal", or "Deprecated".</p>
+<p>The <code>&lt;shell-script&gt;</code> operands are processed in command-line order. If
+<code>&lt;shell-script&gt;</code> is a single dash (-) or absent, tomdoc.sh reads from the
+standard input.</p>
+<p>The exit code is 1 when an option is not valid or when a file can not be read.
+The remaining files are still processed.</p>
+<p>For testing, you can run tomdoc.sh on itself:</p>
+<pre><code>$ ./tomdoc.sh --text tomdoc.sh
+$ ./tomdoc.sh --markdown tomdoc.sh
+</code></pre>
+<p>The generated output can be seen <a href="./test/fixtures">here</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element">Tests</h2><a id="user-content-tests" class="anchor" aria-label="Permalink: Tests" href="#tests"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The <code>test</code> folder contains some automated test scripts powered by <a href="https://github.com/mlafeldt/Sharness">Sharness</a>.</p>
+<p>You can run the tests this way:</p>
+<pre><code>$ make test
+</code></pre>
+<div class="markdown-heading"><h2 class="heading-element">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>tomdoc.sh is licensed under the terms of the MIT License. See <a href="./LICENSE">LICENSE</a> file.</li>
+<li>
+<a href="https://github.com/mlafeldt/Sharness">Sharness</a> and all tests are licensed under the terms of the GNU General
+Public License version 2 or higher. See file <a href="./test/COPYING">COPYING</a> for full license text.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Contact</h2><a id="user-content-contact" class="anchor" aria-label="Permalink: Contact" href="#contact"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Web: <a href="https://github.com/tests-always-included/tomdoc.sh">https://github.com/tests-always-included/tomdoc.sh</a>
+</li>
+<li>Mail: <a href="mailto:fidian@rumkin.com">fidian@rumkin.com</a>
+</li>
+</ul>
