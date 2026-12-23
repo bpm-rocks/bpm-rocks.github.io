@@ -1,4 +1,4 @@
-<!-- bpm-readme readme=https://raw.githubusercontent.com/bpm-rocks/ini/2.2.0/README.md status=ok -->
+<!-- bpm-readme readme=https://raw.githubusercontent.com/bpm-rocks/ini/2.3.0/README.md status=ok -->
 <div class="markdown-heading"><h1 class="heading-element">BPM Library: INI</h1><a id="user-content-bpm-library-ini" class="anchor" aria-label="Permalink: BPM Library: INI" href="#bpm-library-ini"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Read INI files into memory, then list sections and keys, get and set values, remove them, or write the INI back out as a string. Uses <a href="https://github.com/bpm-rocks/bpm">bpm</a> for packaging; it needs the <a href="https://github.com/bpm-rocks/array">array</a>, <a href="https://github.com/bpm-rocks/assign">assign</a>, <a href="https://github.com/bpm-rocks/is">is</a> and <a href="https://github.com/bpm-rocks/string">string</a> libraries.</p>
 <pre><code>#!/usr/bin/env bash
@@ -17,7 +17,7 @@ ini::toString text "$prefix"
 <div class="markdown-heading"><h1 class="heading-element">Installation</h1><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Add to your <code>bpm.ini</code> file the following dependency.</p>
 <pre><code>[dependencies]
-ini=^2.2.0
+ini=^2.3.0
 </code></pre>
 <p>Run <code>bpm install</code> to add the library with its dependencies. Finally, use it in your scripts.</p>
 <pre><code>#!/usr/bin/env bash
@@ -212,6 +212,7 @@ or removed with <code>ini::remove PREFIX</code>.</p>
 PREFIX_SECTIONENCODED=(array of unencoded key names)
 PREFIX_SECTIONENCODED_KEYENCODED=value
 </code></pre>
+<p>Sections are listed in the order their headers first appear, once each, including sections that have no keys. (Before 2.3.0, a section was listed only once it had a key, so <code>[name]</code> alone was not listed and sections were in the order of their first key.)</p>
 <p>Duplicated section names are merged together. Duplicated keys will have their values changed into an array so all of the values will be captured, in order; read them with <code>ini::getAll</code> (every value) or <code>ini::getLast</code> (the last value, for keys that should only be written once). For example, the INI on the left will be parsed into variables similar to the right side. Keep in mind that section names and keys are case insensitive unless <code>--keep-case</code> is used; then the names keep their case and only names that are written the same are merged.</p>
 <pre><code>[Section1]       PREFIX=(SECTION1 SECTION2
 Key=value
@@ -233,6 +234,7 @@ ini::get sections "$prefix"
 ini::getLast path "$prefix" Alpha Path
 # path="~/src/alpha"
 </code></pre>
+<p>Parsing into a prefix that is in use replaces what it held.</p>
 <p>Returns 1 if the prefix is not a valid variable name.</p>
 <div class="markdown-heading"><h2 class="heading-element"><code>ini::prefix()</code></h2><a id="user-content-iniprefix" class="anchor" aria-label="Permalink: ini::prefix()" href="#iniprefix"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Generates a unique INI file prefix that has not yet been used.</p>
@@ -262,12 +264,16 @@ ini::getLast path "$prefix" Alpha Path
 <div class="markdown-heading"><h2 class="heading-element"><code>ini::toString()</code></h2><a id="user-content-initostring" class="anchor" aria-label="Permalink: ini::toString()" href="#initostring"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Transfers the in-memory contents of the INI file back into a string.</p>
 <p>You will lose all of your comments that were in the INI file. The order of the sections may not be preserved. The order of the keys may not be preserved. Any values that were overwritten in the original INI file shall be eliminated.</p>
-<p>Think of it as a cleansing to see what's really parsed instead of losing data.</p>
+<p>Think of it as a cleansing to see what's really parsed instead of losing data. A section with no keys is written as its header alone. (Before 2.3.0, sections with no keys were left out.)</p>
 <ul>
 <li>$1 - Destination variable name for the string.</li>
 <li>$2 - INI prefix</li>
 </ul>
 <p>Returns 1 if the destination or prefix is not a valid variable name.</p>
+<div class="markdown-heading"><h1 class="heading-element">Upgrading from 2.2.x</h1><a id="user-content-upgrading-from-22x" class="anchor" aria-label="Permalink: Upgrading from 2.2.x" href="#upgrading-from-22x"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Version 2.3.0 lists sections that have no keys. A <code>[name]</code> line with nothing under it used to be left out of <code>ini::get sections PREFIX</code> and <code>ini::toString</code>; it is now listed, and sections are listed in the order their headers first appear instead of the order of their first key. Scripts that loop over sections and expect every section to have keys should check for an empty key list.</p>
+<p>Parsing is much faster for large files: the time now grows linearly with the number of sections instead of with its square (on Bash 3.2, a 300-section file went from 11.3 s to 1.6 s and a 1000-section file from 89 s to 7.7 s). Parsing into a prefix that is already in use now clears it first, so nothing from the earlier contents is left behind.</p>
+<p>It depends on <a href="https://github.com/bpm-rocks/string">string</a> <code>^3.0.1</code>, which encodes names byte by byte in every locale, so ini no longer needs its own workaround.</p>
 <div class="markdown-heading"><h1 class="heading-element">Upgrading from 2.1.x</h1><a id="user-content-upgrading-from-21x" class="anchor" aria-label="Permalink: Upgrading from 2.1.x" href="#upgrading-from-21x"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>Version 2.2.0 depends on <a href="https://github.com/bpm-rocks/string">string</a> <code>^3.0.0</code>, which is much smaller because its Unicode case tables moved to a separate library. Without <code>--keep-case</code>, section and key names are folded with ASCII rules only, the same on every machine and locale. Files whose names only use ASCII letters, digits and punctuation give the same results as before. Names with other letters, such as <code>[Ä]</code> and <code>[ä]</code>, used to be one section on Bash 4.2 and newer in a UTF-8 locale and are now two; parse with <code>--keep-case</code> and use one spelling if you need exact control.</p>
 <p>It also fixes names with non-ASCII letters when <code>LC_ALL</code> is a UTF-8 locale on Bash 3.2: names were encoded one character at a time using only the first byte, so <code>[é]</code> and <code>[è]</code> (and <code>[ä]</code> and <code>[Ä]</code>) were the same section. Names are now always encoded byte by byte, in every locale.</p>
