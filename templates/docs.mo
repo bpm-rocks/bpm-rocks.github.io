@@ -210,6 +210,7 @@ readmeUrl=https://raw.githubusercontent.com/you/sample/{version}/README.md
 1.1.0=https://github.com/you/sample/archive/refs/tags/1.1.0.tar.gz
 2.0.0=https://github.com/you/sample/archive/refs/tags/2.0.0.tar.gz</code></pre>
 <p><code>type</code> is <code>library</code>, <code>command</code> or <code>library,command</code>. <code>[versions]</code> lists every release in ascending order; bpm picks from it. Leave out <code>downloadUrl</code>: it is optional, and bpm only installs it for a package with no <code>[versions]</code>. <code>readmeUrl</code> is the Markdown source of the README shown on the package's page here, on any https host; <code>{version}</code> stands for the version. See the <a href="{{REGISTRY_URL}}#readme">registry README</a> for the checks a pull request must pass.</p>
+<p><strong>Projects without <code>bpm.ini</code>.</strong> To add a project whose archive has no <code>bpm.ini</code>, put what bpm needs in the registry file: <code>include=FILE</code> in <code>[sample]</code> for a library, and an <code>[install]</code> section with <code>NAME=FILE</code> for programs. bpm 2.4.0 and newer read them; older versions only install the files. A <code>bpm.ini</code> in the archive always wins.</p>
 </section>
 
 <section id="upgrading" aria-labelledby="upgrading-h">
