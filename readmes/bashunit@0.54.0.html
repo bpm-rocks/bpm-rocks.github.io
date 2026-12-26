@@ -1,0 +1,119 @@
+<!-- bpm-readme readme=https://raw.githubusercontent.com/TypedDevs/bashunit/0.54.0/README.md status=ok -->
+<p align="center">
+    <a href="https://github.com/TypedDevs/bashunit/actions/workflows/tests.yml">
+        <img src="https://github.com/TypedDevs/bashunit/actions/workflows/tests.yml/badge.svg" alt="Tests" style="max-width: 100%;">
+    </a>
+    <a href="https://github.com/TypedDevs/bashunit/actions/workflows/static_analysis.yml">
+        <img src="https://github.com/TypedDevs/bashunit/actions/workflows/static_analysis.yml/badge.svg" alt="Static analysis" style="max-width: 100%;">
+    </a>
+    <a href="https://github.com/TypedDevs/bashunit/actions/workflows/linter.yml">
+        <img src="https://github.com/TypedDevs/bashunit/actions/workflows/linter.yml/badge.svg" alt="Editorconfig checker" style="max-width: 100%;">
+    </a>
+    <a href="https://www.npmjs.com/package/bashunit" rel="nofollow">
+        <img src="https://camo.githubusercontent.com/909384992a7206fa1b3245f7c4bc016f702c04e7f2b30513d02566070e785d5f/68747470733a2f2f696d672e736869656c64732e696f2f6e706d2f762f62617368756e69742e737667" alt="npm version" data-canonical-src="https://img.shields.io/npm/v/bashunit.svg" style="max-width: 100%;">
+    </a>
+    <br>
+    <a href="https://github.com/TypedDevs/bashunit/releases">
+        <img src="https://camo.githubusercontent.com/7d3fbe02e585e5753ca4be037593e930f4e921547a746e1b53071f6cbe4a2ba7/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f646f776e6c6f6164732f5479706564446576732f62617368756e69742f746f74616c3f6c6162656c3d476974487562253230646f776e6c6f616473" alt="GitHub release downloads" data-canonical-src="https://img.shields.io/github/downloads/TypedDevs/bashunit/total?label=GitHub%20downloads" style="max-width: 100%;">
+    </a>
+    <a href="https://www.npmjs.com/package/bashunit" rel="nofollow">
+        <img src="https://camo.githubusercontent.com/7644a9db3afd14b78d56d22209c12dd396d3d9e9e96661e84e6b55e011403b2d/68747470733a2f2f696d672e736869656c64732e696f2f6e706d2f64792f62617368756e69743f6c6162656c3d6e706d253230646f776e6c6f616473" alt="npm downloads per year" data-canonical-src="https://img.shields.io/npm/dy/bashunit?label=npm%20downloads" style="max-width: 100%;">
+    </a>
+    <a href="https://formulae.brew.sh/formula/bashunit" rel="nofollow">
+        <img src="https://camo.githubusercontent.com/8fa3688bfcbe8343453ee09161e56176f1388e4b941d8e06e955fe810ab9bc15/68747470733a2f2f696d672e736869656c64732e696f2f686f6d65627265772f696e7374616c6c732f64792f62617368756e69743f6c6162656c3d62726577253230696e7374616c6c73" alt="Homebrew installs per year" data-canonical-src="https://img.shields.io/homebrew/installs/dy/bashunit?label=brew%20installs" style="max-width: 100%;">
+    </a>
+    <a href="https://github.com/TypedDevs/bashunit/blob/main/LICENSE">
+        <img src="https://camo.githubusercontent.com/c23127b34e5bdde22436e60aa41ec5fd4410967d31caefaa1ab8227d2af8dfe0/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4c6963656e73652d4d49542d677265656e2e737667" alt="MIT Software License" data-canonical-src="https://img.shields.io/badge/License-MIT-green.svg" style="max-width: 100%;">
+    </a>
+</p>
+<br>
+<p align="center">
+    <themed-picture data-catalyst-inline="true"><picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TypedDevs/bashunit/main/docs/public/logo-name-dark.svg">
+        <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/TypedDevs/bashunit/main/docs/public/logo-name.svg"><img alt="bashunit" src="https://raw.githubusercontent.com/TypedDevs/bashunit/main/docs/public/logo-name.svg" width="400" style="max-width: 100%;"></a>
+    </picture></themed-picture>
+</p>
+<div class="markdown-heading"><h1 align="center" class="heading-element">A simple testing framework for bash scripts</h1><a id="user-content-a-simple-testing-framework-for-bash-scripts" class="anchor" aria-label="Permalink: A simple testing framework for bash scripts" href="#a-simple-testing-framework-for-bash-scripts"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p align="center">
+    Write and run tests for your Bash scripts.
+</p>
+<div class="markdown-heading"><h2 class="heading-element">Why bashunit</h2><a id="user-content-why-bashunit" class="anchor" aria-label="Permalink: Why bashunit" href="#why-bashunit"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A testing framework for <strong>Bash 3.0+</strong>.
+It ships 93 assertions plus spies, mocks, data providers, snapshots and more.</p>
+<div class="markdown-heading"><h2 class="heading-element">Quick start</h2><a id="user-content-quick-start" class="anchor" aria-label="Permalink: Quick start" href="#quick-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Install the latest version into your project:</p>
+<div class="highlight highlight-source-shell"><pre>curl -s https://bashunit.com/install.sh <span class="pl-k">|</span> bash</pre></div>
+<p>Write a test in <code>tests/example_test.sh</code>:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c"><span class="pl-c">#!</span>/usr/bin/env bash</span>
+
+<span class="pl-k">function</span> <span class="pl-en">test_bashunit_is_working()</span> {
+  assert_same <span class="pl-s"><span class="pl-pds">"</span>bashunit is working<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>bashunit is working<span class="pl-pds">"</span></span>
+}</pre></div>
+<p>Run it:</p>
+<div class="highlight highlight-source-shell"><pre>./lib/bashunit tests/</pre></div>
+<div class="markdown-heading"><h2 class="heading-element">Assertions at a glance</h2><a id="user-content-assertions-at-a-glance" class="anchor" aria-label="Permalink: Assertions at a glance" href="#assertions-at-a-glance"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The table shows one example from each assertion family. See <a href="https://bashunit.com/assertions" rel="nofollow">all assertions and signatures</a>, or run <code>bashunit doc</code> locally:</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equality &amp; truth</td>
+<td><a href="https://bashunit.com/assertions#assert-equals" rel="nofollow"><code>assert_equals "foo" "$actual"</code></a></td>
+</tr>
+<tr>
+<td>Strings</td>
+<td><a href="https://bashunit.com/assertions#assert-string-starts-with" rel="nofollow"><code>assert_string_starts_with "Hello" "$greeting"</code></a></td>
+</tr>
+<tr>
+<td>Exit codes</td>
+<td>
+<a href="https://bashunit.com/assertions#assert-exit-code" rel="nofollow"><code>assert_exit_code "1"</code></a> (checks <code>$?</code> of the previous command)</td>
+</tr>
+<tr>
+<td>Numeric</td>
+<td><a href="https://bashunit.com/assertions#assert-greater-than" rel="nofollow"><code>assert_greater_than "1" "$count"</code></a></td>
+</tr>
+<tr>
+<td>Arrays</td>
+<td><a href="https://bashunit.com/assertions#assert-array-length" rel="nofollow"><code>assert_array_length 3 "${my_array[@]}"</code></a></td>
+</tr>
+<tr>
+<td>Files &amp; dirs</td>
+<td><a href="https://bashunit.com/assertions#assert-file-permissions" rel="nofollow"><code>assert_file_permissions 644 "$file"</code></a></td>
+</tr>
+<tr>
+<td>JSON (needs <code>jq</code>)</td>
+<td><a href="https://bashunit.com/assertions#assert-json-contains" rel="nofollow"><code>assert_json_contains ".name" "bashunit" "$json"</code></a></td>
+</tr>
+<tr>
+<td>Dates</td>
+<td><a href="https://bashunit.com/assertions#assert-date-before" rel="nofollow"><code>assert_date_before "2026-01-01" "$date"</code></a></td>
+</tr>
+<tr>
+<td>Duration</td>
+<td><a href="https://bashunit.com/assertions#assert-duration-less-than" rel="nofollow"><code>assert_duration_less_than "echo hello" 500</code></a></td>
+</tr>
+<tr>
+<td>Snapshots</td>
+<td><a href="https://bashunit.com/snapshots#assert-match-snapshot" rel="nofollow"><code>assert_match_snapshot "$(my_cmd)"</code></a></td>
+</tr>
+<tr>
+<td>Test doubles</td>
+<td><a href="https://bashunit.com/test-doubles#assert-have-been-called-times" rel="nofollow"><code>assert_have_been_called_times 2 my_fn</code></a></td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element">Documentation</h2><a id="user-content-documentation" class="anchor" aria-label="Permalink: Documentation" href="#documentation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Installation instructions, feature references, and examples are at <a href="https://bashunit.com" rel="nofollow">bashunit.com</a>.</p>
+<p>If your tests use bats, the <a href="docs/migrating-from-bats.md">migration guide</a> has a script that rewrites them, and a comparison of both.</p>
+<p>Shell tab-completion for bash and zsh is available under <a href="completions/"><code>completions/</code></a>. See the <a href="https://bashunit.com/installation#shell-completion" rel="nofollow">installation docs</a>.</p>
+<p>The <a href="editors/vscode/">VS Code extension</a> runs your tests from the Test Explorer.</p>
+<p>The <a href="https://bashunit.com/ai-agents" rel="nofollow">AI agent guide</a> covers machine-readable results and API mistakes that let generated tests pass without checking the intended behavior. Plain-text docs are available at <a href="https://bashunit.com/llms.txt" rel="nofollow"><code>llms.txt</code></a> and <a href="https://bashunit.com/llms-full.txt" rel="nofollow"><code>llms-full.txt</code></a>, with an agent skill at <a href="https://bashunit.com/bashunit-skill.md" rel="nofollow"><code>bashunit-skill.md</code></a>.</p>
+<div class="markdown-heading"><h2 class="heading-element">Contribute</h2><a id="user-content-contribute" class="anchor" aria-label="Permalink: Contribute" href="#contribute"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Issues, ideas and pull requests are welcome.
+See the <a href="https://github.com/TypedDevs/bashunit/blob/main/.github/CONTRIBUTING.md">contribution guide</a> to set up your environment.</p>

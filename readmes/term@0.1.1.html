@@ -1,0 +1,75 @@
+<!-- bpm-readme readme=https://raw.githubusercontent.com/bpkg/term/0.1.1/README.md status=ok -->
+<div class="markdown-heading"><h1 class="heading-element">term.sh</h1><a id="user-content-termsh" class="anchor" aria-label="Permalink: term.sh" href="#termsh"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Terminal fun written in bash inspired by clibs/term</p>
+<div class="markdown-heading"><h2 class="heading-element">install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="highlight highlight-source-shell"><pre>$ make install</pre></div>
+<p>or</p>
+<div class="highlight highlight-source-shell"><pre>$ <span class="pl-c1">.</span> term.sh</pre></div>
+<div class="markdown-heading"><h2 class="heading-element">usage</h2><a id="user-content-usage" class="anchor" aria-label="Permalink: usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<pre><code>usage: term [-hV] &lt;command&gt; [args]
+</code></pre>
+<div class="markdown-heading"><h2 class="heading-element">example</h2><a id="user-content-example" class="anchor" aria-label="Permalink: example" href="#example"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="highlight highlight-source-shell"><pre>$ { term color green<span class="pl-k">;</span> } <span class="pl-k">&amp;&amp;</span> { term underline<span class="pl-k">;</span> } <span class="pl-k">&amp;&amp;</span> { <span class="pl-c1">echo</span> heyaaaa<span class="pl-k">;</span> }
+heyaaaa</pre></div>
+<div class="markdown-heading"><h2 class="heading-element">api</h2><a id="user-content-api" class="anchor" aria-label="Permalink: api" href="#api"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<pre><code>commands:
+
+  write &lt;code&gt;           Write a terminal escape code
+  cursor &lt;op&gt;            Perform operation to cursor
+  color &lt;color&gt;          Set terminal color by name (See colors)
+  background &lt;color&gt;     Set terminal background by name (See colors)
+  move &lt;x&gt; &lt;y&gt;           Move to (x, y)
+  transition &lt;x&gt; &lt;y&gt;     Transition to (x, y)
+  clear &lt;section&gt;        Clear terminal section by name (See sections)
+  reset                  Reset the terminal escape code sequence
+  bright                 Write bright escape code
+  dim                    Write dim escape code
+  underline              Write underline escape code
+  blink                  Write blink escape code
+  reverse                Write reverse escape code
+  hidden                 Write hidden escape code
+
+colors:
+
+  black                  $ term color black
+  red                    $ term color red
+  green                  $ term color green
+  yellow                 $ term color yellow
+  blue                   $ term color blue
+  magenta                $ term color magenta
+  cyan                   $ term color cyan
+  white                  $ term color white
+  gray|grey              $ term color gray
+
+sections:
+
+  start                  Start of line
+  end                    End of line
+  up                     Upper section
+  down                   Lower section
+  line                   Current line
+  screen                 Entire screen
+</code></pre>
+<div class="markdown-heading"><h2 class="heading-element">histogram</h2><a id="user-content-histogram" class="anchor" aria-label="Permalink: histogram" href="#histogram"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>See <a href="https://github.com/bpkg/term/blob/master/example.sh"><code>example.sh</code></a></p>
+<pre><code>  .
+
+  .
+
+  .
+
+  .
+
+  .
+                                                        █
+  .                                                     █
+                                                        █
+  .                                                     █
+                                            █           █
+  .                                         █           █
+                                            █           █
+                                            █           █
+  .     █     █     █     █     █     █     █     █     █     █     █
+</code></pre>
+<div class="markdown-heading"><h2 class="heading-element">license</h2><a id="user-content-license" class="anchor" aria-label="Permalink: license" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>MIT</p>

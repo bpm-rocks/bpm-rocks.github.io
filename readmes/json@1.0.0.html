@@ -1,0 +1,81 @@
+<!-- bpm-readme url=https://github.com/dominictarr/JSON.sh/archive/0d5e5c77365f63809bf6e77ef44a1f34b0e05840.tar.gz status=ok -->
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">JSON.sh</h1><a id="user-content-jsonsh" class="anchor" aria-label="Permalink: JSON.sh" href="#jsonsh"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">yo, so it's a json parser written in shell, compatible with ash, bash, dash and zsh</p>
+<p dir="auto"><a href="https://travis-ci.org/dominictarr/JSON.sh" rel="nofollow"><img src="https://camo.githubusercontent.com/6f2c72cec0c3cad6c52c6ae7897b8301d2ec3b3e1e3711e70e842825f74ecb54/68747470733a2f2f7365637572652e7472617669732d63692e6f72672f646f6d696e6963746172722f4a534f4e2e73682e706e673f6272616e63683d6d6173746572" alt="travis" data-canonical-src="https://secure.travis-ci.org/dominictarr/JSON.sh.png?branch=master" style="max-width: 100%;"></a></p>
+<p dir="auto">pipe json to it, and it traverses the json objects and prints out the
+path to the current object (as a JSON array) and then the object, without whitespace.</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="$ json_parse &lt; package.json
+[&quot;name&quot;]  &quot;JSON.sh&quot;
+[&quot;version&quot;]  &quot;0.0.0&quot;
+[&quot;description&quot;]  &quot;&quot;
+[&quot;homepage&quot;]  &quot;http://github.com/dominictarr/JSON.sh&quot;
+[&quot;repository&quot;,&quot;type&quot;]  &quot;git&quot;
+[&quot;repository&quot;,&quot;url&quot;]  &quot;https://github.com/dominictarr/JSON.sh.git&quot;
+[&quot;repository&quot;]  {&quot;type&quot;:&quot;git&quot;,&quot;url&quot;:&quot;https://github.com/dominictarr/JSON.sh.git&quot;}
+[&quot;bin&quot;,&quot;json_parse&quot;]  &quot;./JSON.sh&quot;
+[&quot;bin&quot;]  {&quot;json_parse&quot;:&quot;./JSON.sh&quot;}
+[&quot;dependencies&quot;]  {}
+#  ... etc"><pre>$ json_parse <span class="pl-k">&lt;</span> package.json
+[<span class="pl-s"><span class="pl-pds">"</span>name<span class="pl-pds">"</span></span>]  <span class="pl-s"><span class="pl-pds">"</span>JSON.sh<span class="pl-pds">"</span></span>
+[<span class="pl-s"><span class="pl-pds">"</span>version<span class="pl-pds">"</span></span>]  <span class="pl-s"><span class="pl-pds">"</span>0.0.0<span class="pl-pds">"</span></span>
+[<span class="pl-s"><span class="pl-pds">"</span>description<span class="pl-pds">"</span></span>]  <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
+[<span class="pl-s"><span class="pl-pds">"</span>homepage<span class="pl-pds">"</span></span>]  <span class="pl-s"><span class="pl-pds">"</span>http://github.com/dominictarr/JSON.sh<span class="pl-pds">"</span></span>
+[<span class="pl-s"><span class="pl-pds">"</span>repository<span class="pl-pds">"</span></span>,<span class="pl-s"><span class="pl-pds">"</span>type<span class="pl-pds">"</span></span>]  <span class="pl-s"><span class="pl-pds">"</span>git<span class="pl-pds">"</span></span>
+[<span class="pl-s"><span class="pl-pds">"</span>repository<span class="pl-pds">"</span></span>,<span class="pl-s"><span class="pl-pds">"</span>url<span class="pl-pds">"</span></span>]  <span class="pl-s"><span class="pl-pds">"</span>https://github.com/dominictarr/JSON.sh.git<span class="pl-pds">"</span></span>
+[<span class="pl-s"><span class="pl-pds">"</span>repository<span class="pl-pds">"</span></span>]  {<span class="pl-s"><span class="pl-pds">"</span>type<span class="pl-pds">"</span></span>:<span class="pl-s"><span class="pl-pds">"</span>git<span class="pl-pds">"</span></span>,<span class="pl-s"><span class="pl-pds">"</span>url<span class="pl-pds">"</span></span>:<span class="pl-s"><span class="pl-pds">"</span>https://github.com/dominictarr/JSON.sh.git<span class="pl-pds">"</span></span>}
+[<span class="pl-s"><span class="pl-pds">"</span>bin<span class="pl-pds">"</span></span>,<span class="pl-s"><span class="pl-pds">"</span>json_parse<span class="pl-pds">"</span></span>]  <span class="pl-s"><span class="pl-pds">"</span>./JSON.sh<span class="pl-pds">"</span></span>
+[<span class="pl-s"><span class="pl-pds">"</span>bin<span class="pl-pds">"</span></span>]  {<span class="pl-s"><span class="pl-pds">"</span>json_parse<span class="pl-pds">"</span></span>:<span class="pl-s"><span class="pl-pds">"</span>./JSON.sh<span class="pl-pds">"</span></span>}
+[<span class="pl-s"><span class="pl-pds">"</span>dependencies<span class="pl-pds">"</span></span>]  {}
+<span class="pl-c"><span class="pl-c">#</span>  ... etc</span></pre></div>
+<p dir="auto">a more complex example:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="curl registry.npmjs.org/express | ./JSON.sh | egrep '\[&quot;versions&quot;,&quot;[^&quot;]*&quot;\]'
+... try it and see"><pre>curl registry.npmjs.org/express <span class="pl-k">|</span> ./JSON.sh <span class="pl-k">|</span> egrep <span class="pl-s"><span class="pl-pds">'</span>\["versions","[^"]*"\]<span class="pl-pds">'</span></span>
+... try it and see</pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Options</h2><a id="user-content-options" class="anchor" aria-label="Permalink: Options" href="#options"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">-b</p>
+<blockquote>
+<p dir="auto">Brief output. Combines 'Leaf only' and 'Prune empty' options.</p>
+</blockquote>
+<p dir="auto">-l</p>
+<blockquote>
+<p dir="auto">Leaf only. Only show leaf nodes, which stops data duplication.</p>
+</blockquote>
+<p dir="auto">-p</p>
+<blockquote>
+<p dir="auto">Prune empty. Exclude fields with empty values.</p>
+</blockquote>
+<p dir="auto">-n</p>
+<blockquote>
+<p dir="auto">No-head. Don't show nodes that have no path. Normally these output a leading '[]', which you can't use in a bash array.</p>
+</blockquote>
+<p dir="auto">-s</p>
+<blockquote>
+<p dir="auto">Remove escaping of the solidus symbol (stright slash).</p>
+</blockquote>
+<p dir="auto">-h</p>
+<blockquote>
+<p dir="auto">Show help text.</p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Cool Links</h2><a id="user-content-cool-links" class="anchor" aria-label="Permalink: Cool Links" href="#cool-links"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><a href="https://github.com/step-/JSON.awk">step-/JSON.awk</a> JSON.sh ported to awk</li>
+<li><a href="https://github.com/kristopolous/TickTick">kristopolous/TickTick</a> Object Oriented BASH</li>
+<li><a href="https://github.com/archan937/jsonv.sh">archan937/jsonv.sh</a></li>
+<li><a href="https://github.com/mclarkson/JSONPath.sh">mclarkson/JSONPath.sh</a> JSONPath based on JSON.sh</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installation</h2><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Install with npm, pip or from AUR on Archlinux:</p>
+<ul dir="auto">
+<li><code>npm install -g JSON.sh</code></li>
+<li><code>pip install git+https://github.com/dominictarr/JSON.sh#egg=JSON.sh</code></li>
+<li><code>yaourt -Sy json-sh</code>
+(<a href="https://aur.archlinux.org/packages/json-sh/" rel="nofollow">json-sh on aur</a>
+thanks to <a href="https://github.com/kremlin-">kremlin-</a>)</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">This software is available under the following licenses:</p>
+<ul dir="auto">
+<li>MIT</li>
+<li>Apache 2</li>
+</ul>
+</article></div>

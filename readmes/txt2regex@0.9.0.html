@@ -1,0 +1,178 @@
+<!-- bpm-readme url=https://github.com/aureliojargas/txt2regex/archive/refs/tags/v0.9.tar.gz status=ok -->
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">txt2regex — The console regular expression wizard</h2><a id="user-content-txt2regex--the-console-regular-expression-wizard" class="anchor" aria-label="Permalink: txt2regex — The console regular expression wizard" href="#txt2regex--the-console-regular-expression-wizard"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/b69bcd1edec38c8be9adc71cc84d8fa70dfc714d79bc2285a344a801c5ac7d90/68747470733a2f2f617572656c696f2e6e65742f70726f6a656374732f7478743272656765782f696d672f73637265656e73686f742e706e67"><img src="https://camo.githubusercontent.com/b69bcd1edec38c8be9adc71cc84d8fa70dfc714d79bc2285a344a801c5ac7d90/68747470733a2f2f617572656c696f2e6e65742f70726f6a656374732f7478743272656765782f696d672f73637265656e73686f742e706e67" alt="" data-canonical-src="https://aurelio.net/projects/txt2regex/img/screenshot.png" style="max-width: 100%;"></a></p>
+<ul dir="auto">
+<li>Author: <a href="https://aurelio.net/about.html" rel="nofollow">Aurelio Jargas</a></li>
+<li>License: GPL</li>
+<li>First release: 2001-02-23</li>
+<li>Requires: Bash &gt;= 3.0</li>
+<li>Website: <a href="https://aurelio.net/projects/txt2regex/" rel="nofollow">https://aurelio.net/projects/txt2regex/</a></li>
+</ul>
+<p dir="auto">Txt2regex is a regular expression wizard that converts human sentences
+to regexes. In a simple interactive console interface, the user answer
+questions and the program builds the regexes for more than 20 flavors
+like grep, Vim, Emacs, JavaScript, PHP, Python, PostgreSQL.</p>
+<p dir="auto">Txt2regex is a one-file shell script made 100% with Bash builtin
+commands. The only requirement is Bash itself, since no grep, find, sed
+or any other system commands are used.</p>
+<p dir="auto">See <a href="tests/cmdline.md">tests/cmdline.md</a> for a list of all the
+available command line options and examples on using them.</p>
+<p dir="auto">See <a href="tests/features.md">tests/features.md</a> for some of the special
+features txt2regex has to handle user input and compose proper regexes.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Running</h2><a id="user-content-running" class="anchor" aria-label="Permalink: Running" href="#running"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Txt2regex is a stand-alone Bash script, it doesn't need to be installed.
+Just run it:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="bash txt2regex.sh"><pre class="notranslate"><code>bash txt2regex.sh
+</code></pre></div>
+<p dir="auto">Making it an executable file, you can run it directly:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="chmod +x txt2regex.sh
+./txt2regex.sh"><pre class="notranslate"><code>chmod +x txt2regex.sh
+./txt2regex.sh
+</code></pre></div>
+<p dir="auto">If you want it in <a href="https://github.com/aureliojargas/txt2regex/tree/master/po">another language</a> besides English:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="make install BINDIR=. LOCALEDIR=po
+LANG=es_ES ./txt2regex"><pre class="notranslate"><code>make install BINDIR=. LOCALEDIR=po
+LANG=es_ES ./txt2regex
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Supported flavors</h2><a id="user-content-supported-flavors" class="anchor" aria-label="Permalink: Supported flavors" href="#supported-flavors"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-text-shell-session notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="$ bash txt2regex.sh --showmeta
+
+awk             +      ?             |      ()    awk version 20121220
+chicken         +      ?     {}      |      ()    CHICKEN 4.12.0
+ed             \+     \?   \{\}     \|    \(\)    GNU Ed 1.10
+egrep           +      ?     {}      |      ()    grep (GNU grep) 3.1
+emacs           +      ? \\{\\}    \\|  \\(\\)    GNU Emacs 25.2.2
+expect          +      ?     {}      |      ()    expect version 5.45.4
+find            +      ?     {}      |      ()    find (GNU findutils) 4.7.0-git
+gawk            +      ?     {}      |      ()    GNU Awk 4.1.4
+grep           \+     \?   \{\}     \|    \(\)    grep (GNU grep) 3.1
+javascript      +      ?     {}      |      ()    node v8.10.0
+lex             +      ?     {}      |      ()    flex 2.6.4
+mawk            +      ?             |      ()    mawk 1.3.3 Nov 1996
+mysql           +      ?     {}      |      ()    mysql  Ver 14.14 Distrib 5.7.29
+perl            +      ?     {}      |      ()    perl v5.26.1
+php             +      ?     {}      |      ()    PHP 7.2.24-0ubuntu0.18.04.4
+postgres        +      ?     {}      |      ()    psql (PostgreSQL) 10.12
+procmail        +      ?             |      ()    procmail v3.23pre 2001/09/13
+python          +      ?     {}      |      ()    Python 3.6.9
+sed            \+     \?   \{\}     \|    \(\)    sed (GNU sed) 4.4
+tcl             +      ?     {}      |      ()    tcl 8.6
+vi                         \{\}           \(\)    nvi 1.81.6-13
+vim            \+     \=    \{}     \|    \(\)    VIM - Vi IMproved 8.0 (2016 Sep 12)
+
+NOTE: . [] [^] and * are the same on all programs.
+
+$"><pre>$ <span class="pl-s1">bash txt2regex.sh --showmeta</span>
+
+<span class="pl-c1">awk             +      ?             |      ()    awk version 20121220</span>
+<span class="pl-c1">chicken         +      ?     {}      |      ()    CHICKEN 4.12.0</span>
+<span class="pl-c1">ed             \+     \?   \{\}     \|    \(\)    GNU Ed 1.10</span>
+<span class="pl-c1">egrep           +      ?     {}      |      ()    grep (GNU grep) 3.1</span>
+<span class="pl-c1">emacs           +      ? \\{\\}    \\|  \\(\\)    GNU Emacs 25.2.2</span>
+<span class="pl-c1">expect          +      ?     {}      |      ()    expect version 5.45.4</span>
+<span class="pl-c1">find            +      ?     {}      |      ()    find (GNU findutils) 4.7.0-git</span>
+<span class="pl-c1">gawk            +      ?     {}      |      ()    GNU Awk 4.1.4</span>
+<span class="pl-c1">grep           \+     \?   \{\}     \|    \(\)    grep (GNU grep) 3.1</span>
+<span class="pl-c1">javascript      +      ?     {}      |      ()    node v8.10.0</span>
+<span class="pl-c1">lex             +      ?     {}      |      ()    flex 2.6.4</span>
+<span class="pl-c1">mawk            +      ?             |      ()    mawk 1.3.3 Nov 1996</span>
+<span class="pl-c1">mysql           +      ?     {}      |      ()    mysql  Ver 14.14 Distrib 5.7.29</span>
+<span class="pl-c1">perl            +      ?     {}      |      ()    perl v5.26.1</span>
+<span class="pl-c1">php             +      ?     {}      |      ()    PHP 7.2.24-0ubuntu0.18.04.4</span>
+<span class="pl-c1">postgres        +      ?     {}      |      ()    psql (PostgreSQL) 10.12</span>
+<span class="pl-c1">procmail        +      ?             |      ()    procmail v3.23pre 2001/09/13</span>
+<span class="pl-c1">python          +      ?     {}      |      ()    Python 3.6.9</span>
+<span class="pl-c1">sed            \+     \?   \{\}     \|    \(\)    sed (GNU sed) 4.4</span>
+<span class="pl-c1">tcl             +      ?     {}      |      ()    tcl 8.6</span>
+<span class="pl-c1">vi                         \{\}           \(\)    nvi 1.81.6-13</span>
+<span class="pl-c1">vim            \+     \=    \{}     \|    \(\)    VIM - Vi IMproved 8.0 (2016 Sep 12)</span>
+
+<span class="pl-c1">NOTE: . [] [^] and * are the same on all programs.</span>
+
+$</pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Regex tester to gather "real life" data</h2><a id="user-content-regex-tester-to-gather-real-life-data" class="anchor" aria-label="Permalink: Regex tester to gather &quot;real life&quot; data" href="#regex-tester-to-gather-real-life-data"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Txt2regex needs to know regex-related information for each flavor it
+supports. For example:</p>
+<ul dir="auto">
+<li>Which metacharacters are supported?</li>
+<li>How to escape a metacharacter to match it literally?</li>
+<li>Are POSIX character classes supported?</li>
+</ul>
+<p dir="auto">Instead of relying in documentation to get that information, the
+<a href="tests/regex-tester.sh">tests/regex-tester.sh</a> script calls the real
+programs with specially crafted regexes and sample texts, verifying how
+those programs behave in "real life".</p>
+<p dir="auto">To have a trackable and public record, the output of this tester is also
+saved to this repository, in a readable and grepable plain text file:
+<a href="tests/regex-tester.txt">tests/regex-tester.txt</a>. Future changes in
+behavior can be easily detected.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Testing</h2><a id="user-content-testing" class="anchor" aria-label="Permalink: Testing" href="#testing"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>
+<p dir="auto"><code>make test</code> — to run all the tests in the current Bash version on your
+machine.</p>
+</li>
+<li>
+<p dir="auto"><code>make test-bash</code> — to run all the tests in all the released Bash
+versions since 3.0 (requires Docker).</p>
+</li>
+<li>
+<p dir="auto"><code>make test-regex</code> — to run the regex tester (requires Docker).</p>
+</li>
+</ul>
+<p dir="auto">Check the <a href="Makefile">Makefile</a> for the details on what gets executed.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Translators</h2><a id="user-content-translators" class="anchor" aria-label="Permalink: Translators" href="#translators"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="ca       Catalan       Carles (ChAoS)
+de_DE    German        Jan Parthey
+es_ES    Spanish       Diego Moya
+fr_FR    French        wwp
+id_ID    Indonesian    Muhamad Faizal
+it_IT    Italian       Daniele Pizzolli
+ja       Japanese      Hajime Dei
+pl_PL    Polish        Chris Piechowicz
+pt_BR    Portuguese    Aurelio Jargas
+ro_RO    Romanian      Robert Claudiu Gheorghe
+tr       Turkish       erayalakese"><pre class="notranslate"><code>ca       Catalan       Carles (ChAoS)
+de_DE    German        Jan Parthey
+es_ES    Spanish       Diego Moya
+fr_FR    French        wwp
+id_ID    Indonesian    Muhamad Faizal
+it_IT    Italian       Daniele Pizzolli
+ja       Japanese      Hajime Dei
+pl_PL    Polish        Chris Piechowicz
+pt_BR    Portuguese    Aurelio Jargas
+ro_RO    Romanian      Robert Claudiu Gheorghe
+tr       Turkish       erayalakese
+</code></pre></div>
+<p dir="auto">To translate txt2regex to your language:</p>
+<ul dir="auto">
+<li>translate the <a href="https://github.com/aureliojargas/txt2regex/blob/master/po/txt2regex.pot">po/txt2regex.pot</a> file (in the <code>msgstr</code> lines)</li>
+<li>save it as <code>po/XX.po</code> (where XX is the <a href="https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes" rel="nofollow">two-letter code</a> for
+your language)</li>
+<li>submit this new <code>.po</code> file in a pull request</li>
+</ul>
+<p dir="auto">Check the <a href="https://github.com/aureliojargas/txt2regex/tree/master/po">current translations</a> for reference.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">FAQ</h2><a id="user-content-faq" class="anchor" aria-label="Permalink: FAQ" href="#faq"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Why?</h3><a id="user-content-why" class="anchor" aria-label="Permalink: Why?" href="#why"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>To try to make simple regexes less painful for beginners.</li>
+<li>To have a reliable source for the specific regex syntax and rules from
+different flavors.</li>
+<li>To have coding fun :)</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">What is that <code>&lt;TAB&gt;</code> that appears in the regex?</h3><a id="user-content-what-is-that-tab-that-appears-in-the-regex" class="anchor" aria-label="Permalink: What is that &lt;TAB&gt; that appears in the regex?" href="#what-is-that-tab-that-appears-in-the-regex"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">That <code>&lt;TAB&gt;</code> represents a literal tab character. When using the regex in
+the desired external program, remember to change that to a literal tab.
+This is required by programs that do not support using <code>\t</code> as a
+shortcut for the tab character.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Why my terminal size (lines/columns) is not detected?</h3><a id="user-content-why-my-terminal-size-linescolumns-is-not-detected" class="anchor" aria-label="Permalink: Why my terminal size (lines/columns) is not detected?" href="#why-my-terminal-size-linescolumns-is-not-detected"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Txt2regex uses the environment variables <code>$LINES</code> and <code>$COLUMNS</code> to get
+the current terminal size. Make sure you have them exported, otherwise
+the default 80x25 size will be assumed.</p>
+<p dir="auto">To check if the variables are exported, run:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="bash -c 'echo $COLUMNS $LINES'"><pre>bash -c <span class="pl-s"><span class="pl-pds">'</span>echo $COLUMNS $LINES<span class="pl-pds">'</span></span></pre></div>
+<p dir="auto">If no numbers are shown in the output, a quick fix is running:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="export COLUMNS LINES"><pre><span class="pl-k">export</span> COLUMNS LINES</pre></div>
+<p dir="auto">As a permanent fix, add the previous <code>export</code> command to a Bash
+configuration file, such as <code>~/.bashrc</code>.</p>
+</article></div>

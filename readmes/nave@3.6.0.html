@@ -1,0 +1,334 @@
+<!-- bpm-readme readme=https://raw.githubusercontent.com/isaacs/nave/v3.6.0/README.md status=ok -->
+<div class="markdown-heading"><h1 class="heading-element">nave</h1><a id="user-content-nave" class="anchor" aria-label="Permalink: nave" href="#nave"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Virtual Environments for Node.</p>
+<p>Switch out your node version and global npm install space in one
+command.  Supports named environments. Uses subshells by default so
+that you can <code>^D</code> or <code>exit</code> out of an environment quickly.</p>
+<p>No need to edit <code>.bashrc</code> or <code>.profile</code>, just install and go.</p>
+<div class="markdown-heading"><h2 class="heading-element">Installation</h2><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>If you want a global <code>nave</code> command, you could install this thing with
+npm.  But that's not really necessary.  You can run the <code>nave.sh</code>
+shell script from here, or symlink it wherever you want, or even
+just download the script and just put it where you want it.</p>
+<pre><code>curl https://raw.githubusercontent.com/isaacs/nave/main/nave.sh &gt; /usr/local/bin/nave
+chmod 0755 /usr/local/bin/nave
+</code></pre>
+<div class="markdown-heading"><h3 class="heading-element">with <a href="http://npm.im" rel="nofollow">npm</a>
+</h3><a id="user-content-with-npm" class="anchor" aria-label="Permalink: with npm" href="#with-npm"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>If you have npm, presumably you already have Node, so it's a tiny bit
+silly, but maybe you like installing the top-level Node some other
+way, and install your subshell version switcher with npm.  Why is a
+bash program in npm anyway?  It's fine.  Bits don't judge.</p>
+<pre><code>npm install -g nave
+</code></pre>
+<div class="markdown-heading"><h2 class="heading-element">Usage</h2><a id="user-content-usage" class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>To use a version of node, you do this:</p>
+<pre><code>nave use &lt;some version&gt;
+</code></pre>
+<p>If you want to name a virtual env, you can do this:</p>
+<pre><code>nave use &lt;some name&gt;
+</code></pre>
+<p>If that virtual env doesn't already exist, it'll prompt you to choose
+a version.</p>
+<p>Both of these commands drop you into a subshell.  Exit the shell with
+<code>exit</code> or <code>^D</code> to go back from whence you came.</p>
+<p>Here's the full usage statement:</p>
+<pre><code>Usage: nave &lt;cmd&gt;
+
+COMMANDS
+
+  install &lt;version&gt;     Install the version specified (ex: 12.8.0)
+  install &lt;name&gt; &lt;ver&gt;  Install the version as a named env
+  use &lt;version&gt;         Enter a subshell where &lt;version&gt; is being used
+  use &lt;ver&gt; &lt;program&gt;   Enter a subshell, and run "&lt;program&gt;", then exit
+  use &lt;name&gt; &lt;ver&gt;      Create a named env, using the specified version.
+                        If the name already exists, but the version differs,
+                        then it will update the link.
+  usemain &lt;version&gt;     Install in /usr/local/bin (ie, use as your main nodejs)
+  clean &lt;version&gt;       Delete the source code for &lt;version&gt;
+  uninstall &lt;version&gt;   Delete the install for &lt;version&gt;
+  ls                    List versions currently installed
+  ls-remote             List remote node versions
+  ls-all                List remote and local node versions
+  latest                Show the most recent dist version
+  cache                 Clear or view the cache
+  help                  Output help information
+  auto                  Find a .naverc and then be in that env
+                        If no .naverc is found, then alias for 'nave exit'
+  auto &lt;dir&gt;            cd into &lt;dir&gt;, then find a .naverc, and be in that env
+                        If no .naverc is found, then alias for 'nave exit' in
+                        the specified directory.
+  auto &lt;dir&gt; &lt;cmd&gt;      cd into &lt;dir&gt;, then find a .naverc, and run a command
+                        in that env
+                        If no .naverc is found, then alias for 'nave exit &lt;cmd&gt;'
+                        in the specified directory.
+  should-auto           Exits with 1 if the nave auto env already
+                        matches the config, or 0 if a change should
+                        be made (ie, by calling 'nave auto')
+                        An explicit call to 'nave use' or 'nave exit' will
+                        tell nave that it should NOT auto.
+  get &lt;variable&gt;        Print out various nave config values.
+  skill                 Write the nave agent skill to the project's agent
+                        skill folders, and to the folder of the agent
+                        running the command.
+  skill &lt;agent&gt;         Write the nave agent skill to the project folder
+                        of the named agent: claude, cursor, gemini,
+                        copilot, codex, antigravity, or agents.
+  skill &lt;folder&gt;        Write the nave agent skill to &lt;folder&gt;/nave.
+  exit                  Unset all the NAVE environs (use with 'exec')
+  exit &lt;cmd&gt;            Run the specified command in a nave-free environment
+                        (Note that nave will still set NAVE_EXIT=1 in order to
+                        prevent 'nave should-auto' from evaluating true.)
+
+VERSION STRINGS
+
+  Any command that calls for a version can be provided any of the
+  following "version-ish" identifies:
+
+  - x.y.z       A specific SemVer tuple
+  - x.y         Major and minor version number
+  - x           Just a major version number
+  - lts         The most recent LTS (long-term support) node version
+  - lts/&lt;name&gt;  The latest in a named LTS set. (argon, boron, etc.)
+  - lts/*       Same as just "lts"
+  - latest      The most recent (non-LTS) version
+  - stable      Backwards-compatible alias for "lts".
+
+  To exit a nave subshell, type 'exit' or press ^D.
+  To run nave *without* a subshell, do 'exec nave use &lt;version&gt;'.
+  To clear the settings from a nave env, use 'exec nave exit'
+
+ENVIRONMENT VARIABLES
+
+  The following environment variables can be set to change nave's behavior.
+
+  NAVE_DIR        Root directory for nave to operate in.  Defaults to
+                  $XDG_CONFIG_HOME/nave if set (eg, ~/.config/nave), or
+                  ~/.nave otherwise.
+  NAVE_NPX        Set this to '1' to add node_modules/.bin to the PATH
+  NAVE_DEBUG      Set this to '1' to run in debug mode.
+  NAVE_CACHE_DUR  Duration in seconds to cache version information (86400)
+  NAVEUA          User-agent header to send when fetching version information
+  NAVE_SRC_ONLY   Set to '1' to *only* build node from source, and never use
+                  binary distributions.  (This is much slower!)
+  NAVE_JOBS       Set to the number of JOBS to use when building node.
+                  Defaults to the number of CPUs on the system.
+  NODEDIST        The distribution server to fetch node from.  Defaults to
+                  https://nodejs.org/dist
+  NAVE_CONFIG     Arguments to pass to ./configure when building from source.
+
+  Nave sets the following environment variables when in use:
+
+  NAVE            A descriptive string of the nave setting in use.
+  NAVENAME        The name, in named subshells, otherwise $NAVEVERSION
+  NAVEVERSION     The version of node in use.
+  NAVELVL         The number of subshells currently in use (like bash $SHLVL)
+  NAVE_LOGIN      '1' in interactive nave subshells, '0' otherwise.
+  NAVE_ROOT       Location of nave installed environments
+  NAVE_SRC        Location of downloaded Node.js source
+  NAVE_AUTO_RC    The .naverc file used by 'nave auto'
+  NAVE_AUTO_CFG   The contents of the .naverc file used by 'nave auto'
+
+CONFIGURATION FILES
+
+  Nave subshells will source the same .bashrc, .bash_profile, .zprofile, etc.
+  configuration files as normal shells, based on whether it is being run as a
+  login shell, or to run a specific command.
+
+  In addition, the following files are sourced in all nave subshells if found,
+  after the normal shell profile files, in the following order, based on the
+  resulting environment variables described above. When run in a subdirectory,
+  nave will walk up the directory tree looking for any of these that it finds,
+  but will not walk up further than any folder containing a '.git' entry.
+
+    .nave_profile_${NAVE}
+    .nave_profile_${NAVENAME}, if a named environment
+    .nave_profile_${NAVEVERSION}, eg .nave_profile_16.19.0
+    .nave_profile_${NAVEVERSION major.minor}, eg .nave_profile_16.19
+    .nave_profile_${NAVEVERSION major}, eg .nave_profile_16
+    .nave_profile
+
+  Finally, it will always source ${NAVEDIR}/../.naverc if present.
+  (eg, ~/.config/.naverc)
+
+  These may be used to set project-specific confirations, env variables, or
+  other behavior based on the Nave environment in use, without the use of
+  configuration files in the home directory.
+
+  The 'nave auto' command will walk up the directory tree looking for a
+  '.naverc' or '.nvmrc' file, and use the contents as arguments to 'nave use'.
+</code></pre>
+<div class="markdown-heading"><h2 class="heading-element">Subshell-free operation</h2><a id="user-content-subshell-free-operation" class="anchor" aria-label="Permalink: Subshell-free operation" href="#subshell-free-operation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>If you prefer to not enter a subshell, just run nave with <code>exec</code></p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c1">exec</span> nave use lts/argon</pre></div>
+<p>You could even add something like this to your <code>.bashrc</code> file to save
+on typing:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-en">n</span> () {
+  <span class="pl-c1">exec</span> nave <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$@</span><span class="pl-pds">"</span></span>
+}</pre></div>
+<div class="markdown-heading"><h2 class="heading-element">Running shell script with specific version of Node.js</h2><a id="user-content-running-shell-script-with-specific-version-of-nodejs" class="anchor" aria-label="Permalink: Running shell script with specific version of Node.js" href="#running-shell-script-with-specific-version-of-nodejs"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>If there is need to run a shell script with version of node.js
+provided by nave following snippet can be inserted into script:</p>
+<div class="highlight highlight-source-shell"><pre>[ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${IN_SUBSHELL}</span><span class="pl-pds">"</span></span> <span class="pl-k">!=</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$0</span><span class="pl-pds">"</span></span> ] <span class="pl-k">&amp;&amp;</span> <span class="pl-c1">exec</span> env IN_SUBSHELL=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$0</span><span class="pl-pds">"</span></span> nave use 5.0.0 bash <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$0</span><span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$@</span><span class="pl-pds">"</span></span> <span class="pl-k">||</span> <span class="pl-c1">:</span></pre></div>
+<div class="markdown-heading"><h2 class="heading-element">AUTOMAGICAL!</h2><a id="user-content-automagical" class="anchor" aria-label="Permalink: AUTOMAGICAL!" href="#automagical"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>You can put a <code>.naverc</code> file in the root of your project (or
+anywhere).  This file should contain the version that you want to use.
+It can be something like <code>lts/boron</code> or <code>16</code> or <code>latest</code></p>
+<pre><code>echo lts/boron &gt; ~/projects/my-project/.naverc
+</code></pre>
+<p>Then you can run <code>nave auto</code> to load the appropriate environment.</p>
+<div class="markdown-heading"><h3 class="heading-element">BUT THAT'S NOT NEARLY MAGICAL OR AUTO ENOUGH FOR ME THOUGH</h3><a id="user-content-but-thats-not-nearly-magical-or-auto-enough-for-me-though" class="anchor" aria-label="Permalink: BUT THAT'S NOT NEARLY MAGICAL OR AUTO ENOUGH FOR ME THOUGH" href="#but-thats-not-nearly-magical-or-auto-enough-for-me-though"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>If you want to get even more absurd/automated, put this in your bash
+settings (like <code>~/.bashrc</code> or whatever)</p>
+<pre><code>alias cd='exec nave auto'
+</code></pre>
+<p>and then every time you <code>cd</code> into a different folder, it'll
+automatically load the correct nave settings, or exit nave-land if no
+automatic stuff could be found.</p>
+<p>Note that doing this will also cause it to <em>exit</em> the nave environment
+when you cd to a directory that doesn't have a nave setting, so it can
+interfere with "normal" nave operation.</p>
+<p>Also, aliasing <code>cd</code> is a very all-consuming type of change to make to
+one's system.  You might wish to give it some other name, so that you
+can switch directories without affecting environment variables as a
+potentially surprising side effect, or even just run <code>exec nave auto</code>
+as an explicit action whenever you want this behavior to happen.</p>
+<p>Bottom line, it's your shell, and I hope that this helps you enjoy it
+more :)</p>
+<div class="markdown-heading"><h3 class="heading-element">NO THAT'S TOO MAGICAL, BE JUST SLIGHTLY LESS MAGICAL THAN THAT</h3><a id="user-content-no-thats-too-magical-be-just-slightly-less-magical-than-that" class="anchor" aria-label="Permalink: NO THAT'S TOO MAGICAL, BE JUST SLIGHTLY LESS MAGICAL THAN THAT" href="#no-thats-too-magical-be-just-slightly-less-magical-than-that"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Ok, put this snippet in a <code>PROMPT_COMMAND</code> export in your bash
+profile (<code>.bashrc</code> or <code>.bash_profile</code> or whatever you use for
+that).</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-k">export</span> PROMPT_COMMAND=<span class="pl-s"><span class="pl-pds">'</span>nave should-auto &amp;&amp; exec nave auto<span class="pl-pds">'</span></span></pre></div>
+<p>Now you'll always be in the configured nave environment in any
+project with a <code>.naverc</code> (or <code>.nvmrc</code>), and always <em>not</em> in a
+nave environment in your main shell in any folder that isn't
+set up for nave auto.</p>
+<p>This has no effect on the normal nave subshells you get from
+<code>nave use</code>.</p>
+<p>The output of your <code>PROMPT_COMMAND</code> is used for the main bash
+prompt, so you can also do some fancy stuff like this:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-en">__prompt</span> () {
+  <span class="pl-k">if</span> nave should-auto<span class="pl-k">;</span> <span class="pl-k">then</span>
+    <span class="pl-c1">exec</span> nave auto
+  <span class="pl-k">if</span>
+  <span class="pl-c"><span class="pl-c">#</span> Show the nave version in white-on-blue, but the "normal" node</span>
+  <span class="pl-c"><span class="pl-c">#</span> version in green</span>
+  <span class="pl-k">if</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$NAVE</span><span class="pl-pds">"</span></span> <span class="pl-k">!=</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span> ]<span class="pl-k">;</span> <span class="pl-k">then</span>
+    <span class="pl-c1">echo</span> -ne <span class="pl-s"><span class="pl-pds">"</span> \033[44;37mnode@<span class="pl-smi">$NAVE</span>\033[0m<span class="pl-pds">"</span></span>
+  <span class="pl-k">else</span>
+    <span class="pl-c1">echo</span> -ne <span class="pl-s"><span class="pl-pds">"</span> \033[32mnode@<span class="pl-s"><span class="pl-pds">$(</span>node -p <span class="pl-s"><span class="pl-pds">'</span>process.version.slice(1)<span class="pl-pds">'</span></span> <span class="pl-k">2&gt;</span>/dev/null<span class="pl-pds">)</span></span>\033[0m<span class="pl-pds">"</span></span>
+  <span class="pl-k">fi</span>
+}
+PS1=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\\</span>$ <span class="pl-pds">"</span></span>
+<span class="pl-k">export</span> PROMPT_COMMAND=<span class="pl-s"><span class="pl-pds">'</span>__prompt<span class="pl-pds">'</span></span></pre></div>
+<div class="markdown-heading"><h2 class="heading-element">Agent skill</h2><a id="user-content-agent-skill" class="anchor" aria-label="Permalink: Agent skill" href="#agent-skill"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Nave ships an <a href="https://agentskills.io" rel="nofollow">agent skill</a> in
+<code>skills/nave/SKILL.md</code>. It tells AI coding agents how to use nave to
+run commands in other Node.js versions.</p>
+<p>If you install nave as a dependency with pnpm, pnpm can link the
+skill into your project's agent skill folders. See
+<a href="https://pnpm.io/agent-skills" rel="nofollow">https://pnpm.io/agent-skills</a>.</p>
+<p>You can also write the skill with nave:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c"><span class="pl-c">#</span> write to the agent skill folders in this project (such as</span>
+<span class="pl-c"><span class="pl-c">#</span> .claude/skills), and to the folder of the agent running nave</span>
+nave skill
+
+<span class="pl-c"><span class="pl-c">#</span> write to the project skill folder of one agent</span>
+nave skill claude
+
+<span class="pl-c"><span class="pl-c">#</span> write to &lt;folder&gt;/nave/SKILL.md</span>
+nave skill <span class="pl-k">~</span>/.claude/skills</pre></div>
+<p>The project is the nearest folder above the current folder that
+contains <code>.git</code>, or the current folder if there is none. When no
+project skill folder exists and nave can not tell which agent runs
+it, <code>nave skill</code> writes to <code>.agents/skills</code>.</p>
+<div class="markdown-heading"><h2 class="heading-element">env vars</h2><a id="user-content-env-vars" class="anchor" aria-label="Permalink: env vars" href="#env-vars"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<code>$NAVE</code> The current shell.  Either a version, or a name and version.</li>
+<li>
+<code>$NAVE_NPX</code> Set to <code>"1"</code> to add <code>node_modules/.bin</code> to the
+<code>$PATH</code> in all nave shells (including the main shell when <code>exec nave auto</code> is used).</li>
+<li>
+<code>$NAVE_AUTO_RC</code> The <code>.naverc</code> file found by <code>nave auto</code>.</li>
+<li>
+<code>$NAVE_AUTO_CFG</code> The contents of the <code>.naverc</code> file that was
+read when entering the <code>nave auto</code> environment.</li>
+<li>
+<code>$NAVENAME</code> The name of the current shell.  Equal to <code>$NAVEVERSION</code>
+in unnammed environments.</li>
+<li>
+<code>$NAVEVERSION</code> The version of node that the current shell is
+pointing to.  (This should comply with <code>node -v</code>.)</li>
+<li>
+<code>$NAVELVL</code> The level of nesting in the subshell.</li>
+<li>
+<code>$NAVE_DEBUG</code> Set to 1 to run nave in <code>bash -x</code> style.</li>
+<li>
+<code>$NAVE_DIR</code> Set to the location where you'd like nave to do its
+business.  Defaults to <code>~/.nave</code>.</li>
+<li>
+<code>$NAVE_CONFIG</code> Set this to an array of arguments to pass to
+<code>./configure</code>.  Defaults to <code>("--debug")</code>.  (Note that parens are
+required to supply multiple arguments.  I use <code>("--debug" "--without-npm")</code> on my own system, since I'm usually using nave to
+test npm, so installing it in the subshell doesn't help much.)  This
+can be set in the <code>~/.naverc</code> file, or in your normal
+<code>~/.bash{rc,_profile}</code> files.</li>
+<li>
+<code>$NAVE_JOBS</code> If set, this will be the number of jobs to run when
+building node.  If this isn't set, it'll use the <code>$JOBS</code> env, then
+try to guess a reasonable value based on the number of CPUs, then
+fall back on 2 if <code>sysctl -n hw.ncpu</code> fails.</li>
+<li>
+<code>$NAVE_SRC_ONLY</code> Set to <code>"1"</code> to only build from source, rather than
+fetching binaries.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Contributing</h2><a id="user-content-contributing" class="anchor" aria-label="Permalink: Contributing" href="#contributing"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Patches welcome!  Before spending too much time on a patch or feature
+request, please <a href="/isaacs/nave/issues">post an issue</a> to see if it's
+something that's going to be accepted or have unforeseen consequences.</p>
+<p>Patches will usually not be accepted if they break tests or cause coverage
+to drop below 100%.  You can run tests with:</p>
+<pre><code>npm test
+# or...
+bash test/run.sh
+</code></pre>
+<p>And you can check coverage with:</p>
+<pre><code>npm run cov
+# or...
+COV=1 bash test/run.sh &amp;&amp; open coverage-all/kcov-merged/nave.sh.*.html
+</code></pre>
+<p>The latest coverage report can be found at
+<a href="https://isaacs.github.io/nave/kcov-merged/index.html" rel="nofollow">https://isaacs.github.io/nave/kcov-merged/index.html</a></p>
+<div class="markdown-heading"><h2 class="heading-element">Compatibility</h2><a id="user-content-compatibility" class="anchor" aria-label="Permalink: Compatibility" href="#compatibility"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Nave is a bash program.  It can still do most of its functionality if you
+use zsh or fish as your shell, as long as you have bash <em>somewhere</em>, but
+some of the magical stuff won't work (since obviously that has to run
+inline in your shell with <code>exec</code>).</p>
+<p>Nave requires bash.  It will probably never work on Windows, or other
+systems lack a native Bourne Again Shell.  Sorry.  (Patches welcome if you
+can get it to work properly on Windows that <em>do</em> have bash, like WSL and
+Cygwin.)</p>
+<p>Nave logins work with any shell, but executing a command in the nave
+environment (ie, <code>nave use 12 node program.js</code>) requires that your shell
+support the <code>-c</code> argument.  (Bash, sh, zsh, and fish all work fine.)</p>
+<div class="markdown-heading"><h2 class="heading-element">Configuration</h2><a id="user-content-configuration" class="anchor" aria-label="Permalink: Configuration" href="#configuration"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Nave will source <code>~/.naverc</code> on initialization of a new subshell, if it
+exists and is readable.</p>
+<p>You may control the place where nave puts things by setting the
+<code>NAVE_DIR</code> environment variable.  However, note that this must be set
+somewhere <em>other</em> than <code>~/.naverc</code>, since it needs to be set in the
+<em>parent</em> shell where the <code>nave</code> command is invoked.</p>
+<p>By default, nave puts its stuff in <code>~/.nave/</code>.  If this directory does
+not exist and cannot be created, then it will attempt to use the location
+of the nave.sh bash script itself.  If it cannot write to this location,
+then it will exit with an error.</p>
+<div class="markdown-heading"><h2 class="heading-element">Credits</h2><a id="user-content-credits" class="anchor" aria-label="Permalink: Credits" href="#credits"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>nave borrows concepts, inspiration, and code from Tim Caswell's "nvm"
+and Kris Kowal's "sea" programs.</p>
+<p>Sea is really nice, but is very tied to Narwhal.  Also, it's a
+require.paths manager, which nave is not.</p>
+<p>Nvm is also really nice, but has to be sourced rather than being run, and
+thus is a little bit wonky for some use cases.  But it doesn't involve
+subshells, which makes it better for some others.</p>

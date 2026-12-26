@@ -1,0 +1,1439 @@
+<!-- bpm-readme readme=https://raw.githubusercontent.com/WSI-Services/bash-util-lib/v0.1.0/README.md status=ok -->
+<div class="markdown-heading"><h1 class="heading-element">Bash-Util-Lib - Bash Utility Library</h1><a id="user-content-bash-util-lib---bash-utility-library" class="anchor" aria-label="Permalink: Bash-Util-Lib - Bash Utility Library" href="#bash-util-lib---bash-utility-library"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A library of bash utility functions (from output colors to parameter processing) for use in small projects.</p>
+<div class="markdown-heading"><h2 class="heading-element">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The library can be installed using the following methods.</p>
+<div class="markdown-heading"><h3 class="heading-element">GIT Submodules</h3><a id="user-content-git-submodules" class="anchor" aria-label="Permalink: GIT Submodules" href="#git-submodules"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>If the library is being used inside of a GIT project, then GIT submodules can be utilized.  The following commands should be executed from within the root directory of your GIT project.</p>
+<ul>
+<li>
+<p>To <strong>download</strong> the <code>master</code> branch of the library into the <code>./deps/bash-util-lib</code> directory:</p>
+<div class="highlight highlight-source-shell"><pre>git submodule add -b master https://github.com/WSI-Services/bash-util-lib.git deps/bash-util-lib</pre></div>
+<blockquote>
+<p><strong>NOTE:</strong> The library branch <code>master</code> and path <code>./deps/bash-util-lib</code> may be changed to satisfy your projects requirements.  To lock in a specific library version, a library <em>tagged</em> release version may be used in lue of the branch name.</p>
+</blockquote>
+</li>
+<li>
+<p>To <strong>change</strong> the <strong>branch</strong> used of the library:</p>
+<div class="highlight highlight-source-shell"><pre>git submodule set-branch --branch v0.1.1 deps/bash-util-lib</pre></div>
+</li>
+<li>
+<p>To <strong>update</strong> changes to the library:</p>
+<div class="highlight highlight-source-shell"><pre>git submodule update --rebase --remote</pre></div>
+<p>Once the submodule is added or updated, make sure to commit changes to your repository.</p>
+<div class="highlight highlight-source-shell"><pre>git add .gitmodules deps/bash-util-lib
+git commit -m <span class="pl-s"><span class="pl-pds">'</span>Added/updated bash-util-lib submodule<span class="pl-pds">'</span></span></pre></div>
+</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">GIT Clone</h3><a id="user-content-git-clone" class="anchor" aria-label="Permalink: GIT Clone" href="#git-clone"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>If you'd rather not use GIT submodules, GIT clone may be used to download the library to the desired location.  The following commands should be executed from within the root directory of your GIT project.</p>
+<ul>
+<li>
+<p>To <strong>download</strong> the <code>master</code> branch of the library into the <code>./deps/bash-util-lib</code> directory:</p>
+<div class="highlight highlight-source-shell"><pre>git clone -b master https://github.com/WSI-Services/bash-util-lib.git deps/bash-util-lib</pre></div>
+<blockquote>
+<p><strong>NOTE:</strong> The library branch <code>master</code> and path <code>./deps/bash-util-lib</code> may be changed to satisfy your projects requirements.  To lock in a specific library version, a library <em>tagged</em> release version may be used in lue of the branch name.</p>
+</blockquote>
+</li>
+<li>
+<p>To <strong>change</strong> the <strong>branch</strong> used of the library:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c1">cd</span> deps/bash-util-lib
+git checkout v0.1.1</pre></div>
+</li>
+<li>
+<p>To <strong>update</strong> changes to the library:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c1">cd</span> deps/bash-util-lib
+git pull</pre></div>
+</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Direct Download</h3><a id="user-content-direct-download" class="anchor" aria-label="Permalink: Direct Download" href="#direct-download"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>If GIT isn't installed, you may download an archive of the library.  The following commands should be executed from within the root directory of your project.</p>
+<ul>
+<li>
+<p>To <strong>download</strong> the <code>master</code> branch archive of the library into the project root directory:</p>
+<div class="highlight highlight-source-shell"><pre>wget https://github.com/WSI-Services/bash-util-lib/archive/master.zip</pre></div>
+<blockquote>
+<p><strong>NOTE:</strong> The library branch <code>master</code> may be changed to satisfy your projects requirements.  To lock in a specific library version, a library <em>tagged</em> release version may be used in lue of the branch name.</p>
+</blockquote>
+</li>
+<li>
+<p>To <strong>extract</strong> the library archive into the <code>./deps</code> directory:</p>
+<div class="highlight highlight-source-shell"><pre>unzip -q master.zip -d deps
+rm master.zip
+mv deps/bash-util-lib-master deps/bash-util-lib</pre></div>
+</li>
+<li>
+<p>To <strong>update</strong> changes to the library:</p>
+<div class="highlight highlight-source-shell"><pre>rm -Rf deps/bash-util-lib</pre></div>
+<p>Perform the <em><strong>download</strong></em> process with the correct branch and the <em><strong>extract</strong></em> process to replace the previous library.</p>
+</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Bash Package</h3><a id="user-content-bash-package" class="anchor" aria-label="Permalink: Bash Package" href="#bash-package"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>If you have the Bash Package Manager (ie: <em><a href="http://www.bpkg.sh/" rel="nofollow">bpkg</a></em>) you can download the associated <code>wsi-services/bash-util-lib</code> package:</p>
+<div class="highlight highlight-source-shell"><pre>bpkg install wsi-services/bash-util-lib</pre></div>
+<div class="markdown-heading"><h2 class="heading-element">Usage</h2><a id="user-content-usage" class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Bash utility functions can be used by sourcing the library file in your script.  To access the functions within the library, you should import the main bash library as follows.</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c1">source</span> <span class="pl-s"><span class="pl-pds">"</span>deps/bash-util/bash-util-lib.sh<span class="pl-pds">"</span></span></pre></div>
+<div class="markdown-heading"><h2 class="heading-element">Library Functions</h2><a id="user-content-library-functions" class="anchor" aria-label="Permalink: Library Functions" href="#library-functions"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>This bash utility library provides functions to simplify writing and running bash scripts.  This section lists the available functions and usage of them.</p>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>es</code></strong></h3><a id="user-content-es" class="anchor" aria-label="Permalink: es" href="#es"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Output escape sequence with provided control code if <strong><code>ES_USE</code></strong> environment variable is true</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments" class="anchor" aria-label="Permalink: Arguments" href="#arguments"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONTROL_CODE</code></td>
+<td align="center"><em>string</em></td>
+<td>Argument to pass to escape sequence</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Command control code output sequence</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Command control code failed</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Specified escape sequence control code</p>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">"</span>Message: <span class="pl-s"><span class="pl-pds">$(</span>es 1m<span class="pl-pds">)</span></span>%s<span class="pl-s"><span class="pl-pds">$(</span>es 0m<span class="pl-pds">)</span></span>\n<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>Output Message<span class="pl-pds">"</span></span></pre></div>
+<p>Output:</p>
+<div class="highlight highlight-source-shell"><pre>Message: Output Message</pre></div>
+</blockquote>
+<div class="markdown-heading"><h4 class="heading-element">Environment Variables</h4><a id="user-content-environment-variables" class="anchor" aria-label="Permalink: Environment Variables" href="#environment-variables"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ES_USE</code></td>
+<td><code>true</code></td>
+<td>Value as to whether to use escape sequence commands</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>es_color</code></strong></h3><a id="user-content-es_color" class="anchor" aria-label="Permalink: es_color" href="#es_color"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Output escape sequence with provided color code for foreground or background</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-1" class="anchor" aria-label="Permalink: Arguments" href="#arguments-1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COLOR</code></td>
+<td align="center"><em>string</em></td>
+<td>escape sequence color integer</td>
+</tr>
+<tr>
+<td><code>FG_BG</code></td>
+<td align="center"><em>string</em></td>
+<td>Background color if starts with 'b' or foreground if starts with 'f', not specified, or anything else</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-1" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Command control code turned off or failed</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Command control code turned on and output sequence</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out-1" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out-1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Specified escape sequence color code output</p>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">"</span>Message: <span class="pl-s"><span class="pl-pds">$(</span>es_color 31<span class="pl-pds">)</span></span>%s<span class="pl-s"><span class="pl-pds">$(</span>es 0m<span class="pl-pds">)</span></span>\n<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>Output Message<span class="pl-pds">"</span></span></pre></div>
+<p>Output:</p>
+<div class="highlight highlight-source-shell"><pre>Message: Output Message</pre></div>
+</blockquote>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>es_color_rgb</code></strong></h3><a id="user-content-es_color_rgb" class="anchor" aria-label="Permalink: es_color_rgb" href="#es_color_rgb"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Output escape sequence with provided red, green, blue color code for foreground or background</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-2" class="anchor" aria-label="Permalink: Arguments" href="#arguments-2"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R</code></td>
+<td align="center"><em>integer</em></td>
+<td>Red color integer</td>
+</tr>
+<tr>
+<td><code>G</code></td>
+<td align="center"><em>integer</em></td>
+<td>Green color integer</td>
+</tr>
+<tr>
+<td><code>B</code></td>
+<td align="center"><em>integer</em></td>
+<td>Blue color integer</td>
+</tr>
+<tr>
+<td><code>FG_BG</code></td>
+<td align="center"><em>string</em></td>
+<td>Background color if starts with 'b' or foreground if starts with 'f', not specified, or anything else</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-2" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-2"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Command control code turned off or failed</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Command control code turned on and output sequence</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out-2" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out-2"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Specified escape sequence color code output</p>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">"</span>Message: <span class="pl-s"><span class="pl-pds">$(</span>es_color_rgb 255 0 0<span class="pl-pds">)</span></span>%s<span class="pl-s"><span class="pl-pds">$(</span>es 0m<span class="pl-pds">)</span></span>\n<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>Output Message<span class="pl-pds">"</span></span></pre></div>
+<p>Output:</p>
+<div class="highlight highlight-source-shell"><pre>Message: Output Message</pre></div>
+</blockquote>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>es_color_hex</code></strong></h3><a id="user-content-es_color_hex" class="anchor" aria-label="Permalink: es_color_hex" href="#es_color_hex"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Output escape sequence with provided HEX color code for foreground or background</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-3" class="anchor" aria-label="Permalink: Arguments" href="#arguments-3"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HEX</code></td>
+<td align="center"><em>string</em></td>
+<td>escape sequence color in HEX</td>
+</tr>
+<tr>
+<td><code>FG_BG</code></td>
+<td align="center"><em>string</em></td>
+<td>Background color if starts with 'b' or foreground if starts with 'f', not specified, or anything else</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-3" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-3"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Command control code turned off or failed</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Command control code turned on and output sequence</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out-3" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out-3"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Specified escape sequence color code output</p>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">"</span>Message: <span class="pl-s"><span class="pl-pds">$(</span>es_color_hex ff0000<span class="pl-pds">)</span></span>%s<span class="pl-s"><span class="pl-pds">$(</span>es 0m<span class="pl-pds">)</span></span>\n<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>Output Message<span class="pl-pds">"</span></span></pre></div>
+<p>Output:</p>
+<div class="highlight highlight-source-shell"><pre>Message: Output Message</pre></div>
+</blockquote>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>es_attrib</code></strong></h3><a id="user-content-es_attrib" class="anchor" aria-label="Permalink: es_attrib" href="#es_attrib"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Output escape sequence with provided text attribute control code</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-4" class="anchor" aria-label="Permalink: Arguments" href="#arguments-4"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONTROL_CODE</code></td>
+<td align="center"><em>string</em></td>
+<td>escape sequence text attribute control code</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>strike</td>
+<td>Strike-through text</td>
+</tr>
+<tr>
+<td>hidden</td>
+<td>Hidden text</td>
+</tr>
+<tr>
+<td>swap</td>
+<td>Swap foreground and background colors</td>
+</tr>
+<tr>
+<td>blink</td>
+<td>Slow blink</td>
+</tr>
+<tr>
+<td>underline</td>
+<td>Underline text</td>
+</tr>
+<tr>
+<td>italic</td>
+<td>Italic text</td>
+</tr>
+<tr>
+<td>fait</td>
+<td>Faint text</td>
+</tr>
+<tr>
+<td>bold</td>
+<td>Bold text</td>
+</tr>
+<tr>
+<td>reset</td>
+<td>Reset text formatting and colors</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-4" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-4"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Command control code turned off or failed</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Command control code turned on and output sequence</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out-4" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out-4"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Specified escape sequence text attribute control code output</p>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">"</span>Message: <span class="pl-s"><span class="pl-pds">$(</span>es_attrib bold<span class="pl-pds">)</span></span>%s<span class="pl-s"><span class="pl-pds">$(</span>es_attrib reset<span class="pl-pds">)</span></span>\n<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>Output Message<span class="pl-pds">"</span></span></pre></div>
+<p>Output:</p>
+<div class="highlight highlight-source-shell"><pre>Message: Output Message</pre></div>
+</blockquote>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>es_erase</code></strong></h3><a id="user-content-es_erase" class="anchor" aria-label="Permalink: es_erase" href="#es_erase"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Output escape sequence with provided erase control code</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-5" class="anchor" aria-label="Permalink: Arguments" href="#arguments-5"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONTROL_CODE</code></td>
+<td align="center"><em>string</em></td>
+<td>escape sequence erase control code</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eol</td>
+<td>Erase from cursor position to end of line</td>
+</tr>
+<tr>
+<td>sol</td>
+<td>Erase from cursor position to start of line</td>
+</tr>
+<tr>
+<td>cur</td>
+<td>Erase the entire current line</td>
+</tr>
+<tr>
+<td>bottom</td>
+<td>Erase from the current line to the bottom of the screen</td>
+</tr>
+<tr>
+<td>top</td>
+<td>Erase from the current line to the top of the screen</td>
+</tr>
+<tr>
+<td>clear</td>
+<td>Clear the screen</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-5" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-5"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Command control code turned off or failed</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Command control code turned on and output sequence</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out-5" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out-5"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Specified escape sequence text attribute control code output</p>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">"</span>Message: %b\n<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>Output<span class="pl-s"><span class="pl-pds">$(</span>es_erase sol<span class="pl-pds">)</span></span> Message<span class="pl-pds">"</span></span></pre></div>
+<p>Output:</p>
+<div class="highlight highlight-source-shell"><pre>                Message</pre></div>
+</blockquote>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>es_cursor</code></strong></h3><a id="user-content-es_cursor" class="anchor" aria-label="Permalink: es_cursor" href="#es_cursor"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Output escape sequence with provided cursor control code</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-6" class="anchor" aria-label="Permalink: Arguments" href="#arguments-6"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONTROL_CODE</code></td>
+<td align="center"><em>string</em></td>
+<td>Escape sequence cursor control code</td>
+</tr>
+<tr>
+<td><code>VAL1</code></td>
+<td align="center"><em>integer</em></td>
+<td>Optional value for CONTROL_CODE</td>
+</tr>
+<tr>
+<td><code>VAL2</code></td>
+<td align="center"><em>integer</em></td>
+<td>Optional value for CONTROL_CODE</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>abs</td>
+<td>Move cursor to absolute position (LINE;COLUMN)</td>
+</tr>
+<tr>
+<td>up</td>
+<td>Move cursor up N lines (NUM)</td>
+</tr>
+<tr>
+<td>down</td>
+<td>Move cursor down N lines (NUM)</td>
+</tr>
+<tr>
+<td>right</td>
+<td>Move cursor right N columns (NUM)</td>
+</tr>
+<tr>
+<td>left</td>
+<td>Move cursor left N columns (NUM)</td>
+</tr>
+<tr>
+<td>save</td>
+<td>Save cursor position</td>
+</tr>
+<tr>
+<td>restore</td>
+<td>Restore cursor position</td>
+</tr>
+<tr>
+<td>home</td>
+<td>Move cursor to home position (0,0)</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-6" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-6"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Command control code turned off or failed</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Command control code turned on and output sequence</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out-6" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out-6"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Specified escape sequence cursor control code output</p>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">"</span>Message: %b\n<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>Output<span class="pl-s"><span class="pl-pds">$(</span>es_cursor left 6<span class="pl-pds">)</span></span> Message<span class="pl-pds">"</span></span></pre></div>
+<p>Output:</p>
+<div class="highlight highlight-source-shell"><pre>Message:  Message</pre></div>
+</blockquote>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>nc</code></strong></h3><a id="user-content-nc" class="anchor" aria-label="Permalink: nc" href="#nc"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Call ncurses <code>tput</code> command with provided arguments if command exists (<strong><code>CMD_TPUT</code></strong>) and <strong><code>NC_USE</code></strong> environment variable is true</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-7" class="anchor" aria-label="Permalink: Arguments" href="#arguments-7"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@</code></td>
+<td align="center"><em>array</em></td>
+<td>Arguments to pass to ncurses command <code>tput</code>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-7" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-7"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Command <code>tput</code> exists and succeeded</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Command <code>tput</code> missing or failed</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out-7" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out-7"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Specified ncurses <code>tput</code> output</p>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">"</span>Message: <span class="pl-s"><span class="pl-pds">$(</span>nc bold<span class="pl-pds">)</span></span>%s<span class="pl-s"><span class="pl-pds">$(</span>nc sgr0<span class="pl-pds">)</span></span>\n<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>Output Message<span class="pl-pds">"</span></span></pre></div>
+<p>Output:</p>
+<div class="highlight highlight-source-shell"><pre>Message: Output Message</pre></div>
+</blockquote>
+<div class="markdown-heading"><h4 class="heading-element">Environment Variables</h4><a id="user-content-environment-variables-1" class="anchor" aria-label="Permalink: Environment Variables" href="#environment-variables-1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CMD_TPUT</code></td>
+<td><code>$(which tput)</code></td>
+<td>Path to <code>tput</code> command utility</td>
+</tr>
+<tr>
+<td><code>NC_USE</code></td>
+<td><code>true</code></td>
+<td>Value as to whether to use ncurses commands</td>
+</tr>
+<tr>
+<td><code>NC_BOLD</code></td>
+<td><code>$(nc bold)</code></td>
+<td>ncurses command for text bold</td>
+</tr>
+<tr>
+<td><code>NC_UNDERLINE</code></td>
+<td><code>$(nc sgr 0 1)</code></td>
+<td>ncurses command for text underline</td>
+</tr>
+<tr>
+<td><code>NC_RESET</code></td>
+<td><code>$(nc sgr0)</code></td>
+<td>ncurses command for text reset</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>nc_color</code></strong></h3><a id="user-content-nc_color" class="anchor" aria-label="Permalink: nc_color" href="#nc_color"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Output ncurses color code for foreground or background</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-8" class="anchor" aria-label="Permalink: Arguments" href="#arguments-8"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COLOR</code></td>
+<td align="center"><em>string</em></td>
+<td>ncurses color in HEX</td>
+</tr>
+<tr>
+<td><code>FG_BG</code></td>
+<td align="center"><em>string</em></td>
+<td>Background color if starts with 'b' or foreground if starts with 'f', not specified, or anything else</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-8" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-8"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Command <code>tput</code> exists</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Command <code>tput</code> missing</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out-8" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out-8"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Specified ncurses <code>tput</code> color code output</p>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">"</span>Message: <span class="pl-s"><span class="pl-pds">$(</span>nc_color 031<span class="pl-pds">)</span></span>%s<span class="pl-s"><span class="pl-pds">$(</span>nc sgr0<span class="pl-pds">)</span></span><span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>Output Message<span class="pl-pds">"</span></span></pre></div>
+<p>Output:</p>
+<div class="highlight highlight-source-shell"><pre>Message: Output Message</pre></div>
+</blockquote>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>nc_color_from_hex</code></strong></h3><a id="user-content-nc_color_from_hex" class="anchor" aria-label="Permalink: nc_color_from_hex" href="#nc_color_from_hex"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Output ncurses color index integer from HEX</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-9" class="anchor" aria-label="Permalink: Arguments" href="#arguments-9"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HEX</code></td>
+<td align="center"><em>string</em></td>
+<td>HEX color code (RRGGBB) without number sign</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-9" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-9"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>HEX value provided</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>HEX value not provided</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out-9" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out-9"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Specified ncurses color index integer</p>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre>nc_color_from_hex ff0000</pre></div>
+<p>Output:</p>
+<div class="highlight highlight-source-shell"><pre>196</pre></div>
+</blockquote>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>nc_color_hex</code></strong></h3><a id="user-content-nc_color_hex" class="anchor" aria-label="Permalink: nc_color_hex" href="#nc_color_hex"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Output ncurses color code in HEX for foreground or background</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-10" class="anchor" aria-label="Permalink: Arguments" href="#arguments-10"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COLOR</code></td>
+<td align="center"><em>string</em></td>
+<td>ncurses color in HEX</td>
+</tr>
+<tr>
+<td><code>FG_BG</code></td>
+<td align="center"><em>string</em></td>
+<td>Background color if starts with 'b' or foreground if starts with 'f', not specified, or anything else</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-10" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-10"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Command <code>tput</code> exists</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Command <code>tput</code> missing</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out-10" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out-10"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Specified ncurses <code>tput</code> color code output</p>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">"</span>Message: <span class="pl-s"><span class="pl-pds">$(</span>nc_color_hex ff0000<span class="pl-pds">)</span></span>%s<span class="pl-s"><span class="pl-pds">$(</span>nc sgr0<span class="pl-pds">)</span></span><span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>Output Message<span class="pl-pds">"</span></span></pre></div>
+<p>Output:</p>
+<div class="highlight highlight-source-shell"><pre>Message: Output Message</pre></div>
+</blockquote>
+<div class="markdown-heading"><h4 class="heading-element">Environment Variables</h4><a id="user-content-environment-variables-2" class="anchor" aria-label="Permalink: Environment Variables" href="#environment-variables-2"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NC_BLACK</code></td>
+<td><code>$(nc_color_hex 000000)</code></td>
+<td>ncurses command for text color black foreground</td>
+</tr>
+<tr>
+<td><code>NC_RED</code></td>
+<td><code>$(nc_color_hex ff0000)</code></td>
+<td>ncurses command for text color red foreground</td>
+</tr>
+<tr>
+<td><code>NC_GREEN</code></td>
+<td><code>$(nc_color_hex 00ff00)</code></td>
+<td>ncurses command for text color green foreground</td>
+</tr>
+<tr>
+<td><code>NC_YELLOW</code></td>
+<td><code>$(nc_color_hex ffff00)</code></td>
+<td>ncurses command for text color yellow foreground</td>
+</tr>
+<tr>
+<td><code>NC_BLUE</code></td>
+<td><code>$(nc_color_hex 0000ff)</code></td>
+<td>ncurses command for text color blue foreground</td>
+</tr>
+<tr>
+<td><code>NC_MAGENTA</code></td>
+<td><code>$(nc_color_hex ff00ff)</code></td>
+<td>ncurses command for text color magenta foreground</td>
+</tr>
+<tr>
+<td><code>NC_CYAN</code></td>
+<td><code>$(nc_color_hex 00ffff)</code></td>
+<td>ncurses command for text color cyan foreground</td>
+</tr>
+<tr>
+<td><code>NC_WHITE</code></td>
+<td><code>$(nc_color_hex ffffff)</code></td>
+<td>ncurses command for text color white foreground</td>
+</tr>
+<tr>
+<td><code>NC_BLACK_BG</code></td>
+<td><code>$(nc_color_hex 000000 b)</code></td>
+<td>ncurses command for text color black background</td>
+</tr>
+<tr>
+<td><code>NC_RED_BG</code></td>
+<td><code>$(nc_color_hex ff0000 b)</code></td>
+<td>ncurses command for text color red background</td>
+</tr>
+<tr>
+<td><code>NC_GREEN_BG</code></td>
+<td><code>$(nc_color_hex 00ff00 b)</code></td>
+<td>ncurses command for text color green background</td>
+</tr>
+<tr>
+<td><code>NC_YELLOW_BG</code></td>
+<td><code>$(nc_color_hex ffff00 b)</code></td>
+<td>ncurses command for text color yellow background</td>
+</tr>
+<tr>
+<td><code>NC_BLUE_BG</code></td>
+<td><code>$(nc_color_hex 0000ff b)</code></td>
+<td>ncurses command for text color blue background</td>
+</tr>
+<tr>
+<td><code>NC_MAGENTA_BG</code></td>
+<td><code>$(nc_color_hex ff00ff b)</code></td>
+<td>ncurses command for text color magenta background</td>
+</tr>
+<tr>
+<td><code>NC_CYAN_BG</code></td>
+<td><code>$(nc_color_hex 00ffff b)</code></td>
+<td>ncurses command for text color cyan background</td>
+</tr>
+<tr>
+<td><code>NC_WHITE_BG</code></td>
+<td><code>$(nc_color_hex ffffff b)</code></td>
+<td>ncurses command for text color white background</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>exit_err</code></strong></h3><a id="user-content-exit_err" class="anchor" aria-label="Permalink: exit_err" href="#exit_err"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Output provided error message, optionally additional message, and exit with provided code</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-11" class="anchor" aria-label="Permalink: Arguments" href="#arguments-11"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ERR_CODE</code></td>
+<td align="center"><em>integer</em></td>
+<td>Exit code</td>
+</tr>
+<tr>
+<td><code>ERR_MSG</code></td>
+<td align="center"><em>string</em></td>
+<td>Message to output</td>
+</tr>
+<tr>
+<td><code>ADD_MSG</code></td>
+<td align="center"><em>string</em></td>
+<td>[OPTIONAL] Additional message to output</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-11" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-11"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>?</code></td>
+<td>Provided <code>ERR_CODE</code> argument</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Error</h4><a id="user-content-standard-error" class="anchor" aria-label="Permalink: Standard Error" href="#standard-error"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Provided <strong>ERR_CODE</strong> and <strong>ERR_MSG</strong> using the <strong>EXIT_ERR_MSG_ERROR</strong> format; and optional <strong>UTIL_SCRIPT_CMD</strong> (if set) using the <strong>EXIT_ERR_MSG_COMMAND</strong> format</p>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out-11" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out-11"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>If provided, additional message <strong>ADD_MSG</strong> using the <strong>EXIT_ERR_MSG_ADDITIONAL</strong> format</p>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre>exit_err 12 <span class="pl-s"><span class="pl-pds">"</span>Missing value<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>Extra data here<span class="pl-pds">"</span></span></pre></div>
+<p>Output:</p>
+<div class="highlight highlight-source-shell"><pre>Error [12]: Missing value
+Extra data here</pre></div>
+</blockquote>
+<div class="markdown-heading"><h4 class="heading-element">Environment Variables</h4><a id="user-content-environment-variables-3" class="anchor" aria-label="Permalink: Environment Variables" href="#environment-variables-3"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EXIT_ERR_MSG_ERROR</code></td>
+<td><code>${NC_RED}Error [${NC_BOLD}%i${NC_RESET}${NC_RED}]${NC_RESET}: ${NC_BOLD}${NC_RED}%b${NC_RESET}\n</code></td>
+<td>Variable to store <code>printf</code> style string for error message</td>
+</tr>
+<tr>
+<td><code>EXIT_ERR_MSG_COMMAND</code></td>
+<td><code>${NC_RED}Command failed${NC_RESET}: ${NC_BOLD}${NC_WHITE}%b${NC_RESET}\n</code></td>
+<td>Variable to store <code>printf</code> style string for command string</td>
+</tr>
+<tr>
+<td><code>EXIT_ERR_MSG_ADDITIONAL</code></td>
+<td><code>%s\n</code></td>
+<td>Variable to store <code>printf</code> style string for additional string</td>
+</tr>
+<tr>
+<td><code>UTIL_SCRIPT_CMD</code></td>
+<td></td>
+<td>Variable to hold command string</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>file_find_line</code></strong></h3><a id="user-content-file_find_line" class="anchor" aria-label="Permalink: file_find_line" href="#file_find_line"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Output last line number in provided file which matches provided pattern</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-12" class="anchor" aria-label="Permalink: Arguments" href="#arguments-12"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FILE_NAME</code></td>
+<td align="center"><em>string</em></td>
+<td>File to scan for pattern</td>
+</tr>
+<tr>
+<td><code>PATTERN</code></td>
+<td align="center"><em>string</em></td>
+<td>Pattern to scan file for</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-12" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-12"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Lines found</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Lines not found</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out-12" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out-12"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Line number of last matching line pattern</p>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre>file_find_line <span class="pl-s"><span class="pl-pds">"</span>/path/to/file.ext<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>^#{2}\wSTART:\w<span class="pl-smi">${TAG}</span>$<span class="pl-pds">"</span></span></pre></div>
+<p>Output:</p>
+<div class="highlight highlight-source-shell"><pre>24</pre></div>
+</blockquote>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>file_get_lines</code></strong></h3><a id="user-content-file_get_lines" class="anchor" aria-label="Permalink: file_get_lines" href="#file_get_lines"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Output lines of provided file from provided start line till provided stop line</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-13" class="anchor" aria-label="Permalink: Arguments" href="#arguments-13"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FILE_NAME</code></td>
+<td align="center"><em>string</em></td>
+<td>File to clip lines from</td>
+</tr>
+<tr>
+<td><code>START_LINE</code></td>
+<td align="center"><em>integer</em></td>
+<td>Line number to begin clip</td>
+</tr>
+<tr>
+<td><code>STOP_LINE</code></td>
+<td align="center"><em>integer</em></td>
+<td>Line number to end clip</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-13" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-13"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Lines found</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Lines not found</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out-13" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out-13"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Specified lines from file</p>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre>file_get_lines <span class="pl-s"><span class="pl-pds">"</span>/path/to/file.ext<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>24<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>26<span class="pl-pds">"</span></span></pre></div>
+<p>Output:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c"><span class="pl-c">#</span># START: Test</span>
+<span class="pl-k">function</span> <span class="pl-en">test</span> { <span class="pl-c1">:</span><span class="pl-k">;</span> }
+<span class="pl-c"><span class="pl-c">#</span># STOP: Test</span></pre></div>
+</blockquote>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>string_expand</code></strong></h3><a id="user-content-string_expand" class="anchor" aria-label="Permalink: string_expand" href="#string_expand"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Output provided input processed to expand variables</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-14" class="anchor" aria-label="Permalink: Arguments" href="#arguments-14"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INPUT</code></td>
+<td align="center"><em>string</em></td>
+<td>Text to evaluate for expansion</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-14" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-14"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>String expanded</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>String missing</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out-14" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out-14"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Specified string expanded</p>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre>string_expand <span class="pl-s"><span class="pl-pds">"</span>Output: <span class="pl-cce">\$</span>{STRING}<span class="pl-pds">"</span></span></pre></div>
+<p>Output:</p>
+<div class="highlight highlight-source-shell"><pre>Output: Test</pre></div>
+</blockquote>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>file_expand_lines</code></strong></h3><a id="user-content-file_expand_lines" class="anchor" aria-label="Permalink: file_expand_lines" href="#file_expand_lines"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Output text from section in file specified by provided patterns</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-15" class="anchor" aria-label="Permalink: Arguments" href="#arguments-15"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FILE_NAME</code></td>
+<td align="center"><em>string</em></td>
+<td>File to clip lines from</td>
+</tr>
+<tr>
+<td><code>START_PATTERN</code></td>
+<td align="center"><em>string</em></td>
+<td>Pattern of the start line to output</td>
+</tr>
+<tr>
+<td><code>STOP_PATTERN</code></td>
+<td align="center"><em>string</em></td>
+<td>Pattern of the stop line to output</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-15" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-15"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Lines found and expanded</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Lines not found</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out-15" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out-15"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Specified lines from file expanded</p>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre>file_expand_lines <span class="pl-s"><span class="pl-pds">"</span>/path/to/file.ext<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>^#{2}\wSTART:\w<span class="pl-smi">${TAG}</span>$<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>^#{2}\wSTOP:\w<span class="pl-smi">${TAG}</span>$<span class="pl-pds">"</span></span></pre></div>
+<p>Output:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-k">function</span> <span class="pl-en">test</span> { <span class="pl-c1">:</span><span class="pl-k">;</span> }</pre></div>
+</blockquote>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>grab_text_blob</code></strong></h3><a id="user-content-grab_text_blob" class="anchor" aria-label="Permalink: grab_text_blob" href="#grab_text_blob"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Output text from text blob in file specified by provided blob name</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-16" class="anchor" aria-label="Permalink: Arguments" href="#arguments-16"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BLOB_NAME</code></td>
+<td align="center"><em>string</em></td>
+<td>Name of the blob of text to output</td>
+</tr>
+<tr>
+<td><code>FILE_NAME</code></td>
+<td align="center"><em>string</em></td>
+<td>File to clip lines from</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-16" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-16"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Text blob found</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Text blob not found</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out-16" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out-16"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Specified text blob from file expanded</p>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre>grab_text_blob <span class="pl-s"><span class="pl-pds">"</span>BLOB_TEST<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>/path/to/file.ext<span class="pl-pds">"</span></span></pre></div>
+<p>Output:</p>
+<div class="highlight highlight-source-shell"><pre>Test text blob</pre></div>
+</blockquote>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>function_exists</code></strong></h3><a id="user-content-function_exists" class="anchor" aria-label="Permalink: function_exists" href="#function_exists"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Returns status of function existing</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-17" class="anchor" aria-label="Permalink: Arguments" href="#arguments-17"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FUNCTION_NAME</code></td>
+<td align="center"><em>string</em></td>
+<td>Name of function to check for</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-17" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-17"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Function exists</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Function does not exist</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Standard Out</h4><a id="user-content-standard-out-17" class="anchor" aria-label="Permalink: Standard Out" href="#standard-out-17"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre>function_exists <span class="pl-s"><span class="pl-pds">"</span>missing_test<span class="pl-pds">"</span></span></pre></div>
+<p>Exit Code: 1</p>
+</blockquote>
+<hr>
+<div class="markdown-heading"><h3 class="heading-element"><strong><code>process_parameters</code></strong></h3><a id="user-content-process_parameters" class="anchor" aria-label="Permalink: process_parameters" href="#process_parameters"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Process call parameters</p>
+<div class="markdown-heading"><h4 class="heading-element">Arguments</h4><a id="user-content-arguments-18" class="anchor" aria-label="Permalink: Arguments" href="#arguments-18"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th align="center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PROCESS_ARG_FN</code></td>
+<td align="center"><em>string</em></td>
+<td>Name of argument process function</td>
+</tr>
+<tr>
+<td><code>PROCESS_OPT_FN</code></td>
+<td align="center"><em>string</em></td>
+<td>Name of option process function</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Exit Codes</h4><a id="user-content-exit-codes-18" class="anchor" aria-label="Permalink: Exit Codes" href="#exit-codes-18"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Processing successful</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Provided arguments processing function does not exist</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>Provided options processing function does not exist</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>Processing options function return code</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h4 class="heading-element">Environment Variables</h4><a id="user-content-environment-variables-4" class="anchor" aria-label="Permalink: Environment Variables" href="#environment-variables-4"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UTIL_ARRAY_SEPARATOR</code></td>
+<td><code>$(printf '\n\t\v')</code></td>
+<td>Value to use to separate positional arguments</td>
+</tr>
+<tr>
+<td><code>UTIL_PARAM_POSITIONAL</code></td>
+<td></td>
+<td>Variable to store positional arguments</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Example:</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-en">processArgs</span>() {
+    ARG1=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$1</span><span class="pl-pds">"</span></span>
+    POS_ARG=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
+    SHIFT_COUNT=0
+
+    <span class="pl-k">if</span> [[ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${PASS_ARGS}</span><span class="pl-pds">"</span></span> <span class="pl-k">-gt</span> 0 ]]<span class="pl-k">;</span> <span class="pl-k">then</span>
+        POS_ARG=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${ARG1}</span><span class="pl-pds">"</span></span>
+        SHIFT_COUNT=<span class="pl-s"><span class="pl-pds">$((</span>SHIFT_COUNT<span class="pl-k">+</span><span class="pl-c1">1</span><span class="pl-pds">))</span></span>
+    <span class="pl-k">else</span>
+        <span class="pl-k">case</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${ARG1}</span><span class="pl-pds">"</span></span> <span class="pl-k">in</span>
+            -a=<span class="pl-k">*</span>|--add=<span class="pl-k">*</span>) <span class="pl-c"><span class="pl-c">#</span> display details for equals-separated option value</span>
+                <span class="pl-k">export</span> ARGS_DETAILS=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${ARGS_DETAILS}${ARGS_DETAILS<span class="pl-k">:</span>+ }${ARG1<span class="pl-k">#*</span>=}</span><span class="pl-pds">"</span></span>
+                SHIFT_COUNT=<span class="pl-s"><span class="pl-pds">$((</span>SHIFT_COUNT<span class="pl-k">+</span><span class="pl-c1">1</span><span class="pl-pds">))</span></span>
+                ;;
+            -a|--add)     <span class="pl-c"><span class="pl-c">#</span> display details for space-separated option value</span>
+                <span class="pl-k">export</span> ARGS_DETAILS=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${ARGS_DETAILS}${ARGS_DETAILS<span class="pl-k">:</span>+ }</span><span class="pl-smi">$2</span><span class="pl-pds">"</span></span>
+                SHIFT_COUNT=<span class="pl-s"><span class="pl-pds">$((</span>SHIFT_COUNT<span class="pl-k">+</span><span class="pl-c1">2</span><span class="pl-pds">))</span></span>
+                ;;
+            -l|--list)    <span class="pl-c"><span class="pl-c">#</span> list all</span>
+                <span class="pl-k">export</span> LISTING=1
+                SHIFT_COUNT=<span class="pl-s"><span class="pl-pds">$((</span>SHIFT_COUNT<span class="pl-k">+</span><span class="pl-c1">1</span><span class="pl-pds">))</span></span>
+                ;;
+            --)           <span class="pl-c"><span class="pl-c">#</span> pass following arguments</span>
+                <span class="pl-k">export</span> PASS_ARGS=1
+                SHIFT_COUNT=<span class="pl-s"><span class="pl-pds">$((</span>SHIFT_COUNT<span class="pl-k">+</span><span class="pl-c1">1</span><span class="pl-pds">))</span></span>
+                ;;
+            <span class="pl-k">*</span>)            <span class="pl-c"><span class="pl-c">#</span> unknown argument</span>
+                POS_ARG=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${ARG1}</span><span class="pl-pds">"</span></span>
+                SHIFT_COUNT=<span class="pl-s"><span class="pl-pds">$((</span>SHIFT_COUNT<span class="pl-k">+</span><span class="pl-c1">1</span><span class="pl-pds">))</span></span>
+                ;;
+        <span class="pl-k">esac</span>
+    <span class="pl-k">fi</span>
+
+    <span class="pl-k">if</span> [[ <span class="pl-k">-n</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$POS_ARG</span><span class="pl-pds">"</span></span> ]]<span class="pl-k">;</span> <span class="pl-k">then</span>
+        <span class="pl-c"><span class="pl-c">#</span> save argument in an array for later</span>
+        <span class="pl-k">export</span> UTIL_PARAM_POSITIONAL=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${UTIL_PARAM_POSITIONAL}${UTIL_PARAM_POSITIONAL<span class="pl-k">:</span>+<span class="pl-smi">${UTIL_ARRAY_SEPARATOR}</span>}${POS_ARG}</span><span class="pl-pds">"</span></span>
+    <span class="pl-k">fi</span>
+
+    <span class="pl-k">return</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${SHIFT_COUNT}</span><span class="pl-pds">"</span></span>
+}
+
+<span class="pl-en">dispatchCommand</span>() {
+    COMMAND=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$1</span><span class="pl-pds">"</span></span>
+    [[ <span class="pl-smi">$#</span> <span class="pl-k">-gt</span> 0 ]] <span class="pl-k">&amp;&amp;</span> <span class="pl-c1">shift</span>
+
+    <span class="pl-k">case</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${COMMAND}</span><span class="pl-pds">"</span></span> <span class="pl-k">in</span>
+        commands) command_commands <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${<span class="pl-k">@</span>}</span><span class="pl-pds">"</span></span> ;;
+        version)  command_version  <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${<span class="pl-k">@</span>}</span><span class="pl-pds">"</span></span> ;;
+        help|<span class="pl-k">*</span>)   command_help     <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${<span class="pl-k">@</span>}</span><span class="pl-pds">"</span></span> ;;
+    <span class="pl-k">esac</span>
+}
+
+process_parameters <span class="pl-s"><span class="pl-pds">"</span>processArgs<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>dispatchCommand<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${<span class="pl-k">@</span>}</span><span class="pl-pds">"</span></span></pre></div>
+</blockquote>

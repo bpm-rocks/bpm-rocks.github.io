@@ -1,0 +1,95 @@
+<!-- bpm-readme readme=https://raw.githubusercontent.com/bats-core/bats-core/v1.14.0/README.md status=ok -->
+<p><a href="https://github.com/bats-core/bats-core/releases/latest"><img src="https://camo.githubusercontent.com/ffaf4669fdf42760bb2bdd63786a302043be6492559a469a0cd70cb5a340e83e/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f72656c656173652f626174732d636f72652f626174732d636f72652e737667" alt="Latest release" data-canonical-src="https://img.shields.io/github/release/bats-core/bats-core.svg" style="max-width: 100%;"></a>
+<a href="https://www.npmjs.com/package/bats" rel="nofollow"><img src="https://camo.githubusercontent.com/4f5348ced6f8e53d2c7271435d73c5a0f9063b820022924aadea3dc5b07cf9c2/68747470733a2f2f696d672e736869656c64732e696f2f6e706d2f762f626174732e737667" alt="npm package" data-canonical-src="https://img.shields.io/npm/v/bats.svg" style="max-width: 100%;"></a>
+<a href="https://github.com/bats-core/bats-core/blob/master/LICENSE.md"><img src="https://camo.githubusercontent.com/e2ec9f9b84cbfa4a84d3c943ea5dcaf295c8cee0c665120898bd30ca552b1e39/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4c6963656e73652d4d49542d79656c6c6f772e737667" alt="License: MIT" data-canonical-src="https://img.shields.io/badge/License-MIT-yellow.svg" style="max-width: 100%;"></a>
+<a href="https://github.com/bats-core/bats-core/actions?query=workflow%3ATests"><img src="https://github.com/bats-core/bats-core/workflows/Tests/badge.svg" alt="Continuous integration status" style="max-width: 100%;"></a>
+<a href="https://bats-core.readthedocs.io" rel="nofollow"><img src="https://camo.githubusercontent.com/72d8accd7c36551d18db8828b8888c7e8d6016f3a09de87da6a33b41ec46756e/68747470733a2f2f72656164746865646f63732e6f72672f70726f6a656374732f626174732d636f72652f62616467652f" alt="Read the docs status" data-canonical-src="https://readthedocs.org/projects/bats-core/badge/" style="max-width: 100%;"></a></p>
+<p><a href="https://gitter.im/bats-core/bats-core" rel="nofollow"><img src="https://camo.githubusercontent.com/eb4f5f3c8244c8e74283297346707683fdf9a66ba28ba16e55d2352d487b444e/68747470733a2f2f6261646765732e6769747465722e696d2f626174732d636f72652f626174732d636f72652e737667" alt="Join the chat in bats-core/bats-core on gitter" data-canonical-src="https://badges.gitter.im/bats-core/bats-core.svg" style="max-width: 100%;"></a></p>
+<div align="center">
+<themed-picture data-catalyst-inline="true"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/source/assets/dark_mode_cube.svg">
+  <a target="_blank" rel="noopener noreferrer" href="docs/source/assets/light_mode_cube.svg"><img alt="" src="docs/source/assets/light_mode_cube.svg" style="max-width: 100%;"></a>
+</picture></themed-picture>
+</div>
+<div class="markdown-heading"><h1 class="heading-element">Bats-core: Bash Automated Testing System</h1><a id="user-content-bats-core-bash-automated-testing-system" class="anchor" aria-label="Permalink: Bats-core: Bash Automated Testing System" href="#bats-core-bash-automated-testing-system"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Bats is a <a href="https://testanything.org/" rel="nofollow">TAP</a>-compliant testing framework for Bash
+3.2 or above.  It provides a simple way to verify that the UNIX programs you
+write behave as expected.</p>
+<p>A Bats test file is a Bash script with special syntax for defining test cases.
+Under the hood, each test case is just a function with a description.</p>
+<div class="highlight highlight-source-shell"><pre><span class="pl-c"><span class="pl-c">#!</span>/usr/bin/env bats</span>
+
+@test <span class="pl-s"><span class="pl-pds">"</span>addition using bc<span class="pl-pds">"</span></span> {
+  result=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-s"><span class="pl-pds">$(</span>echo 2+2 <span class="pl-k">|</span> bc<span class="pl-pds">)</span></span><span class="pl-pds">"</span></span>
+  [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$result</span><span class="pl-pds">"</span></span> <span class="pl-k">-eq</span> 4 ]
+}
+
+@test <span class="pl-s"><span class="pl-pds">"</span>addition using dc<span class="pl-pds">"</span></span> {
+  result=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-s"><span class="pl-pds">$(</span>echo 2 2+p <span class="pl-k">|</span> dc<span class="pl-pds">)</span></span><span class="pl-pds">"</span></span>
+  [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$result</span><span class="pl-pds">"</span></span> <span class="pl-k">-eq</span> 4 ]
+}</pre></div>
+<p>Bats is most useful when testing software written in Bash, but you can use it to
+test any UNIX program.</p>
+<p>Test cases consist of standard shell commands. Bats makes use of Bash's
+<code>errexit</code> (<code>set -e</code>) option when running test cases. If every command in the
+test case exits with a <code>0</code> status code (success), the test passes. In this way,
+each line is an assertion of truth.</p>
+<div class="markdown-heading"><h2 class="heading-element">Table of contents</h2><a id="user-content-table-of-contents" class="anchor" aria-label="Permalink: Table of contents" href="#table-of-contents"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>NOTE</strong> The documentation has moved to <a href="https://bats-core.readthedocs.io" rel="nofollow">https://bats-core.readthedocs.io</a></p>
+
+<ul>
+<li><a href="#testing">Testing</a></li>
+<li><a href="#support">Support</a></li>
+<li><a href="#contributing">Contributing</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><a href="#version-history">Version history</a></li>
+<li>
+<a href="#background">Background</a>
+<ul>
+<li><a href="#whats-the-plan-and-why">What's the plan and why?</a></li>
+<li><a href="#why-was-this-fork-created">Why was this fork created?</a></li>
+</ul>
+</li>
+<li><a href="#copyright">Copyright</a></li>
+</ul>
+
+<div class="markdown-heading"><h2 class="heading-element">Testing</h2><a id="user-content-testing" class="anchor" aria-label="Permalink: Testing" href="#testing"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="highlight highlight-source-shell"><pre>bin/bats --tap <span class="pl-c1">test</span></pre></div>
+<p>See also the <a href="./.github/workflows/tests.yml">CI</a> settings for the current test environment and
+scripts.</p>
+<div class="markdown-heading"><h2 class="heading-element">Support</h2><a id="user-content-support" class="anchor" aria-label="Permalink: Support" href="#support"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The Bats source code repository is <a href="https://github.com/bats-core/bats-core">hosted on
+GitHub</a>. There you can file bugs on the
+issue tracker or submit tested pull requests for review.</p>
+<p>For real-world examples from open-source projects using Bats, see <a href="https://github.com/bats-core/bats-core/wiki/Projects-Using-Bats">Projects
+Using Bats</a> on
+the wiki.</p>
+<p>To learn how to set up your editor for Bats syntax highlighting, see <a href="https://github.com/bats-core/bats-core/wiki/Syntax-Highlighting">Syntax
+Highlighting</a>
+on the wiki.</p>
+<div class="markdown-heading"><h2 class="heading-element">Contributing</h2><a id="user-content-contributing" class="anchor" aria-label="Permalink: Contributing" href="#contributing"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>For now see the <a href="docs"><code>docs</code></a> folder for project guides, work with us on the wiki
+or look at the other communication channels.</p>
+<div class="markdown-heading"><h2 class="heading-element">Contact</h2><a id="user-content-contact" class="anchor" aria-label="Permalink: Contact" href="#contact"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>You can find and chat with us on our <a href="https://gitter.im/bats-core/bats-core" rel="nofollow">Gitter</a>.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Version history</h2><a id="user-content-version-history" class="anchor" aria-label="Permalink: Version history" href="#version-history"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>See <code>docs/CHANGELOG.md</code>.</p>
+<div class="markdown-heading"><h2 class="heading-element">Background</h2><a id="user-content-background" class="anchor" aria-label="Permalink: Background" href="#background"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+
+<div class="markdown-heading"><h3 class="heading-element">Why was this fork created?</h3><a id="user-content-why-was-this-fork-created" class="anchor" aria-label="Permalink: Why was this fork created?" href="#why-was-this-fork-created"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+
+<p>There was an initial <a href="https://github.com/sstephenson/bats/issues/150">call for maintainers</a> for the original Bats repository, but write access to it could not be obtained. With development activity stalled, this fork allowed ongoing maintenance and forward progress for Bats.</p>
+<p><strong>Tuesday, September 19, 2017:</strong> This was forked from <a href="https://github.com/sstephenson/bats">Bats</a> at
+commit <a href="https://github.com/sstephenson/bats/commit/03608115df2071fff4eaaff1605768c275e5f81f">0360811</a>.  It was created via <code>git clone --bare</code> and <code>git push --mirror</code>.</p>
+<p>As of <strong>Thursday, April 29, 2021:</strong> the original <a href="https://github.com/sstephenson/bats">Bats</a> has been
+archived by the owner and is now read-only.</p>
+<p>This <a href="https://github.com/bats-core/bats-core">bats-core</a> repo is now the community-maintained Bats project.</p>
+<div class="markdown-heading"><h2 class="heading-element">Copyright</h2><a id="user-content-copyright" class="anchor" aria-label="Permalink: Copyright" href="#copyright"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The Bats Logo was created by <a href="https://www.artstation.com/vukory" rel="nofollow">Vukory</a> (<a href="https://github.com/vukory">Github</a>) and sponsored by <a href="https://github.com/SethFalco">SethFalco</a>. If you want to use our logo, have a look at our <a href="./docs/source/assets/README.md#Usage-Guide-for-Third-Parties">guidelines</a>.</p>
+<p>© 2017-2024 bats-core organization</p>
+<p>© 2011-2016 Sam Stephenson</p>
+<p>Bats is released under an MIT-style license; see <code>LICENSE.md</code> for details.</p>
+<p>See the <a href="https://github.com/bats-core">parent project</a> at GitHub or the
+<a href="AUTHORS">AUTHORS</a> file for the current project maintainer team.</p>

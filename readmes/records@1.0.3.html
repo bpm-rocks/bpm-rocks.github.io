@@ -1,0 +1,229 @@
+<!-- bpm-readme readme=https://raw.githubusercontent.com/orbit-online/records.sh/v1.0.3/README.md status=ok -->
+<div class="markdown-heading"><h1 class="heading-element">records.sh</h1><a id="user-content-recordssh" class="anchor" aria-label="Permalink: records.sh" href="#recordssh"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A small (~200 lines) logging library for bash.<br>
+Supports <code>cli</code>, <code>json</code>, <code>logfmt</code>, and custom formats.
+Integrates with journald and Github actions.</p>
+<div class="markdown-heading"><h2 class="heading-element">Contents</h2><a id="user-content-contents" class="anchor" aria-label="Permalink: Contents" href="#contents"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#usage">Usage</a></li>
+<li><a href="#dependencies">Dependencies</a></li>
+<li><a href="#environment-variables">Environment variables</a></li>
+<li>
+<a href="#formats">Formats</a>
+<ul>
+<li><a href="#cli"><code>cli</code></a></li>
+<li><a href="#json"><code>json</code></a></li>
+<li><a href="#logfmt"><code>logfmt</code></a></li>
+<li><a href="#custom-format">Custom format</a></li>
+</ul>
+</li>
+<li><a href="#levels">Levels</a></li>
+<li><a href="#piping">Piping</a></li>
+<li><a href="#journald-integration">journald integration</a></li>
+<li>
+<a href="#exiting-with-an-error">Exiting with an error</a>
+<ul>
+<li><a href="#stacktraces">Stacktraces</a></li>
+</ul>
+</li>
+<li>
+<a href="#github-actions">Github actions</a>
+<ul>
+<li><a href="#log-groups">Log groups</a></li>
+</ul>
+</li>
+<li><a href="#changing-preferences">Changing preferences</a></li>
+<li><a href="#naming-clashes">Naming clashes</a></li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Installation</h2><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>See <a href="https://github.com/orbit-online/records.sh/releases/latest">the latest release</a> for instructions.</p>
+<div class="markdown-heading"><h2 class="heading-element">Usage</h2><a id="user-content-usage" class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Source the script with <code>source "records.sh"</code> and log messages with the
+lowercased <a href="#levels">loglevel</a> as the function name:</p>
+<pre><code>debug 'Starting up.'
+verbose 'Startup completed'
+info 'Hello world!'
+warning 'Careful!'
+error 'Oh no!'
+</code></pre>
+<p>The method signature of the logging functions mimic that of <code>printf</code>:
+<code>info FORMAT [ARGS...]</code>. Which means you can format variables.</p>
+<pre><code>$ var=0x1f
+$ info "The decimal version of %s is %d" "$var" "$var"
+example.sh: The decimal version of 0x1f is 31
+</code></pre>
+<p>All log messages are output to stderr. If you want to log something to stdout
+simply run e.g. <code>info 'message' 2&gt;&amp;1</code>.</p>
+<div class="markdown-heading"><h2 class="heading-element">Dependencies</h2><a id="user-content-dependencies" class="anchor" aria-label="Permalink: Dependencies" href="#dependencies"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The <code>json</code> and <code>logfmt</code> formats require <code>jq</code>. Invoking <code>jq</code> for every log line
+is not super fast and could probably be optimized by using some internal bash
+JSON escaping (however, safe JSON escaping is a can of worms that should
+probably be left unopened).</p>
+<div class="markdown-heading"><h2 class="heading-element">Environment variables</h2><a id="user-content-environment-variables" class="anchor" aria-label="Permalink: Environment variables" href="#environment-variables"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<code>$LOGPROGRAM</code>: Specifies the logging program. Defaults to <code>$(basename "$0")</code>
+This is especially useful when integrating multiple scripts, allowing you to
+determine the source of a message.</li>
+<li>
+<code>$LOGFORMAT</code>: Specifies the log format. Defaults to <code>cli</code>. See <a href="#formats">Formats</a>
+</li>
+<li>
+<code>$LOGLEVEL</code>: Specifies the log level. Defaults to <code>info</code>. See <a href="#levels">Levels</a>
+</li>
+</ul>
+<p><code>$LOGFORMAT</code> and <code>$LOGLEVEL</code> are case-sensitive.
+Tip: If you are inheriting these variables from a parent process or passing them
+on to a child process but the casing doesn't fit you can easily change that
+with <code>${LOGLEVEL,,}</code> (for lowercasing) and <code>${LOGLEVEL^^}</code> (for uppercasing).</p>
+<p>All environment variables are left unset, and you do not need to set them if
+the defaults are fine. You also do not need to <code>export</code> the variables in order
+for them to be available in bash subshells.</p>
+<div class="markdown-heading"><h2 class="heading-element">Formats</h2><a id="user-content-formats" class="anchor" aria-label="Permalink: Formats" href="#formats"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Specify the log format by setting <code>$LOGFORMAT</code></p>
+<div class="markdown-heading"><h3 class="heading-element"><code>cli</code></h3><a id="user-content-cli" class="anchor" aria-label="Permalink: cli" href="#cli"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A human readable (custom) format.</p>
+<pre><code>example.sh: This is what a info log message looks like in the cli format
+</code></pre>
+<p>There are no timestamps in the <code>cli</code> format.<br>
+When stderr is a tty (<code>[[ -t 2 ]]</code>) <code>warning</code> is colored yellow and <code>error</code> is
+colored red, all other levels are the default color.</p>
+<div class="markdown-heading"><h3 class="heading-element"><code>json</code></h3><a id="user-content-json" class="anchor" aria-label="Permalink: json" href="#json"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<pre><code>{"timestamp":"2023-06-13T11:50:33+02:00","level":"info","program":"example.sh","message":"This is what a info log message looks like in the json format"}
+</code></pre>
+<p>It is not possible to add additional keys to the <code>json</code> log format.
+<code>timestamp</code> is of course in ISO8601.</p>
+<div class="markdown-heading"><h3 class="heading-element"><code>logfmt</code></h3><a id="user-content-logfmt" class="anchor" aria-label="Permalink: logfmt" href="#logfmt"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<pre><code>timestamp=2023-06-13T11:50:33+02:00 level=info program=example.sh message="This is what a info log message looks like in the logfmt format"
+</code></pre>
+<p>It is not possible to add additional keys to the <code>logfmt</code> log format.
+<code>timestamp</code> is of course in ISO8601.</p>
+<div class="markdown-heading"><h3 class="heading-element">Custom format</h3><a id="user-content-custom-format" class="anchor" aria-label="Permalink: Custom format" href="#custom-format"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>You can create your own log format by implementing the
+<code>_records_output_${LOGFORMAT}</code> function.
+The method signature is <code>level=$1 program=$2 message=$3</code>.</p>
+<div class="markdown-heading"><h2 class="heading-element">Levels</h2><a id="user-content-levels" class="anchor" aria-label="Permalink: Levels" href="#levels"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The possible logging levels are (in that severity order):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+</tr>
+<tr>
+<td><code>warning</code></td>
+</tr>
+<tr>
+<td><code>info</code></td>
+</tr>
+<tr>
+<td><code>verbose</code></td>
+</tr>
+<tr>
+<td><code>debug</code></td>
+</tr>
+</tbody>
+</table>
+<p>For example: Setting the <code>$LOGLEVEL</code> to <code>warning</code> causes all lower severity
+levels (<code>info</code>, <code>verbose</code>, <code>debug</code>) to not be logged.</p>
+<p>You can silence all logging by setting <code>$LOGLEVEL</code> to <code>silent</code>.<br>
+Note that there is no <code>silent()</code> log function.</p>
+<div class="markdown-heading"><h2 class="heading-element">Exiting with an error</h2><a id="user-content-exiting-with-an-error" class="anchor" aria-label="Permalink: Exiting with an error" href="#exiting-with-an-error"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>You can use <code>fatal</code> to exit your script with an error message and exit code <code>1</code>:</p>
+<pre><code>fatal 'Encountered an error: %s' "$errout"
+</code></pre>
+<p>Optionally, you can change the exit code by prefixing the message with a number:</p>
+<pre><code>fatal 15 'Encountered an error: %s' "$errout"
+fatal $retcode 'Encountered an error: %s' "$errout"
+</code></pre>
+<div class="markdown-heading"><h3 class="heading-element">Stacktraces</h3><a id="user-content-stacktraces" class="anchor" aria-label="Permalink: Stacktraces" href="#stacktraces"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>It is even possible to fail with a stacktrace by using <code>fatal_stacktrace</code>:</p>
+<pre><code>example.sh: Woops
+    in fn_with_error: fatal_stacktrace 'Woops' # Way too long line to fit in a sta... (./example.sh:21)
+    in intermediate_fn: fn_with_error (./example.sh:17)
+    in log_all_levels: intermediate_fn (./example.sh:13)
+    in main: log_all_levels (./example.sh:27)
+</code></pre>
+<div class="markdown-heading"><h2 class="heading-element">Piping</h2><a id="user-content-piping" class="anchor" aria-label="Permalink: Piping" href="#piping"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>When running other commands in bash it can be useful to hide their output during
+normal operations but show it during debugging. You can do this with the
+<code>pipe_*()</code> functions (one for each loglevel). Their usage is rather
+straightforward:</p>
+<pre><code>tar -xvf file.tar | pipe_verbose
+some-command --errors-only | LOGPROGRAM=some-command pipe_error
+</code></pre>
+<p>If you want to pipe stderr instead of stdout you can use redirects:</p>
+<pre><code>output=$(command-that-logs-to-stderr 2&gt; &gt;(LOGPROGRAM=command-that-logs-to-stderr pipe_warning))
+</code></pre>
+<p>It is not possible to change the loglevel mid-stream.</p>
+<div class="markdown-heading"><h2 class="heading-element">journald integration</h2><a id="user-content-journald-integration" class="anchor" aria-label="Permalink: journald integration" href="#journald-integration"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>When creating scripts that run on servers their log output might become
+important at a later date. You can enable forwarding of all log messages to
+journald by running <code>log_forward_to_journald true</code> (<code>false</code> to disable again).<br>
+Regardless of the log level, all logs down to the <code>verbose</code> severity will be
+forwarded. <code>debug</code> severity will be logged as well when <code>$LOGLEVEL=debug</code>.</p>
+<p>Both normal log messages and <code>pipe_*</code>'d log messages are forwarded.<br>
+For timestamping <code>records.sh</code> relies on journald itself.<br>
+<code>$LOGPROGRAM</code> is used to set the syslog identifier, meaning the logs can be retrieved with
+<code>journalctl SYSLOG_IDENTIFIER=example.sh</code> (this is also logged verbosely when
+calling <code>log_forward_to_journald</code>).<br>
+Log levels are mapped to journald severities like this:</p>
+<table>
+<thead>
+<tr>
+<th>records.sh</th>
+<th>Syslog</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error</code></td>
+<td><code>error</code></td>
+</tr>
+<tr>
+<td><code>warning</code></td>
+<td><code>warning</code></td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td><code>info</code></td>
+</tr>
+<tr>
+<td><code>verbose</code></td>
+<td><code>debug</code></td>
+</tr>
+<tr>
+<td><code>debug</code></td>
+<td><code>debug</code></td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element">Github actions</h2><a id="user-content-github-actions" class="anchor" aria-label="Permalink: Github actions" href="#github-actions"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Github actions support a <a href="https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions#setting-a-debug-message"><code>::debug::</code> log message prefix</a>,
+which hides log messages <a href="https://docs.github.com/en/actions/monitoring-and-troubleshooting-workflows/enabling-debug-logging">unless debug logging is enabled</a>.</p>
+<p>When <code>$GITHUB_ACTIONS=true</code> (which Github automatically sets for all workflows),
+records.sh prefixes all log messages below the current log level with
+<code>::debug::</code>. This is independent of the actual log format, which can be set to
+whatever you like.</p>
+<p>To explicitly disable this behavior set <code>$LOG_GITHUB_ACTIONS=false</code> (setting it
+to <code>true</code> will explicitly enable it).</p>
+<div class="markdown-heading"><h3 class="heading-element">Log groups</h3><a id="user-content-log-groups" class="anchor" aria-label="Permalink: Log groups" href="#log-groups"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Github actions support grouping log messages with <code>::group::NAME</code>. To start and
+end such groups use <code>log_begin_grp NAME</code> and <code>log_end_grp</code>. The groups are only
+output when <code>$GITHUB_ACTIONS=true</code> (<code>$LOG_GITHUB_ACTIONS</code> also works here).</p>
+<div class="markdown-heading"><h2 class="heading-element">Changing preferences</h2><a id="user-content-changing-preferences" class="anchor" aria-label="Permalink: Changing preferences" href="#changing-preferences"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>After changing logging settings it is advisable to verify that the new values
+are valid (especially when doing it dynamically) to avoid weird error messages
+like <code>_records_output_josn: command not found</code>.<br>
+You can do this with <code>log_check_settings()</code> (it is run automatically when
+sourcing <code>records.sh</code>).</p>
+<div class="markdown-heading"><h2 class="heading-element">Naming clashes</h2><a id="user-content-naming-clashes" class="anchor" aria-label="Permalink: Naming clashes" href="#naming-clashes"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>All internal functions are prefixed with <code>_records</code> to avoid clashes.
+If you run into naming clashes with the any of the function names and normal
+commands, you can still access them by using <code>command</code> (e.g. <code>info</code> by calling
+<code>command info</code>).</p>

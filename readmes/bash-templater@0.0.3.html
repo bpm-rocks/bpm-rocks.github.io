@@ -1,0 +1,40 @@
+<!-- bpm-readme readme=https://raw.githubusercontent.com/vicentebolea/bash-templater/v0.0.3/README.md status=ok -->
+<div class="markdown-heading"><h1 class="heading-element">BASH TEMPLATER <a href="https://travis-ci.org/vicentebolea/bash-templater" rel="nofollow"><img src="https://camo.githubusercontent.com/3f55dde7ae00f592e0d1bbd2ebb9133c5e8b31ac7083b64eda24a98bed80df83/68747470733a2f2f7472617669732d63692e6f72672f766963656e7465626f6c65612f626173682d74656d706c617465722e7376673f6272616e63683d6d6173746572" alt="Build Status" data-canonical-src="https://travis-ci.org/vicentebolea/bash-templater.svg?branch=master" style="max-width: 100%;"></a>
+</h1><a id="user-content-bash-templater-" class="anchor" aria-label="Permalink: BASH TEMPLATER " href="#bash-templater-"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Simplest Template Engine Ever (Written in BASH)</p>
+<div class="markdown-heading"><h2 class="heading-element">TL;DR</h2><a id="user-content-tldr" class="anchor" aria-label="Permalink: TL;DR" href="#tldr"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Installing:</p>
+<pre><code> bpkg install vicentebolea/bash-templater
+</code></pre>
+<p>Using it:</p>
+<pre><code>templater vars &lt; file.template
+</code></pre>
+<div class="markdown-heading"><h2 class="heading-element">USE ME</h2><a id="user-content-use-me" class="anchor" aria-label="Permalink: USE ME" href="#use-me"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>You have this <code>file.template</code>:</p>
+<div class="highlight highlight-text-md"><pre><span class="pl-mh"># <span class="pl-en">My template</span></span>
+<span class="pl-mh">## <span class="pl-en">Author</span></span>
+ <span class="pl-v">-</span> <span class="pl-s">@<span class="pl-corl">NAME</span></span>@ &lt;<span class="pl-s">@<span class="pl-corl">EMAIL</span></span>@&gt;</pre></div>
+<p>And this <code>rules</code> file:</p>
+<div class="highlight highlight-source-shell"><pre>NAME=LEOPOLDO WINSTON
+EMAIL=leothewinston<span class="pl-cce">\@</span>leoserver.com</pre></div>
+<p>You execute this command:</p>
+<div class="highlight highlight-source-shell"><pre>templater rules <span class="pl-k">&lt;</span> file.template</pre></div>
+<p>You get this:</p>
+<div class="highlight highlight-text-md"><pre><span class="pl-mh"># <span class="pl-en">My template</span></span>
+<span class="pl-mh">## <span class="pl-en">Author</span></span>
+ <span class="pl-v">-</span> LEOPOLDO WINSTON <span class="pl-s">&lt;</span><span class="pl-corl">leothewinston@leoserver.com</span><span class="pl-s">&gt;</span></pre></div>
+<div class="markdown-heading"><h2 class="heading-element">The only rule</h2><a id="user-content-the-only-rule" class="anchor" aria-label="Permalink: The only rule" href="#the-only-rule"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Escape the <code>@</code> character like <code>\@</code> in the rules file.</p>
+<div class="markdown-heading"><h2 class="heading-element">INSTALL ME</h2><a id="user-content-install-me" class="anchor" aria-label="Permalink: INSTALL ME" href="#install-me"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Use the fantastic BASH package manager BPKG and just:</p>
+<pre><code>bpkg install vicentebolea/bash-templater
+</code></pre>
+<div class="markdown-heading"><h2 class="heading-element">AUTHORS</h2><a id="user-content-authors" class="anchor" aria-label="Permalink: AUTHORS" href="#authors"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Vicente Adolfo Bolea Sanchez <a href="mailto:vicente.bolea@gmail.com">vicente.bolea@gmail.com</a>
+</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">THANKS TO</h2><a id="user-content-thanks-to" class="anchor" aria-label="Permalink: THANKS TO" href="#thanks-to"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li><a href="https://github.com/bpkg/bpkg">https://github.com/bpkg/bpkg</a></li>
+</ul>

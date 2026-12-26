@@ -1,0 +1,111 @@
+<!-- bpm-readme url=https://github.com/raylee/tldr-sh-client/archive/7d57134c2ab58eb5c906f31bdf695e653f5d128b.tar.gz status=ok -->
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">tldr</h1><a id="user-content-tldr" class="anchor" aria-label="Permalink: tldr" href="#tldr"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">A fully-functional POSIX shell client for <a href="https://github.com/tldr-pages/tldr">tldr-pages</a>.
+This version aims to be the easiest, smallest, and most universal client to set up
+on a new account, without sacrificing any features. It uses only <code>/bin/sh</code> features
+and <code>curl</code>, and tested on Linux, OSX, FreeBSD, with <code>bash</code>, <code>sh</code>, <code>dash</code>, <code>ksh</code>,
+<code>zsh</code>, <code>csh</code>.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="Screenshot.png?raw=true"><img src="Screenshot.png?raw=true" alt="tldr screenshot" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installation</h2><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="mkdir -p ~/bin
+curl -o ~/bin/tldr https://raw.githubusercontent.com/raylee/tldr/master/tldr
+chmod +x ~/bin/tldr"><pre>mkdir -p <span class="pl-k">~</span>/bin
+curl -o <span class="pl-k">~</span>/bin/tldr https://raw.githubusercontent.com/raylee/tldr/master/tldr
+chmod +x <span class="pl-k">~</span>/bin/tldr</pre></div>
+<p dir="auto">Then try using the command! If you get an error such as <em>-bash: tldr: command not found</em>,
+you may need to add <code>~/bin</code> to your <code>$PATH</code>. On OSX edit <code>~/.bash_profile</code>
+(<code>~/.bashrc</code> on Linux), and add the following line to the bottom of the file:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="export PATH=$PATH:~/bin"><pre><span class="pl-k">export</span> PATH=<span class="pl-smi">$PATH</span>:<span class="pl-k">~</span>/bin</pre></div>
+<p dir="auto">If you'd like to enable shell completion (eg. <code>tldr w&lt;tab&gt;&lt;tab&gt;</code> to get a
+list of all commands which start with w) then add the following to the same
+startup script:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="complete -W &quot;$(tldr 2&gt;/dev/null --list)&quot; tldr"><pre><span class="pl-c1">complete</span> -W <span class="pl-s"><span class="pl-pds">"</span><span class="pl-s"><span class="pl-pds">$(</span>tldr <span class="pl-k">2&gt;</span>/dev/null --list<span class="pl-pds">)</span></span><span class="pl-pds">"</span></span> tldr</pre></div>
+<p dir="auto">Or for <code>~/.zshrc</code>, add:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="[ -f ~/bin/tldr ] &amp;&amp; compctl -k &quot;($( tldr 2&gt;/dev/null --list))&quot; tldr"><pre>[ <span class="pl-k">-f</span> <span class="pl-k">~</span>/bin/tldr ] <span class="pl-k">&amp;&amp;</span> compctl -k <span class="pl-s"><span class="pl-pds">"</span>(<span class="pl-s"><span class="pl-pds">$(</span> tldr <span class="pl-k">2&gt;</span>/dev/null --list<span class="pl-pds">)</span></span>)<span class="pl-pds">"</span></span> tldr</pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Prerequisites</h2><a id="user-content-prerequisites" class="anchor" aria-label="Permalink: Prerequisites" href="#prerequisites"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><code>curl</code> and <code>unzip</code> need to be available somewhere in your <code>$PATH</code>. The script is otherwise self-contained.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Usage</h2><a id="user-content-usage" class="anchor" aria-label="Permalink: Usage" href="#usage"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="tldr [options] &lt;command&gt;
+
+[options]
+  -l, --list             show all available pages
+  -L, --language [code]  override language detection, set preferred language
+  -p, --platform [name]  show page from specific platform
+  -u, --update           update cached copies of tldr page files
+  -h, --help             this help overview
+  -v, --version          show version information
+  -n, --no-cache         display pages directly from GitHub (watch ratelimits)
+
+&lt;command&gt;
+  Show the tldr page for command.
+
+The client caches a copy of the tldr pages under $(cache_dir)
+By default, cached copies will be refreshed after $(cache_days) days.
+
+Examples:
+	Show an overivew of unzip:
+		tldr unzip
+	Show commands for all platforms:
+		tldr -l -p all
+	If you have fzf installed, try:
+		tldr -l -p all | fzf --preview 'tldr {}' 
+	Show the Russian page for tar:
+		tldr -L ru tar
+	List pages in the Android section:
+		tldr -p android -l"><pre class="notranslate"><code>tldr [options] &lt;command&gt;
+
+[options]
+  -l, --list             show all available pages
+  -L, --language [code]  override language detection, set preferred language
+  -p, --platform [name]  show page from specific platform
+  -u, --update           update cached copies of tldr page files
+  -h, --help             this help overview
+  -v, --version          show version information
+  -n, --no-cache         display pages directly from GitHub (watch ratelimits)
+
+&lt;command&gt;
+  Show the tldr page for command.
+
+The client caches a copy of the tldr pages under $(cache_dir)
+By default, cached copies will be refreshed after $(cache_days) days.
+
+Examples:
+	Show an overivew of unzip:
+		tldr unzip
+	Show commands for all platforms:
+		tldr -l -p all
+	If you have fzf installed, try:
+		tldr -l -p all | fzf --preview 'tldr {}' 
+	Show the Russian page for tar:
+		tldr -L ru tar
+	List pages in the Android section:
+		tldr -p android -l
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Customization</h2><a id="user-content-customization" class="anchor" aria-label="Permalink: Customization" href="#customization"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">You can change the styling of the output from <code>tldr</code> by defining some environment variables. For
+example, try adding the following lines to your <code>~/.bash_profile</code> file (OSX) or <code>~/.bashrc</code> file
+(Linux).</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="export TLDR_HEADER='magenta bold underline'
+export TLDR_QUOTE='italic'
+export TLDR_DESCRIPTION='green'
+export TLDR_CODE='red'
+export TLDR_PARAM='blue'"><pre><span class="pl-k">export</span> TLDR_HEADER=<span class="pl-s"><span class="pl-pds">'</span>magenta bold underline<span class="pl-pds">'</span></span>
+<span class="pl-k">export</span> TLDR_QUOTE=<span class="pl-s"><span class="pl-pds">'</span>italic<span class="pl-pds">'</span></span>
+<span class="pl-k">export</span> TLDR_DESCRIPTION=<span class="pl-s"><span class="pl-pds">'</span>green<span class="pl-pds">'</span></span>
+<span class="pl-k">export</span> TLDR_CODE=<span class="pl-s"><span class="pl-pds">'</span>red<span class="pl-pds">'</span></span>
+<span class="pl-k">export</span> TLDR_PARAM=<span class="pl-s"><span class="pl-pds">'</span>blue<span class="pl-pds">'</span></span></pre></div>
+<p dir="auto">Possible settings are: <code>black</code>, <code>red</code>, <code>green</code>, <code>yellow</code>, <code>blue</code>, <code>magenta</code>, <code>cyan</code>,
+<code>white</code>, <code>onblue</code>, <code>ongrey</code>, <code>reset</code>, <code>bold</code>, <code>underline</code>, <code>italic</code>, <code>eitalic</code>, <code>default</code>
+<em>(some variables may not work in some shells)</em>.</p>
+<p dir="auto">NB: You will need to log into a new session to see the effect. Just run the commands in the
+terminal directly to see the change immediately and temporarily.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Contributing</h2><a id="user-content-contributing" class="anchor" aria-label="Permalink: Contributing" href="#contributing"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">This is the result of a Sunday afternoon project. It's been lightly tested under Mac OS X 10.9
+and Ubuntu Linux 15.10. I've tried to make the project as portable as possible, but if there's
+something I missed I'd love your help.</p>
+<ul dir="auto">
+<li>Want a new feature? Feel free to file an issue for a feature request.</li>
+<li>Find a bug? Open an issue please, or even better send me a pull request.</li>
+</ul>
+<p dir="auto">Contributions are always welcome at any time!</p>
+</article></div>
