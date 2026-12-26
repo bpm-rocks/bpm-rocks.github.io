@@ -105,7 +105,7 @@ test=unittest test/*.test</code></pre>
 <dt><code>[devDependencies]</code></dt>
 <dd>Only needed to work on this package, such as a test framework. Not installed for packages that depend on this one, and never bundled.</dd>
 <dt><code>[install]</code></dt>
-<dd>Programs, as <code>NAME=FILE</code>. bpm writes a wrapper named after <code>FILE</code> to <code>bpm-modules/.bin/</code>, <code>~/.bpm/.bin/</code> or <code>/usr/bin/</code>.</dd>
+<dd>Programs, as <code>NAME=FILE</code>. bpm writes a wrapper named after <code>NAME</code>, which runs <code>FILE</code>, to <code>bpm-modules/.bin/</code>, <code>~/.bpm/.bin/</code> or <code>/usr/bin/</code>.</dd>
 <dt><code>[scripts]</code></dt>
 <dd>Commands for <code>bpm run</code>.</dd>
 </dl>
@@ -187,7 +187,7 @@ my-tool=dist/my-tool
 
 <span class="c"># bin/my-tool has the line "bpm::include my-lib"</span>
 <span class="prompt" aria-hidden="true">$ </span>bpm bundle -o dist/my-tool bin/my-tool</code></pre>
-<p>Only the bundle has the project's library; inside the project, <code>bpm::include my-lib</code> does not find it when <code>bin/my-tool</code> is run directly. <a href="https://github.com/bpm-rocks/bpm#bpm-bundle---update---check--o-file-script">More about bpm bundle</a></p>
+<p>Since bpm 2.1.1 the same <code>bpm::include my-lib</code> line also finds the project's own library when <code>bin/my-tool</code> is run directly from the project, after <code>bpm install</code>, not only in the bundle. <a href="https://github.com/bpm-rocks/bpm#bpm-bundle---update---check--o-file-script">More about bpm bundle</a></p>
 </section>
 
 <section id="publish" aria-labelledby="publish-h">
