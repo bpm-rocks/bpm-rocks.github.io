@@ -203,7 +203,7 @@ typeBadges() {
 #
 # $1 - Path to packages/NAME.ini.
 readPackage() {
-    local description downloadUrl file=$1 license name prefix projectUrl readmeUrl s section sections type version versionUrl
+    local description downloadUrl file=$1 license name prefix projectUrl readmeUrl s section sections seeAlso type version versionUrl
 
     name=${file##*/}
     name=${name%.ini}
@@ -237,6 +237,7 @@ readPackage() {
     ini::get license "$prefix" "$section" license
     ini::get projectUrl "$prefix" "$section" projectUrl
     ini::get readmeUrl "$prefix" "$section" readmeUrl
+    ini::get seeAlso "$prefix" "$section" seeAlso
     ini::get type "$prefix" "$section" type
     latestVersion version versionUrl "$prefix"
     ini::remove "$prefix"
@@ -259,6 +260,13 @@ readPackage() {
 
     PACKAGES+=("$name")
     inlineHtml "PKG_DESCRIPTION[$name]" "${description:-No description.}"
+
+    if [[ -n "$seeAlso" ]]; then
+        inlineHtml "PKG_SEEALSO[$name]" "$seeAlso"
+    else
+        PKG_SEEALSO[$name]=""
+    fi
+
     htmlEscape "PKG_PLAIN[$name]" "${description//\`/}"
     htmlEscape "PKG_LICENSE[$name]" "${license:-Unknown}"
     htmlEscape "PKG_TYPE[$name]" "${type:-package}"
@@ -296,6 +304,7 @@ setPackageVariables() {
     PAGE_TITLE="$name - bpm package"
     PAGE_DESCRIPTION=${PKG_PLAIN[$name]}
     PKG_DESC=${PKG_DESCRIPTION[$name]}
+    PKG_SEE=${PKG_SEEALSO[$name]}
     PKG_LIC=${PKG_LICENSE[$name]}
     PKG_TYPES=()
     read -r -a types <<< "${PKG_TYPE[$name]}"
@@ -323,7 +332,7 @@ setPackageVariables() {
 }
 
 
-declare -A PKG_ARCHIVE=() PKG_DESCRIPTION=() PKG_DOWNLOAD_URL=() PKG_LICENSE=() PKG_LINK_LABEL=() PKG_LINK_URL=() PKG_PLAIN=() PKG_PROJECT_URL=() PKG_README_URL=() PKG_SEARCH=() PKG_TYPE=() PKG_TYPE_HTML=() PKG_VERSION=() PKG_VERSION_RAW=()
+declare -A PKG_ARCHIVE=() PKG_DESCRIPTION=() PKG_DOWNLOAD_URL=() PKG_LICENSE=() PKG_LINK_LABEL=() PKG_LINK_URL=() PKG_PLAIN=() PKG_PROJECT_URL=() PKG_README_URL=() PKG_SEARCH=() PKG_SEEALSO=() PKG_TYPE=() PKG_TYPE_HTML=() PKG_VERSION=() PKG_VERSION_RAW=()
 PACKAGES=()
 
 loadRegistry

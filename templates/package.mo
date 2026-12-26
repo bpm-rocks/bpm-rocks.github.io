@@ -6,6 +6,9 @@
 <p class="badges">{{#PKG_VER}}<span class="badge">{{PKG_VER}}</span> {{/PKG_VER}}{{#PKG_TYPES}}<span class="badge type type-{{.}}">{{.}}</span> {{/PKG_TYPES}}</p>
 </div>
 <p class="lead">{{PKG_DESC}}</p>
+{{#PKG_SEE}}
+<p class="see-also"><span class="see-also-label">See also:</span> {{{PKG_SEE}}}</p>
+{{/PKG_SEE}}
 <div class="package-grid">
 <section aria-labelledby="install-h">
 <h2 id="install-h">Install</h2>

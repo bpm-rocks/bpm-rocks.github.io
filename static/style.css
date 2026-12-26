@@ -150,6 +150,17 @@ h3 {
     max-width: 62ch;
 }
 
+.see-also {
+    color: var(--muted);
+    max-width: 62ch;
+    margin-top: 0.75rem;
+}
+
+.see-also-label {
+    font-weight: 600;
+    color: var(--text);
+}
+
 /* Header */
 
 .site-header {
