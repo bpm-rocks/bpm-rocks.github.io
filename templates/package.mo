@@ -6,9 +6,6 @@
 <p class="badges">{{#PKG_VER}}<span class="badge">{{PKG_VER}}</span> {{/PKG_VER}}{{#PKG_TYPES}}<span class="badge type type-{{.}}">{{.}}</span> {{/PKG_TYPES}}</p>
 </div>
 <p class="lead">{{PKG_DESC}}</p>
-{{#PKG_SEE}}
-<p class="see-also"><span class="see-also-label">See also:</span> {{{PKG_SEE}}}</p>
-{{/PKG_SEE}}
 <div class="package-grid">
 <section aria-labelledby="install-h">
 <h2 id="install-h">Install</h2>
@@ -50,6 +47,11 @@ bpm::include {{PKG_NAME}}</code></pre>
 {{/PKG_DOWNLOAD}}
 <li><a href="{{REGISTRY_URL}}/blob/master/packages/{{PKG_NAME}}.ini">Registry entry</a></li>
 </ul>
+{{#PKG_SEE}}
+<h2 id="see-also-h">See also</h2>
+<ul>
+{{{PKG_SEE}}}</ul>
+{{/PKG_SEE}}
 </aside>
 </div>
 <section class="readme" aria-labelledby="readme-h">

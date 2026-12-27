@@ -196,6 +196,48 @@ typeBadges() {
 }
 
 
+# Makes the list items for the similar tools in a registry entry's [seeAlso]
+# section. Without a URL, the name is another package, whose page is next to
+# this one.
+#
+# $1 - Target variable. Empty when there are none.
+# $2 - Path to packages/NAME.ini.
+seeAlsoHtml() {
+    local html="" label link note prefix tool tools=() url
+
+    # The names are shown, so keep their case.
+    ini::prefix prefix
+    ini::parse --keep-case "$prefix" "$(< "$2")"
+    ini::get tools "$prefix" seeAlso
+
+    for tool in ${tools[@]+"${tools[@]}"}; do
+        ini::getLast note "$prefix" seeAlso "$tool"
+        url=""
+
+        if [[ "$note" == http://* || "$note" == https://* ]]; then
+            url=${note%%[[:space:]]*}
+            note=${note#"$url"}
+            note=${note# }
+        elif [[ -f "${2%/*}/$tool.ini" ]]; then
+            url="../$tool/"
+        fi
+
+        if [[ "$url" != ../* ]] && ! isWebUrl "$url"; then
+            echo "  ${2##*/}: ignoring [seeAlso] $tool, it is not a package and has no valid URL" >&2
+            continue
+        fi
+
+        htmlEscape label "$tool"
+        htmlEscape link "$url"
+        inlineHtml note "$note"
+        html+="<li><a href=\"$link\">$label</a>${note:+: $note}</li>"$'\n'
+    done
+
+    ini::remove "$prefix"
+    printf -v "$1" '%s' "$html"
+}
+
+
 # Reads one registry entry with the bpm "ini" library.
 #
 # The file name is the package name, because that is the file bpm downloads.
@@ -203,7 +245,7 @@ typeBadges() {
 #
 # $1 - Path to packages/NAME.ini.
 readPackage() {
-    local description downloadUrl file=$1 license name prefix projectUrl readmeUrl s section sections seeAlso type version versionUrl
+    local description downloadUrl file=$1 license name prefix projectUrl readmeUrl s section sections type version versionUrl
 
     name=${file##*/}
     name=${name%.ini}
@@ -237,7 +279,6 @@ readPackage() {
     ini::get license "$prefix" "$section" license
     ini::get projectUrl "$prefix" "$section" projectUrl
     ini::get readmeUrl "$prefix" "$section" readmeUrl
-    ini::get seeAlso "$prefix" "$section" seeAlso
     ini::get type "$prefix" "$section" type
     latestVersion version versionUrl "$prefix"
     ini::remove "$prefix"
@@ -261,11 +302,7 @@ readPackage() {
     PACKAGES+=("$name")
     inlineHtml "PKG_DESCRIPTION[$name]" "${description:-No description.}"
 
-    if [[ -n "$seeAlso" ]]; then
-        inlineHtml "PKG_SEEALSO[$name]" "$seeAlso"
-    else
-        PKG_SEEALSO[$name]=""
-    fi
+    seeAlsoHtml "PKG_SEEALSO[$name]" "$file"
 
     htmlEscape "PKG_PLAIN[$name]" "${description//\`/}"
     htmlEscape "PKG_LICENSE[$name]" "${license:-Unknown}"
