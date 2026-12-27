@@ -1,0 +1,93 @@
+<!-- bpm-readme readme=https://raw.githubusercontent.com/fidian/aws-resource-list/2.0.2/README.md status=ok -->
+<div class="markdown-heading"><h1 class="heading-element">AWS Resource List</h1><a id="user-content-aws-resource-list" class="anchor" aria-label="Permalink: AWS Resource List" href="#aws-resource-list"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Ever have the need to list every resource in every region for an account? We've wanted something like this to check for rogue machines after keys were leaked. It's useful to use when decommissioning an account, yet keeping it around for future machines. Finally, it doesn't hurt to be able to audit what you have running.</p>
+<p>What does this do? It writes ARNs and other information to the screen. Here's an example with several rows of data removed. You'll notice the <code>fake_arn</code> lines, which list resources where the API does not return an ARN.</p>
+<pre><code>$ ./aws-resource-list --parallel=20
+Account ID: 111222333444
+Alias:  cws-dev-tools-uat
+Regions:    global,ap-northeast-1,ap-northeast-2,ap-south-1,ap-southeast-1,ap-southeast-2,ca-central-1,eu-central-1,eu-west-1,eu-west-2,eu-west-3,sa-east-1,us-east-1,us-east-2,us-west-1,us-west-2
+arn:aws:iam::111222333444:server-certificate/example.com
+arn:aws:iam::111222333444:user/fidian
+arn:aws:iam::111222333444:role/rumkin-aws
+arn:aws:s3:::rumkin-backups
+fake_arn:aws:route53::111222333444:hostedZone:/hostedzone/Z1234567890:hostedZoneName/rumkin.com.
+fake_arn:aws:ec2:ap-northeast-1:111222333444:vpc:vpc-12345678
+fake_arn:aws:ec2:ap-northeast-1:111222333444:networkAcl:acl-12345678
+arn:aws:kms:ap-northeast-1:111222333444:alias/rumkin
+arn:aws:rds:ap-northeast-1:111222333444:db:rumkin
+</code></pre>
+<p>The list goes on and on. It makes a few hundred API calls for each region, so running them in parallel is nearly required.</p>
+<div class="markdown-heading"><h2 class="heading-element">What it lists</h2><a id="user-content-what-it-lists" class="anchor" aria-label="Permalink: What it lists" href="#what-it-lists"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Global (IAM, S3, CloudFront and others are scanned once, as the special <code>global</code> region):</p>
+<ul>
+<li>Budgets, CloudFront distributions and origin access identities, Global Accelerator, Lightsail distributions, Route 53 (hosted zones, health checks, traffic policies, query logging, delegation sets), Route 53 Domains, S3 buckets, Shield protections, WAF web ACLs and rule groups for CloudFront.</li>
+<li>IAM users, groups, roles, customer managed policies, instance profiles, OIDC and SAML providers, server certificates.</li>
+</ul>
+<p>In every region:</p>
+<ul>
+<li>Compute: EC2 instances, AMIs, EBS volumes and snapshots, Elastic IPs, key pairs, launch templates, Spot and EC2 Fleets, capacity reservations, Dedicated Hosts, reserved instances, Auto Scaling groups and launch configurations, Lambda functions, Batch, Elastic Beanstalk, App Runner, Lightsail, GameLift, WorkSpaces, AppStream.</li>
+<li>Containers: ECS clusters, services and task definitions, EKS clusters and node groups, ECR repositories.</li>
+<li>Networking: VPCs, subnets, route tables, security groups, network ACLs and interfaces, internet, egress-only, NAT, VPN and transit gateways, transit gateway attachments, VPC endpoints and endpoint services, peering, customer gateways, Client VPN, EC2 Instance Connect endpoints, IPAM, prefix lists, flow logs, load balancers (Classic, Application, Network, Gateway) and target groups, Network Firewall, Route 53 Resolver endpoints, Direct Connect.</li>
+<li>Databases and storage: RDS, Aurora, DocumentDB and Neptune instances, clusters, snapshots and proxies, DynamoDB tables, backups and streams, ElastiCache (including serverless and snapshots), MemoryDB, DAX, Redshift and Redshift Serverless, OpenSearch and OpenSearch Serverless, EFS, FSx, Backup vaults and plans, Glacier, Storage Gateway, Snowball.</li>
+<li>Integration and analytics: SQS, SNS topics and subscriptions, EventBridge buses, rules and schedules, Step Functions, Kinesis, Firehose, Managed Service for Apache Flink, MSK, Amazon MQ, MWAA, Glue, Athena, EMR and EMR Serverless, Data Pipeline, AppSync, API Gateway REST, HTTP and WebSocket APIs.</li>
+<li>Security and management: KMS customer managed keys and aliases, ACM certificates, Private CA, Secrets Manager, CloudTrail, CloudWatch alarms, dashboards and log groups, CloudFormation stacks, Config, SSM, Directory Service, CloudHSM, WAF, Service Catalog, Cognito.</li>
+<li>Others: SageMaker domains, endpoints and notebooks, Transfer Family, SES, CodeBuild, CodeCommit, CodeDeploy, CodePipeline, Device Farm, DMS, Migration Hub, IoT, Greengrass, Lex, Pinpoint, Rekognition, Machine Learning, Mechanical Turk, SWF, Cloud Directory, CloudSearch.</li>
+</ul>
+<p>Deleted CloudFormation stacks, terminated EMR clusters, deleted Beanstalk environments, unconfirmed SNS subscriptions and resources owned by AWS (public AMIs, AWS managed keys and prefix lists) are left out.</p>
+<div class="markdown-heading"><h2 class="heading-element">Installation</h2><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The <code>aws-resource-list</code> file has its libraries built in, so you can download just that file.</p>
+<pre><code>$ curl -fsSLO https://raw.githubusercontent.com/fidian/aws-resource-list/master/aws-resource-list
+$ chmod 755 aws-resource-list
+</code></pre>
+<p>It needs Bash 3.2 or newer, <a href="https://aws.amazon.com/cli/" rel="nofollow">AWS CLI v2</a> and <a href="https://jqlang.org/" rel="nofollow"><code>jq</code></a>. It uses <code>getent</code> (Linux) to skip services that are not in a region; without it (macOS), those calls are made and their errors ignored, which is slower.</p>
+<div class="markdown-heading"><h2 class="heading-element">Permissions</h2><a id="user-content-permissions" class="anchor" aria-label="Permalink: Permissions" href="#permissions"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>There are two policies:</p>
+<ul>
+<li>
+<a href="iam-policy.json"><code>iam-policy.json</code></a> - read-only. It allows exactly the list, describe and get actions the scan calls (plus <code>apigateway:GET</code> and <code>budgets:ViewBudget</code>, which are also read-only). Attach it to whatever does the scan: the role you name with <code>--role</code> in each target account, or your own user or role when you scan without <code>--role</code>. It is about 8 KB, which is too big for one customer managed policy (6,144 characters) but fits as an inline policy on a role (10,240), or it can be split in two. The AWS managed <code>ReadOnlyAccess</code> policy also works.</li>
+<li>
+<a href="iam-policy-caller.json"><code>iam-policy-caller.json</code></a> - optional, only for the options that change credentials. Attach it to your own user or role, the one that runs the script. <code>sts:AssumeRole</code> is needed for <code>--role</code>; replace <code>ROLE_NAME</code> with the role's name (and <code>*</code> with the account IDs, if you like). <code>sts:GetSessionToken</code> and <code>iam:ListMFADevices</code> (for your own user only) are needed for <code>--mfa</code>. Remove the statements you do not use. The target role's trust policy must also allow you to assume it.</li>
+</ul>
+<p>Access denied errors are written to stderr as warnings and the scan continues, so a smaller policy gives a partial list.</p>
+<div class="markdown-heading"><h2 class="heading-element">Usage</h2><a id="user-content-usage" class="anchor" aria-label="Permalink: Usage" href="#usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<code>--help</code> - Shows you what options are available.</li>
+<li>
+<code>--account=NUM --role=ROLE</code> - Use these two settings together if you want to switch to another role. The account number is mandatory; you can not use an alias. With only <code>--account</code>, the current credentials must belong to that account.</li>
+<li>
+<code>--mfa</code> - Prompt for an MFA code for the first MFA device of the current IAM user and create a session with it. When used with a role, the MFA session is used to assume the role. The code is passed to the AWS CLI in a temporary file, not as an argument.</li>
+<li>
+<code>--parallel=NUM</code> - Run this many AWS calls at once. When unset, this is the number of CPU cores. Going higher, perhaps 10 to 20, is faster.</li>
+<li>
+<code>--regions=REGION,REGION,...</code> - Comma separated list of regions to scan. The special <code>global</code> region is IAM, S3, CloudFront, Route 53 and the other global services. The default is <code>global</code> and every region that is enabled in the account. Regions that are not enabled are skipped with a warning.</li>
+</ul>
+<p>Options need an <code>=</code>: <code>--parallel=10</code> works, <code>--parallel 10</code> does not. Unknown options are an error.</p>
+<p>Examples:</p>
+<pre><code># Everything in the account of the current credentials
+$ ./aws-resource-list --parallel=20 &gt; resources.txt
+
+# Only global resources and one region
+$ ./aws-resource-list --regions=global,us-east-1
+
+# Another account, through a role
+$ ./aws-resource-list --account=123456789012 --role=auditor --parallel=20
+</code></pre>
+<p>Resources go to stdout and messages go to stderr. The exit status is 1 when an AWS call failed for a reason other than access being denied or the service not being available, so the list is incomplete.</p>
+<div class="markdown-heading"><h2 class="heading-element">Upgrading from 1.x</h2><a id="user-content-upgrading-from-1x" class="anchor" aria-label="Permalink: Upgrading from 1.x" href="#upgrading-from-1x"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Version 2.0.0 lists many more resources and fixes regions, errors and credentials. Some output and the exit status changed, so check scripts that read it:</p>
+<ul>
+<li>S3 buckets are real ARNs: <code>arn:aws:s3:::BUCKET</code> instead of a <code>fake_arn:...:bucket:BUCKET</code> line.</li>
+<li>Network ACLs and network interfaces get a type, like the other EC2 lines: <code>fake_arn:aws:ec2:REGION:ACCOUNT:networkAcl:acl-...</code> and <code>...:networkInterface:eni-...</code> instead of only the ID.</li>
+<li>Errors exit with status 1: bad options, credentials or regions, and any AWS call that failed for a reason other than access being denied or the service not being available (the list is then incomplete). Access denied is a warning on stderr and does not change the exit status.</li>
+<li>Retired services (CodeStar, Mobile Hub, OpsWorks, Elastic Transcoder, CloudHSM Classic, EC2-Classic, Inspector Classic, Lex V1, WAF Classic and others) are no longer scanned.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Building</h2><a id="user-content-building" class="anchor" aria-label="Permalink: Building" href="#building"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Edit <code>src/aws-resource-list</code>, not the <code>aws-resource-list</code> file in the root folder. That file is built from the source with <a href="https://github.com/bpm-rocks/bpm">BPM</a> 2.1.1 or newer, which builds in the libraries listed in <code>bpm.ini</code>. Commit both files.</p>
+<pre><code>$ bpm install
+$ bpm run build
+</code></pre>
+<p>Tests make no AWS calls. <code>test/run-tests</code> runs the built file against a fake <code>aws</code> command (<code>test/fake-bin/aws</code>) with canned responses shaped like the AWS CLI output, and checks every call and line of output. After changing what is scanned, run <code>test/run-tests --update</code> and review the changes to <code>test/expected-calls.txt</code> and <code>test/expected-output.txt</code>. <code>test/check-cli-arguments</code> runs those calls through the real AWS CLI with no network to catch unknown commands and options.</p>
+<p>CI checks that the built file is up to date (<code>bpm run check</code>), runs ShellCheck, the tests on Bash 3.2 and 5.3, <code>test/smoke-test</code> and <code>test/check-cli-arguments</code>.</p>
+<div class="markdown-heading"><h2 class="heading-element">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The software is licensed under an MIT style license. <a href="LICENSE.md">Read full text.</a>.</p>

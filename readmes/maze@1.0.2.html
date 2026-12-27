@@ -1,0 +1,93 @@
+<!-- bpm-readme readme=https://raw.githubusercontent.com/fidian/maze/1.0.2/README.md status=ok -->
+<div class="markdown-heading"><h1 class="heading-element">Maze Game (in Bash)</h1><a id="user-content-maze-game-in-bash" class="anchor" aria-label="Permalink: Maze Game (in Bash)" href="#maze-game-in-bash"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Try to escape a maze, which is randomly generated.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="demo.gif"><img src="demo.gif" alt="Demo" style="max-width: 100%;"></a></p>
+<p>The game works in Bash 3.2 and newer versions.</p>
+<div class="markdown-heading"><h2 class="heading-element">Installation</h2><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The <code>maze</code> file is the whole game, with its libraries built in. Download it, make it executable and run it; nothing else is needed.</p>
+<pre><code>curl -fsSLO https://raw.githubusercontent.com/fidian/maze/master/maze
+chmod 755 maze
+./maze
+</code></pre>
+<div class="markdown-heading"><h2 class="heading-element">In-Game Controls</h2><a id="user-content-in-game-controls" class="anchor" aria-label="Permalink: In-Game Controls" href="#in-game-controls"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Press <code>?</code> at any time for help. Navigate the maze using arrow keys, <code>WASD</code>, <code>HJKL</code>, or even number pad keys. Pressing <code>M</code> provides you a map of the explored area. Both <code>Q</code> and escape will let you leave the maze, though the escape key in Bash 3.2 takes a full second to be detected properly.</p>
+<p>Your goal is to find the ladder and escape this labyrinth.</p>
+<p>When the output is a terminal, the game is drawn on the terminal's alternate screen, like other full-screen programs, so your scrollback is left alone. When the game ends, the normal screen comes back with the last view and the result on it. Ctrl-C also puts the screen back. <code>NO_COLOR</code> turns the colors off.</p>
+<div class="markdown-heading"><h2 class="heading-element">Command-Line Usage</h2><a id="user-content-command-line-usage" class="anchor" aria-label="Permalink: Command-Line Usage" href="#command-line-usage"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>There are a few options available when running <code>maze</code>.</p>
+<ul>
+<li>
+<code>--help</code> - Display a help message and a bit of a story behind how the player got into the maze.</li>
+<li>
+<code>--width=X</code> - Set the width of the board. Default is 20. See note about board size.</li>
+<li>
+<code>--height=Y</code> - Set the height of the board. Default is 10. See note about board size.</li>
+<li>
+<code>--seed=S</code> - Sets the random number generator's seed. Use an integer when seeding the generator.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Board Size</h3><a id="user-content-board-size" class="anchor" aria-label="Permalink: Board Size" href="#board-size"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The board is measured in cells, which is where the player can stand. If you imagine a sheet of graph paper, the player is always within one of the squares and the walls are drawn along the lines of the graph paper.</p>
+<p>Multiply the width times the height to get the number of cells in the board. The time to create the maze increases with the total number of cells in the board. Below is a chart with the amount of time needed to generate mazes of different sizes on my computer.</p>
+<table>
+<thead>
+<tr>
+<th align="right">Cells</th>
+<th align="right">Seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">100</td>
+<td align="right">0.09</td>
+</tr>
+<tr>
+<td align="right">250</td>
+<td align="right">0.25</td>
+</tr>
+<tr>
+<td align="right">500</td>
+<td align="right">0.7</td>
+</tr>
+<tr>
+<td align="right">1,000</td>
+<td align="right">1.9</td>
+</tr>
+<tr>
+<td align="right">1,500</td>
+<td align="right">3.7</td>
+</tr>
+<tr>
+<td align="right">2,000</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td align="right">3,000</td>
+<td align="right">12</td>
+</tr>
+<tr>
+<td align="right">4,000</td>
+<td align="right">21</td>
+</tr>
+<tr>
+<td align="right">6,000</td>
+<td align="right">44</td>
+</tr>
+<tr>
+<td align="right">8,000</td>
+<td align="right">82</td>
+</tr>
+<tr>
+<td align="right">10,000</td>
+<td align="right">120</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element">Building</h2><a id="user-content-building" class="anchor" aria-label="Permalink: Building" href="#building"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The source is in <code>src/</code>: <code>src/libmaze</code> has the game's functions, and <code>src/maze</code> and <code>src/speed-test</code> are the programs. The <code>maze</code> and <code>speed-test</code> files in the root folder are built from them with <a href="https://github.com/bpm-rocks/bpm"><code>bpm</code></a> 2.1.0 or newer, which builds in the libraries listed in <code>bpm.ini</code>. Edit the files in <code>src/</code>, then build and commit both the sources and the built files.</p>
+<pre><code>bpm install
+bpm run build
+./maze
+</code></pre>
+<p><code>speed-test</code> benchmarks the maze functions and the drawing of the 3D view. CI checks that the built files are up to date (<code>bpm run check</code>), runs ShellCheck and starts the built files without bpm (<code>test/smoke-test</code>).</p>
+<div class="markdown-heading"><h2 class="heading-element">License</h2><a id="user-content-license" class="anchor" aria-label="Permalink: License" href="#license"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>This project is placed under an <a href="LICENSE.md">MIT License</a>.</p>
